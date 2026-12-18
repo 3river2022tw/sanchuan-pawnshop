@@ -330,10 +330,10 @@
 
     .facebook-post-card {
       display: flex;
-      flex-direction: row;
+      flex-direction: column;
       aspect-ratio: auto;
       min-width: 0;
-      min-height: 220px;
+      min-height: 0;
       overflow: hidden;
       background: #fff;
       border: 1px solid #f1e4d8;
@@ -343,13 +343,12 @@
 
     .facebook-post-image {
       display: block;
-      flex: 0 0 42%;
-      width: 42%;
-      height: auto;
+      flex: 0 0 auto;
+      width: 100%;
+      height: 240px;
       min-width: 0;
-      min-height: 0;
-      align-self: stretch;
       object-fit: contain;
+      object-position: center;
       background: #f7eee6;
     }
 
@@ -375,11 +374,8 @@
       line-height: 1.65;
       overflow-wrap: anywhere;
       white-space: pre-line;
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 5;
-      line-clamp: 5;
-      overflow: hidden;
+      display: block;
+      overflow: visible;
     }
 
     .facebook-post-link {
@@ -424,8 +420,8 @@
     /* 平板：三張卡片並排，自動縮小文字與間距 */
     @media (min-width: 601px) and (max-width: 900px) {
       .facebook-posts {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
       }
 
       .facebook-post-content {
@@ -440,8 +436,6 @@
       .facebook-post-message {
         font-size: 12px;
         line-height: 1.5;
-        -webkit-line-clamp: 5;
-        line-clamp: 5;
       }
 
       .facebook-post-link {
@@ -2198,7 +2192,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      posts.slice(0, 3).forEach(function (post) {
+      posts.slice(0, 5).forEach(function (post) {
         const card = document.createElement("article");
         card.className = "facebook-post-card";
 
