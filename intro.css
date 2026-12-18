@@ -1,0 +1,147 @@
+/* 三川當舖品牌開場動畫：統一比例版本 */
+
+#sanchuan-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #111111;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .8s ease, visibility .8s ease;
+}
+
+#sanchuan-intro.intro-exit {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* 整組品牌視覺，只透過同一個比例縮放 */
+#sanchuan-intro .intro-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  width: max-content;
+  padding: 24px;
+  transform: scale(var(--intro-scale, 1));
+  transform-origin: center center;
+  transition: transform .2s ease;
+}
+
+/* 原始 Logo 尺寸固定 */
+#sanchuan-intro .intro-logo {
+  display: block;
+  width: 190px;
+  height: auto;
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(.92);
+  animation: introLogoIn .8s ease forwards;
+}
+
+/* 四個中文字維持完全一致的尺寸與間距 */
+#sanchuan-intro .intro-title {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: max-content;
+  white-space: nowrap;
+  color: #FB4202;
+}
+
+#sanchuan-intro .intro-char {
+  position: relative;
+  display: block;
+  flex: 0 0 100px;
+  width: 100px;
+  height: 100px;
+}
+
+#sanchuan-intro .intro-char svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+#sanchuan-intro .intro-char-last {
+  position: relative;
+  z-index: 10;
+}
+
+#sanchuan-intro .intro-char-last svg {
+  position: relative;
+  z-index: 1;
+}
+
+#sanchuan-intro .intro-char-last .intro-seal {
+  z-index: 20;
+}
+
+/* 艋舺認證印章 */
+#sanchuan-intro .intro-seal {
+  position: absolute;
+  width: 90%;
+  height: auto;
+  top: -38%;
+  right: -30%;
+  z-index: 5;
+  opacity: 0;
+  transform: translate(-12px, -38px) rotate(-18deg) scale(.65);
+  transform-origin: center center;
+  pointer-events: none;
+}
+
+#sanchuan-intro.seal-stamped .intro-seal {
+  animation: sealStamp .65s cubic-bezier(.18,.82,.32,1.25) forwards;
+}
+
+@keyframes introLogoIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sealStamp {
+  0% {
+    opacity: 0;
+    transform: translate(-12px, -38px) rotate(-18deg) scale(.65);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(0, 3px) rotate(12deg) scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(10deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sanchuan-intro,
+  #sanchuan-intro .intro-logo,
+  #sanchuan-intro .intro-seal,
+  #sanchuan-intro .intro-content {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  #sanchuan-intro .intro-logo {
+    opacity: 1;
+    transform: none;
+  }
+
+  #sanchuan-intro .intro-seal {
+    opacity: 1;
+    transform: rotate(10deg);
+  }
+}

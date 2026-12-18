@@ -11,7 +11,7 @@
 
   <link rel="icon" type="image/png" href="logo.png">
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261008-01">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,10 +49,519 @@
 }
 </script>
   
+
+<style id="hero-title-real-fix">
+/* =========================================
+   Hero 標題最終版
+   直接鎖定主標與副標
+========================================= */
+
+.hero h1.hero-main-heading {
+  width: 100% !important;
+  text-align: center !important;
+  white-space: normal !important;
+}
+
+/* 第一行：萬華當舖｜三川當舖 */
+.hero h1.hero-main-heading .hero-title-main {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  color: var(--black) !important;
+  font-weight: 900 !important;
+
+  font-size: clamp(52px, 6vw, 82px) !important;
+  line-height: 1.15 !important;
+  letter-spacing: 0 !important;
+
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+}
+
+.hero h1.hero-main-heading .hero-title-main::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* 第二行：您的萬華好鄰居 */
+.hero h1.hero-main-heading .hero-title-sub {
+  display: block !important;
+  width: 100% !important;
+  margin: 10px 0 0 !important;
+  padding: 0 !important;
+
+  color: var(--wine) !important;
+  font-weight: 700 !important;
+
+  font-size: 0.42em !important;
+  line-height: 1.35 !important;
+  letter-spacing: 4px !important;
+
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+
+.hero h1.hero-main-heading .hero-title-sub::after {
+  content: "" !important;
+  display: block !important;
+
+  width: 75px !important;
+  height: 2px !important;
+
+  background: var(--gold) !important;
+  margin: 12px auto 0 !important;
+}
+
+
+/* =========================================
+   手機版
+========================================= */
+
+@media (max-width: 768px) {
+
+  .hero h1.hero-main-heading {
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  /* 主標：
+     自動依手機寬度縮放
+     最大 36px
+     最小 26px
+     保證一排
+  */
+  .hero h1.hero-main-heading .hero-title-main {
+    width: 100% !important;
+
+    font-size: max(
+      26px,
+      min(
+        36px,
+        calc((100vw - 36px) / 9)
+      )
+    ) !important;
+
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+
+    white-space: nowrap !important;
+  }
+
+  /* 副標 */
+  .hero h1.hero-main-heading .hero-title-sub {
+    width: 100% !important;
+
+    margin-top: 9px !important;
+
+    font-size: clamp(18px, 5.3vw, 23px) !important;
+    line-height: 1.3 !important;
+    letter-spacing: 1px !important;
+
+    white-space: nowrap !important;
+    text-align: center !important;
+  }
+
+}
+
+
+/* =========================================
+   超小手機
+========================================= */
+
+@media (max-width: 340px) {
+
+  .hero h1.hero-main-heading .hero-title-main {
+    font-size: max(
+      25px,
+      calc((100vw - 30px) / 9)
+    ) !important;
+  }
+
+  .hero h1.hero-main-heading .hero-title-sub {
+    font-size: 18px !important;
+  }
+
+}
+
+
+/* =========================================
+   大手機
+========================================= */
+
+@media (min-width: 391px) and (max-width: 768px) {
+
+  .hero h1.hero-main-heading .hero-title-main {
+    font-size: 36px !important;
+  }
+
+  .hero h1.hero-main-heading .hero-title-sub {
+    font-size: 22px !important;
+  }
+
+}
+</style>
+
+
+
+
+
+<style id="hero-title-responsive-final">
+
+/* =========================================
+   Hero 標題｜真正響應式
+========================================= */
+
+.hero h1.hero-main-heading {
+  width: 100% !important;
+  text-align: center !important;
+}
+
+/* 第一行：主標 */
+.hero h1.hero-main-heading .hero-title-main {
+  display: block !important;
+  width: 100% !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  font-weight: 900 !important;
+  line-height: 1.15 !important;
+  letter-spacing: 0 !important;
+
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+
+  /*
+    桌機：
+    會隨視窗寬度增加
+    但不會無限放大
+  */
+  font-size: clamp(48px, 5.2vw, 82px) !important;
+}
+
+/* 第二行：副標 */
+.hero h1.hero-main-heading .hero-title-sub {
+  display: block !important;
+  width: 100% !important;
+
+  margin: clamp(8px, 0.8vw, 13px) 0 0 !important;
+
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 2px !important;
+
+  white-space: nowrap !important;
+  text-align: center !important;
+
+  font-size: clamp(20px, 2vw, 32px) !important;
+}
+
+
+/* ---------- 手機 ---------- */
+
+@media (max-width: 768px) {
+
+  .hero h1.hero-main-heading {
+    width: 100% !important;
+  }
+
+  .hero h1.hero-main-heading .hero-title-main {
+    width: 100% !important;
+
+    /*
+      依手機實際寬度自動調整
+      盡可能放大，但保持一整行
+    */
+    font-size: clamp(25px, 8.3vw, 36px) !important;
+
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .hero h1.hero-main-heading .hero-title-sub {
+    width: 100% !important;
+
+    margin-top: 9px !important;
+
+    font-size: clamp(18px, 5.2vw, 23px) !important;
+    line-height: 1.3 !important;
+
+    letter-spacing: 1px !important;
+    white-space: nowrap !important;
+  }
+
+}
+
+
+/* ---------- 非常小的手機 ---------- */
+
+@media (max-width: 340px) {
+
+  .hero h1.hero-main-heading .hero-title-main {
+    font-size: 25px !important;
+  }
+
+  .hero h1.hero-main-heading .hero-title-sub {
+    font-size: 18px !important;
+  }
+
+}
+
+</style>
+
+
+  <style id="facebook-feed-styles">
+    .facebook-feed {
+      padding: 28px 0 36px;
+      background: #fffaf5;
+    }
+
+    .facebook-posts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 22px;
+    }
+
+    .facebook-post-card {
+      display: flex;
+      flex-direction: row;
+      aspect-ratio: auto;
+      min-width: 0;
+      min-height: 220px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #f1e4d8;
+      border-radius: 16px;
+      box-shadow: 0 6px 22px rgba(80, 48, 20, .07);
+    }
+
+    .facebook-post-image {
+      display: block;
+      flex: 0 0 42%;
+      width: 42%;
+      height: auto;
+      min-width: 0;
+      min-height: 0;
+      align-self: stretch;
+      object-fit: contain;
+      background: #f7eee6;
+    }
+
+    .facebook-post-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 4px;
+      min-height: 0;
+      overflow: hidden;
+      padding: 10px 12px;
+    }
+
+    .facebook-post-date {
+      flex: 0 0 auto;
+      color: #9a7356;
+      font-size: 12px;
+    }
+
+    .facebook-post-message {
+      color: #38302a;
+      font-size: 14px;
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+      white-space: pre-line;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 5;
+      line-clamp: 5;
+      overflow: hidden;
+    }
+
+    .facebook-post-link {
+      display: inline-block;
+      align-self: flex-start;
+      flex: 0 0 auto;
+      margin-top: 0;
+      padding-top: 3px;
+      color: #d96b19;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .facebook-post-link:hover,
+    .facebook-feed-more a:hover {
+      text-decoration: underline;
+    }
+
+    .facebook-feed-status {
+      grid-column: 1 / -1;
+      color: #75665a;
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    .facebook-feed-more {
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    .facebook-feed-more a {
+      display: inline-block;
+      padding: 10px 22px;
+      border: 1px solid #e77924;
+      border-radius: 999px;
+      color: #d96b19;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* 平板：三張卡片並排，自動縮小文字與間距 */
+    @media (min-width: 601px) and (max-width: 900px) {
+      .facebook-posts {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .facebook-post-content {
+        padding: 10px;
+        gap: 5px;
+      }
+
+      .facebook-post-date {
+        font-size: 11px;
+      }
+
+      .facebook-post-message {
+        font-size: 12px;
+        line-height: 1.5;
+        -webkit-line-clamp: 5;
+        line-clamp: 5;
+      }
+
+      .facebook-post-link {
+        font-size: 12px;
+      }
+    }
+
+    /* 手機：單欄顯示，卡片自動配合螢幕 */
+    @media (max-width: 600px) {
+      .facebook-feed {
+        padding: 22px 0 30px;
+      }
+
+      .facebook-posts {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+
+      .facebook-post-card {
+        width: min(100%, 360px);
+        justify-self: center;
+      }
+
+      .facebook-post-content {
+        padding: 12px;
+      }
+
+      .facebook-post-message {
+        font-size: 14px;
+        line-height: 1.6;
+      }
+    }
+  
+/* 三川 Facebook 卡片互動特效 */
+.facebook-post-card {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.facebook-post-image {
+  transition: transform 0.35s ease;
+}
+
+.facebook-post-card:hover {
+  transform: translateY(-6px);
+  border-color: #e77924;
+  box-shadow: 0 12px 28px rgba(80, 48, 20, 0.14);
+}
+
+.facebook-post-card:hover .facebook-post-image {
+  transform: none;
+}
+
+.facebook-post-link {
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.facebook-post-card:hover .facebook-post-link {
+  color: #c45b0d;
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .facebook-post-card,
+  .facebook-post-image,
+  .facebook-post-link {
+    transition: none;
+  }
+
+  .facebook-post-card:hover {
+    transform: none;
+  }
+
+  .facebook-post-card:hover .facebook-post-image,
+  .facebook-post-card:hover .facebook-post-link {
+    transform: none;
+  }
+}
+</style>
+
+  <link rel="stylesheet" href="intro.css?v=20261208-06">
 </head>
 
 
 <body>
+
+<div id="sanchuan-intro" aria-label="三川當舖品牌開場">
+  <div class="intro-content">
+    <img
+      class="intro-logo"
+      src="logo.png"
+      alt="三川當舖 Logo"
+      width="500"
+      height="500"
+    >
+
+    <div class="intro-title">
+      <span class="intro-char" data-char="三"></span>
+      <span class="intro-char" data-char="川"></span>
+      <span class="intro-char" data-char="當"></span>
+      <span class="intro-char intro-char-last" data-char="舖">
+        <img class="intro-seal" src="mangha-seal.png" alt="艋舺認證">
+      </span>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js"></script>
+<script src="intro.js?v=20261208-05"></script>
+
+
+
+<div class="site-background-glow" aria-hidden="true">
+  <div class="glow-orb glow-orb-1"></div>
+  <div class="glow-orb glow-orb-2"></div>
+  <div class="glow-orb glow-orb-3"></div>
+</div>
+
 
     <!-- ===== 右側浮動聯絡按鈕 ===== -->
 
@@ -139,6 +648,17 @@
         <a href="/" class="active">繁中</a>
         <span>|</span>
         <a href="/en/">EN</a>
+        <span>|</span>
+        <button
+  id="bgm-toggle"
+  class="bgm-toggle"
+  type="button"
+  aria-label="播放背景音樂"
+  aria-pressed="false"
+>
+  <span class="bgm-icon">🎵</span>
+  <span class="bgm-text">BGM OFF</span>
+</button>
       </div>
 
     </div>
@@ -151,29 +671,76 @@
   <main>
 
 
-    <!-- ===== Hero ===== -->
+<!-- ===== Hero ===== -->
 
     <section class="hero">
 
       <div class="hero-inner">
 
-        <div>
+        <div class="hero-main-content">
 
-          <h1>
-            萬華當舖｜三川當舖
-            <br>
-            <span>您的萬華好鄰居</span>
+          
+
+          <h1 class="hero-main-heading">
+            <span class="hero-title-main">萬華當舖｜三川當舖</span>
+            <span class="hero-title-sub">您的萬華好鄰居</span>
           </h1>
 
+          <!-- ===== 本週人氣 ===== -->
+<div
+  class="weekly-popularity"
+  aria-label="本週人氣"
+  style="
+    display:flex;
+    width:fit-content;
+    max-width:100%;
+    margin:18px auto 0;
+    align-items:center;
+    justify-content:center;
+    flex-direction:row;
+    flex-wrap:nowrap;
+    gap:9px;
+    white-space:nowrap;
 
-          <p>
+    opacity:0;
+    transform:translateY(30px);
+
+    animation:heroTextEnter 0.9s ease-out 0.25s both;
+  "
+>
+  <span class="weekly-popularity-icon" style="display:inline-block; width:auto; margin:0; padding:0; flex:0 0 auto; white-space:nowrap;">🔥</span>
+  <span class="weekly-popularity-label" style="display:inline-block; width:auto; margin:0; padding:0; flex:0 0 auto; white-space:nowrap;">本週人氣</span>
+  <span class="weekly-popularity-number" id="weeklyPopularity" style="display:inline-block; width:auto; margin:0; padding:0; flex:0 0 auto; white-space:nowrap;">0</span>
+  <span class="weekly-popularity-sub" style="display:inline-block; width:auto; margin:0; padding:0; flex:0 0 auto; white-space:nowrap;">人氣持續上升中</span>
+</div>
+<!-- ===== 本週人氣 END ===== -->
+
+
+
+          <p
+            style="
+              width:100%;
+              max-width:850px;
+              margin-left:auto !important;
+              margin-right:auto !important;
+              text-align:center !important;
+            "
+          >
             臨時需要資金，不一定要把事情搞得很複雜。
             三川當舖提供合法、透明的當舖服務，
             讓每一次周轉，都有清楚的流程與說明。
           </p>
 
 
-          <div class="tags">
+          <div
+              class="tags"
+              style="
+                justify-content:center !important;
+                align-items:center !important;
+                text-align:center !important;
+                width:100% !important;
+              "
+            >
 
             <div class="tag">
               ✓ 政府合法立案
@@ -194,15 +761,38 @@
           </div>
 
 
-<div class="buttons">
+<div
+            class="buttons"
+            style="
+              width:100% !important;
+              display:flex !important;
+              flex-direction:column !important;
+              align-items:center !important;
+              justify-content:center !important;
+              text-align:center !important;
+            "
+          >
 
-<div class="staff-contact">
+<div
+            class="staff-contact"
+            style="
+              width:100% !important;
+              max-width:900px !important;
+              margin-left:auto !important;
+              margin-right:auto !important;
+              text-align:center !important;
+            "
+          >
 
-  <h3>
+  <h3 style="text-align:center !important;">
     除了官方 LINE 客服，也有三川專員「鄭鑫詮」線上親自協助
   </h3>
 
-  <p>
+  <p style="
+    text-align:center !important;
+    margin-left:auto !important;
+    margin-right:auto !important;
+  ">
     不方便直接打電話？歡迎加三川專員 LINE，
     有問題可以先線上詢問。
     鄭鑫詮專員會協助你了解申辦流程、所需資料及相關問題。
@@ -213,8 +803,31 @@
         </div>
 
         
+        <!-- ===== 三川 Facebook 最新動態 ===== -->
+    <section class="facebook-feed" id="facebook-feed">
+      <div class="container">
+        <div class="section-title">
+          <h2>三川最新動態</h2>
+          <p>掌握三川當舖最新消息、生活分享與服務資訊</p>
+        </div>
+
+        <div class="facebook-posts" id="facebook-posts">
+          <p class="facebook-feed-status">最新動態載入中⋯⋯</p>
+        </div>
+
+        <div class="facebook-feed-more">
+          <a href="https://www.facebook.com/907045902486911/"
+             target="_blank" rel="noopener noreferrer">
+            前往三川 Facebook 粉絲專頁 →
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- ===== 三川 Facebook 最新動態結束 ===== -->
+
         <div style="grid-column: 1 / -1; text-align: center; margin: 25px 0;">
-          <a
+
+<a
             href="https://line.me/ti/p/~xinquan.tw"
             target="_blank"
             rel="noopener noreferrer"
@@ -233,9 +846,17 @@
         </div>
 
 
-        <div class="hero-card" style="text-align: center;">
+        <div class="hero-card hero-service-panel"
+          style="text-align:center !important;
+            text-align:center;
+            width:min(92vw,1250px) !important;
+            max-width:1250px !important;
+            margin-left:auto !important;
+            margin-right:auto !important;
+            align-self:center !important;
+          ">
 
-          <div style="
+          <div style="text-align:center !important;
             font-size: 13px;
             letter-spacing: 3px;
             color: #C7A15A;
@@ -245,24 +866,21 @@
           </div>
 
 
-          <h2>
+          <h2 style="text-align:center !important;">
             三川，專注做好每一次服務
           </h2>
 
 
-          <p style="
-            margin-top: 12px;
-            color: #D8D3CD;
-            font-size: 14px;
-            line-height: 1.9;
-          ">
-            我們知道，每一次資金需求都有自己的原因。
-            <br>
-            三川重視的不只是辦理，更是讓您清楚了解每一步。
-          </p>
+          <div class="hero-service-copy-center">
+  <p style="width:100% !important; max-width:none !important; margin-left:auto !important; margin-right:auto !important; text-align:center !important;">
+    我們知道，每一次資金需求都有自己的原因。
+    <br>
+    三川重視的不只是辦理，更是讓您清楚了解每一步。
+  </p>
+</div>
 
 
-          <div style="
+          <div style="text-align:center !important;
             width: 45px;
             height: 2px;
             background: #C7A15A;
@@ -271,24 +889,24 @@
           </div>
 
 
-          <div style="
+          <div class="hero-service-grid" style="text-align:center !important;
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 16px;
             text-align: left;
           ">
 
-            <div style="
+            <div style="text-align:center !important;
               padding: 20px;
               border: 1px solid rgba(199,161,90,0.25);
               border-radius: 4px;
               background: rgba(255,255,255,0.03);
             ">
-              <strong style="color: #C7A15A;">
+              <strong style="text-align:center !important;color: #C7A15A;">
                 ✓ 政府合法立案
               </strong>
 
-              <p style="
+              <p style="text-align:center !important;
                 margin-top: 6px;
                 color: #D8D3CD;
                 font-size: 13px;
@@ -298,17 +916,17 @@
             </div>
 
 
-            <div style="
+            <div style="text-align:center !important;
               padding: 20px;
               border: 1px solid rgba(199,161,90,0.25);
               border-radius: 4px;
               background: rgba(255,255,255,0.03);
             ">
-              <strong style="color: #C7A15A;">
+              <strong style="text-align:center !important;color: #C7A15A;">
                 ✓ 流程清楚透明
               </strong>
 
-              <p style="
+              <p style="text-align:center !important;
                 margin-top: 6px;
                 color: #D8D3CD;
                 font-size: 13px;
@@ -318,17 +936,17 @@
             </div>
 
 
-            <div style="
+            <div style="text-align:center !important;
               padding: 20px;
               border: 1px solid rgba(199,161,90,0.25);
               border-radius: 4px;
               background: rgba(255,255,255,0.03);
             ">
-              <strong style="color: #C7A15A;">
+              <strong style="text-align:center !important;color: #C7A15A;">
                 ✓ 多元物品評估
               </strong>
 
-              <p style="
+              <p style="text-align:center !important;
                 margin-top: 6px;
                 color: #D8D3CD;
                 font-size: 13px;
@@ -338,17 +956,17 @@
             </div>
 
 
-            <div style="
+            <div style="text-align:center !important;
               padding: 20px;
               border: 1px solid rgba(199,161,90,0.25);
               border-radius: 4px;
               background: rgba(255,255,255,0.03);
             ">
-              <strong style="color: #C7A15A;">
+              <strong style="text-align:center !important;color: #C7A15A;">
                 ✓ 符合條件快速審核
               </strong>
 
-              <p style="
+              <p style="text-align:center !important;
                 margin-top: 6px;
                 color: #D8D3CD;
                 font-size: 13px;
@@ -360,14 +978,14 @@
           </div>
 
 
-          <div style="
+          <div style="text-align:center !important;
             margin-top: 30px;
             padding: 20px 15px;
             border-top: 1px solid rgba(199,161,90,0.25);
             border-bottom: 1px solid rgba(199,161,90,0.25);
           ">
 
-            <div style="
+            <div style="text-align:center !important;
               color: #C7A15A;
               font-size: 13px;
               letter-spacing: 2px;
@@ -376,7 +994,7 @@
               SERVICE
             </div>
 
-            <div style="
+            <div style="text-align:center !important;
               display: flex;
               justify-content: center;
               gap: 35px;
@@ -398,22 +1016,20 @@
           </div>
 
 
-          <p style="
-            margin-top: 28px;
-            color: #FFFFFF;
-            font-size: 15px;
-            letter-spacing: 1px;
-          ">
-            有需要，不用複雜。
-            <strong style="color: #C7A15A;">
-              找三川。
-            </strong>
-          </p>
+          <div class="hero-service-ending-center">
+  <p style="width:100% !important; max-width:none !important; margin:45px auto 0 !important; text-align:center !important;">
+    有需要，不用複雜。
+    <strong style="text-align:center !important;">找三川。</strong>
+  </p>
+</div>
 
 
         </div>
 
-      </div>
+      
+        
+        
+</div>
 
     </section>
 
@@ -438,7 +1054,7 @@
 
         <div class="services">
 
-          <div class="service">
+          <div class="service service-card scroll-reveal reveal-delay-1">
 
             <div class="icon">
               🚗
@@ -456,7 +1072,7 @@
           </div>
 
 
-          <div class="service">
+          <div class="service service-card scroll-reveal reveal-delay-2">
 
             <div class="icon">
               🛵
@@ -474,7 +1090,7 @@
           </div>
 
 
-          <div class="service">
+          <div class="service service-card scroll-reveal reveal-delay-3">
 
             <div class="icon">
               💰
@@ -492,7 +1108,7 @@
           </div>
 
 
-          <div class="service">
+          <div class="service service-card scroll-reveal reveal-delay-4">
 
             <div class="icon">
               📱
@@ -515,7 +1131,7 @@
 
     </section>
 
-<div style="
+<div class="business-loan-banner scroll-reveal" style="
   margin-top: 35px;
   text-align: center;
   padding: 28px 20px;
@@ -536,6 +1152,7 @@
   </p>
 
   <a
+    class="business-loan-button"
     href="/business-car-loan/"
     style="
       display: inline-block;
@@ -552,7 +1169,135 @@
 
 </div>
     
-    <!-- ===== 為什麼選擇三川 ===== -->
+    
+<!-- ===== 三川服務流程 ===== -->
+
+<section class="process-section">
+
+  <div class="container">
+
+    <div class="section-title scroll-reveal">
+
+      <h2>
+        三川服務流程
+      </h2>
+
+      <p style="color:#000000 !important; font-weight:800 !important;">流程清楚透明，每一步都讓您了解後再決定</p>
+
+    </div>
+
+
+    <div class="process-timeline">
+
+      <div class="process-line">
+        <div class="process-line-progress"></div>
+      </div>
+
+
+      <div class="process-item scroll-reveal reveal-delay-1">
+
+        <div class="process-number">
+          01
+        </div>
+
+        <div class="process-content">
+
+          <div class="process-icon">
+            💬
+          </div>
+
+          <h3 style="color:#000000 !important; font-weight:800 !important;">諮詢需求</h3>
+
+          <p style="color:#000000 !important; font-weight:800 !important;">歡迎透過電話、官方 LINE
+            或三川專員先行諮詢。</p>
+
+        </div>
+
+      </div>
+
+
+      <div class="process-item scroll-reveal reveal-delay-2">
+
+        <div class="process-number">
+          02
+        </div>
+
+        <div class="process-content">
+
+          <div class="process-icon">
+            🔎
+          </div>
+
+          <h3 style="color:#000000 !important; font-weight:800 !important;">確認質押物</h3>
+
+          <p style="color:#000000 !important; font-weight:800 !important;">依照汽車、機車、黃金、
+            3C 等物品了解相關條件。</p>
+
+        </div>
+
+      </div>
+
+
+      <div class="process-item scroll-reveal reveal-delay-3">
+
+        <div class="process-number">
+          03
+        </div>
+
+        <div class="process-content">
+
+          <div class="process-icon">
+            ⚖️
+          </div>
+
+          <h3 style="color:#000000 !important; font-weight:800 !important;">現場評估</h3>
+
+          <p style="color:#000000 !important; font-weight:800 !important;">由三川依照實際物品與相關條件
+            進行評估及說明。</p>
+
+        </div>
+
+      </div>
+
+
+      <div class="process-item scroll-reveal reveal-delay-4">
+
+        <div class="process-number">
+          04
+        </div>
+
+        <div class="process-content">
+
+          <div class="process-icon">
+            ✓
+          </div>
+
+          <h3 style="color:#000000 !important; font-weight:800 !important;">符合條件完成審核</h3>
+
+          <p style="color:#000000 !important; font-weight:800 !important;">確認相關條件後，
+            符合條件者可於當日完成審核。</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="process-note scroll-reveal" style="color:#000000 !important; font-weight:800 !important; text-align:center !important;">
+
+      <span>✦</span>
+
+      每一步都先說明清楚，
+      讓您了解後再決定。
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ===== 為什麼選擇三川 ===== -->
 
     <section class="why">
 
@@ -573,7 +1318,7 @@
 
         <div class="services">
 
-          <div class="service">
+          <div class="service service-card scroll-reveal reveal-delay-1">
 
             <div class="icon">
               🏛️
@@ -591,7 +1336,7 @@
           </div>
 
 
-          <div class="service">
+          <div class="service service-card scroll-reveal reveal-delay-2">
 
             <div class="icon">
               🔎
@@ -609,7 +1354,7 @@
           </div>
 
 
-          <div class="service">
+          <div class="service service-card scroll-reveal reveal-delay-3">
 
             <div class="icon">
               ⚡
@@ -717,7 +1462,30 @@
       </div>
 
       <div class="case-info">
-        <p>📍 基隆市安樂區基金一路117-7號</p>
+        <div class="partner-addresses">
+          <p class="partner-address">📍 基隆市安樂區基金一路117-7號</p>
+          <p class="partner-address">📍 基隆市七堵區實踐路166號一樓</p>
+        </div>
+
+        <div class="partner-maps">
+          <div class="partner-map">
+            <iframe
+              src="https://maps.google.com/maps?q=YAMAHA大旺車業行%20基隆市安樂區基金一路117-7號&output=embed"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+
+          <div class="partner-map">
+            <iframe
+              src="https://maps.google.com/maps?q=基隆市七堵區實踐路166號一樓&output=embed"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
         <p>☎ (02)2433-7999</p>
       </div>
 
@@ -758,7 +1526,16 @@
       </div>
 
       <div class="case-info">
-        <p>📍 新北市三重區瑞德里仁壽街151號</p>
+        <p class="partner-address">📍 新北市三重區瑞德里仁壽街151號</p>
+
+<div class="partner-map">
+  <iframe
+    src="https://maps.google.com/maps?q=合境藝術紋身%20新北市三重區仁壽街151號&output=embed"
+    loading="lazy"
+    allowfullscreen
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
         <p>☎ 0909-627-190</p>
       </div>
 
@@ -799,7 +1576,16 @@
       </div>
 
       <div class="case-info">
-        <p>📍 臺北市大同區民權里承德路二段164號二樓</p>
+        <p class="partner-address">📍 臺北市大同區民權里承德路二段164號二樓</p>
+
+<div class="partner-map">
+  <iframe
+    src="https://maps.google.com/maps?q=KAWASAKI大千重車旗艦展示中心%20臺北市大同區承德路二段164號&output=embed"
+    loading="lazy"
+    allowfullscreen
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
         <p>💬 LINE：0216kai</p>
       </div>
 
@@ -909,7 +1695,7 @@
 </section>
 
     
-    <!-- ===== 聯絡我們 ===== -->
+<!-- ===== 聯絡我們 ===== -->
 
     <section class="contact">
 
@@ -994,13 +1780,480 @@
       <div class="footer-line"></div>
 
       <p class="footer-copy">
-        © 2026 三川當舖 All Rights Reserved.
+        © 2022 三川當舖 All Rights Reserved.
       </p>
 
     </div>
 
   </footer>
 
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const revealElements =
+    document.querySelectorAll(".scroll-reveal");
+
+  if (!("IntersectionObserver" in window)) {
+    revealElements.forEach(function (element) {
+      element.classList.add("is-visible");
+    });
+    return;
+  }
+
+  const revealObserver = new IntersectionObserver(
+    function (entries, observer) {
+
+      entries.forEach(function (entry) {
+
+        if (!entry.isIntersecting) return;
+
+        const element = entry.target;
+
+        /*
+         * 先觸發主要進場動畫
+         */
+        requestAnimationFrame(function () {
+          element.classList.add("is-visible");
+        });
+
+        /*
+         * 如果是服務流程區域，
+         * 同步啟動時間軸動畫
+         */
+        if (element.closest(".process-section")) {
+          const processSection =
+            element.closest(".process-section");
+
+          processSection.classList.add("process-active");
+        }
+
+        /*
+         * 每個元素只播放一次
+         */
+        observer.unobserve(element);
+
+      });
+
+    },
+    {
+      threshold: 0.15,
+      rootMargin: "0px 0px -8% 0px"
+    }
+  );
+
+  revealElements.forEach(function (element) {
+    revealObserver.observe(element);
+  });
+
+});
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const timeline = document.querySelector(".process-timeline");
+  const progress = document.querySelector(".process-line-progress");
+
+  if (!timeline || !progress) return;
+
+  function updateProcessLine() {
+
+    const rect = timeline.getBoundingClientRect();
+    const windowHeight = window.innerHeight;
+
+    let progressValue =
+      (windowHeight * 0.75 - rect.top) / rect.height;
+
+    progressValue = Math.max(0, Math.min(1, progressValue));
+
+    progress.style.height =
+      (progressValue * 100) + "%";
+  }
+
+  window.addEventListener(
+    "scroll",
+    updateProcessLine,
+    { passive: true }
+  );
+
+  window.addEventListener(
+    "resize",
+    updateProcessLine
+  );
+
+  updateProcessLine();
+
+});
+</script>
+
+
+<!-- ===== 背景音樂播放器 ===== -->
+
+<audio id="site-bgm" loop preload="none">
+  <source src="/bgm.mp3" type="audio/mpeg">
+</audio>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const audio = document.getElementById("site-bgm");
+  const button = document.getElementById("bgm-toggle");
+  const text = button.querySelector(".bgm-text");
+
+  if (!audio || !button) return;
+
+  audio.volume = 0.18;
+
+  function updateButton(isPlaying) {
+    button.classList.toggle("is-playing", isPlaying);
+
+    button.setAttribute(
+      "aria-pressed",
+      isPlaying ? "true" : "false"
+    );
+
+    button.setAttribute(
+      "aria-label",
+      isPlaying ? "關閉背景音樂" : "播放背景音樂"
+    );
+
+    text.textContent =
+      isPlaying ? "BGM ON" : "BGM OFF";
+  }
+
+  function playMusic() {
+
+    audio.volume = 0;
+
+    audio.play().then(function () {
+
+      let volume = 0;
+
+      const fadeIn = setInterval(function () {
+
+        volume += 0.02;
+
+        if (volume >= 0.18) {
+          volume = 0.18;
+          clearInterval(fadeIn);
+        }
+
+        audio.volume = volume;
+
+      }, 40);
+
+      localStorage.setItem("sanchuan_bgm", "on");
+      updateButton(true);
+
+    }).catch(function () {
+
+      updateButton(false);
+
+    });
+  }
+
+  button.addEventListener("click", function (event) {
+
+    event.stopPropagation();
+
+    if (audio.paused) {
+      playMusic();
+    } else {
+
+      let volume = audio.volume;
+
+      const fadeOut = setInterval(function () {
+
+        volume -= 0.02;
+
+        if (volume <= 0) {
+
+          volume = 0;
+          audio.pause();
+
+          clearInterval(fadeOut);
+
+          localStorage.setItem("sanchuan_bgm", "off");
+          updateButton(false);
+        }
+
+        audio.volume = volume;
+
+      }, 40);
+    }
+  });
+
+  /*
+     第一次進站：
+     預設自動播放
+  */
+
+  const savedState = localStorage.getItem("sanchuan_bgm");
+
+  if (savedState !== "off") {
+
+    playMusic();
+
+    /*
+       如果瀏覽器阻擋自動播放，
+       使用者第一次點擊頁面後自動播放
+    */
+
+    const startAfterInteraction = function () {
+
+      if (audio.paused && localStorage.getItem("sanchuan_bgm") !== "off") {
+        playMusic();
+      }
+
+      document.removeEventListener(
+        "click",
+        startAfterInteraction
+      );
+
+      document.removeEventListener(
+        "touchstart",
+        startAfterInteraction
+      );
+
+    };
+
+    document.addEventListener(
+      "click",
+      startAfterInteraction,
+      { once: true }
+    );
+
+    document.addEventListener(
+      "touchstart",
+      startAfterInteraction,
+      { once: true }
+    );
+
+  } else {
+
+    updateButton(false);
+
+  }
+
+});
+</script>
+
+
+
+<script>
+/* =================================
+   三川本週人氣
+   每週日 00:00（台灣時間）自動更換
+================================= */
+document.addEventListener("DOMContentLoaded", function () {
+  const counter = document.getElementById("weeklyPopularity");
+  if (!counter) return;
+
+  const MIN = 1500;
+  const MAX = 2000;
+
+  function getTaipeiDateParts() {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Taipei",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      weekday: "short"
+    }).formatToParts(new Date());
+
+    const result = {};
+
+    parts.forEach(function (part) {
+      if (part.type !== "literal") {
+        result[part.type] = part.value;
+      }
+    });
+
+    return result;
+  }
+
+  function getWeekKey() {
+    const parts = getTaipeiDateParts();
+
+    const weekdays = {
+      Sun: 0,
+      Mon: 1,
+      Tue: 2,
+      Wed: 3,
+      Thu: 4,
+      Fri: 5,
+      Sat: 6
+    };
+
+    const dayIndex = weekdays[parts.weekday];
+
+    const taipeiDate = new Date(Date.UTC(
+      Number(parts.year),
+      Number(parts.month) - 1,
+      Number(parts.day)
+    ));
+
+    taipeiDate.setUTCDate(taipeiDate.getUTCDate() - dayIndex);
+
+    return taipeiDate.toISOString().slice(0, 10);
+  }
+
+  function createWeeklyNumber(weekKey) {
+    let hash = 2166136261;
+
+    for (let i = 0; i < weekKey.length; i++) {
+      hash ^= weekKey.charCodeAt(i);
+      hash +=
+        (hash << 1) +
+        (hash << 4) +
+        (hash << 7) +
+        (hash << 8) +
+        (hash << 24);
+    }
+
+    hash >>>= 0;
+
+    return MIN + (hash % (MAX - MIN + 1));
+  }
+
+  const weekKey = getWeekKey();
+  const target = createWeeklyNumber(weekKey);
+  const duration = 1200;
+  let startTime = null;
+
+  function animateNumber(currentTime) {
+    if (startTime === null) {
+      startTime = currentTime;
+    }
+
+    const progress = Math.min((currentTime - startTime) / duration, 1);
+
+    // Ease-out
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.floor(target * eased);
+
+    counter.textContent = current.toLocaleString("zh-TW");
+
+    if (progress < 1) {
+      requestAnimationFrame(animateNumber);
+    } else {
+      counter.textContent = target.toLocaleString("zh-TW");
+    }
+  }
+
+  setTimeout(function () {
+    requestAnimationFrame(animateNumber);
+  }, 250);
+});
+</script>
+
+
+<script id="facebook-feed-script">
+(function () {
+  const container = document.getElementById("facebook-posts");
+  if (!container) return;
+
+  function addText(parent, tag, className, value) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    element.textContent = value;
+    parent.appendChild(element);
+    return element;
+  }
+
+  function formatDate(value) {
+    if (!value) return "";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "";
+    return new Intl.DateTimeFormat("zh-TW", {
+      timeZone: "Asia/Taipei",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).format(date);
+  }
+
+  fetch("/data/facebook-posts.json?t=" + Date.now(), {
+    cache: "no-store"
+  })
+    .then(function (response) {
+      if (!response.ok) throw new Error("貼文資料讀取失敗");
+      return response.json();
+    })
+    .then(function (data) {
+      const posts = Array.isArray(data)
+        ? data
+        : (Array.isArray(data.posts) ? data.posts : []);
+
+      container.replaceChildren();
+
+      if (!posts.length) {
+        addText(container, "p", "facebook-feed-status",
+          "目前沒有可顯示的最新動態，歡迎前往 Facebook 查看。");
+        return;
+      }
+
+      posts.slice(0, 3).forEach(function (post) {
+        const card = document.createElement("article");
+        card.className = "facebook-post-card";
+
+        if (typeof post.full_picture === "string" &&
+            /^https:\/\/.+/i.test(post.full_picture)) {
+          const image = document.createElement("img");
+          image.className = "facebook-post-image";
+          image.src = post.full_picture;
+          image.alt = "三川當舖 Facebook 貼文圖片";
+          image.loading = "lazy";
+          image.referrerPolicy = "no-referrer";
+          card.appendChild(image);
+        }
+
+        const content = document.createElement("div");
+        content.className = "facebook-post-content";
+
+        const date = formatDate(post.created_time);
+        if (date) {
+          addText(content, "div", "facebook-post-date", date);
+        }
+
+        const message = typeof post.message === "string"
+          ? post.message.trim()
+          : "";
+
+        addText(
+          content,
+          "div",
+          "facebook-post-message",
+          message || "三川當舖最新動態，歡迎點擊查看完整貼文。"
+        );
+
+        if (typeof post.permalink_url === "string" &&
+            /^https:\/\/(www\.)?facebook\.com\//i.test(post.permalink_url)) {
+          const link = document.createElement("a");
+          link.className = "facebook-post-link";
+          link.href = post.permalink_url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "閱讀完整動態 →";
+          content.appendChild(link);
+        }
+
+        card.appendChild(content);
+        container.appendChild(card);
+      });
+    })
+    .catch(function () {
+      container.replaceChildren();
+      addText(container, "p", "facebook-feed-status",
+        "最新動態暫時無法載入，請前往三川 Facebook 粉絲專頁查看。");
+    });
+})();
+</script>
 
 </body>
 </html>

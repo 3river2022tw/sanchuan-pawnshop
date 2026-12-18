@@ -1469,3 +1469,2660 @@ footer p {
     }
 }
 
+/* =================================
+   三川首頁｜高級 Landing Page 動畫
+================================= */
+
+/* Hero 整體進場 */
+.hero {
+  position: relative;
+  overflow: hidden;
+  animation: heroEnter 1s ease-out both;
+}
+
+/* Hero 背景橘色光暈 */
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 620px;
+  height: 620px;
+  right: -220px;
+  top: -220px;
+  background: radial-gradient(
+    circle,
+    rgba(247, 147, 30, 0.20) 0%,
+    rgba(247, 147, 30, 0.09) 35%,
+    rgba(247, 147, 30, 0.025) 55%,
+    transparent 72%
+  );
+  pointer-events: none;
+  animation: heroGlow 8s ease-in-out infinite alternate;
+}
+
+/* 左下淡淡的第二層光影 */
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  left: -180px;
+  bottom: -200px;
+  background: radial-gradient(
+    circle,
+    rgba(199, 161, 90, 0.08) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  animation: heroGlow2 10s ease-in-out infinite alternate;
+}
+
+
+/* Hero 標題 */
+.hero h1 {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: heroTextEnter 1s ease-out forwards;
+  animation-delay: 0.25s;
+}
+
+
+/* Hero 說明文字 */
+.hero p {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroTextEnter 0.9s ease-out forwards;
+  animation-delay: 0.55s;
+}
+
+
+/* 標籤區 */
+.hero .tags {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroTextEnter 0.9s ease-out forwards;
+  animation-delay: 0.8s;
+}
+
+
+/* 標籤微互動 */
+.hero .tag {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.hero .tag:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+
+/* 專員區 */
+.staff-contact {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroTextEnter 0.9s ease-out forwards;
+  animation-delay: 1s;
+}
+
+
+/* 專員按鈕 */
+.staff-contact + * a {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.staff-contact + * a:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 8px 25px rgba(247, 147, 30, 0.25);
+}
+
+
+/* Hero 卡片 */
+.hero-card {
+  opacity: 0;
+  transform: translateY(25px);
+  animation: heroTextEnter 1s ease-out forwards;
+  animation-delay: 1.15s;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.hero-card:hover {
+  transform: translateY(-4px);
+}
+
+
+/* =================================
+   動畫
+================================= */
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+
+@keyframes heroTextEnter {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+@keyframes heroGlow {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.92);
+    opacity: 0.78;
+  }
+
+  50% {
+    transform: translate3d(-32px, 24px, 0) scale(1.16);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate3d(-55px, 38px, 0) scale(1.28);
+    opacity: 0.84;
+  }
+}
+
+
+@keyframes heroGlow2 {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(35px, -25px, 0);
+  }
+}
+
+
+/* =================================
+   手機版：降低動畫幅度
+================================= */
+
+@media (max-width: 768px) {
+
+  .hero::before {
+    width: 360px;
+    height: 360px;
+    right: -160px;
+    top: -120px;
+  }
+
+  .hero::after {
+    width: 280px;
+    height: 280px;
+    left: -150px;
+    bottom: -150px;
+  }
+
+}
+
+
+/* 使用者若設定減少動畫，尊重系統設定 */
+@media (prefers-reduced-motion: reduce) {
+
+  .hero,
+  .hero h1,
+  .hero p,
+  .hero .tags,
+  .staff-contact,
+  .hero-card {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero::before,
+  .hero::after {
+    animation: none;
+  }
+
+}
+
+/* =================================
+   三川｜Landing Page Scroll 動畫
+================================= */
+
+/* Scroll Reveal */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 卡片依序出現 */
+.reveal-delay-1 {
+  transition-delay: 0.10s;
+}
+
+.reveal-delay-2 {
+  transition-delay: 0.22s;
+}
+
+.reveal-delay-3 {
+  transition-delay: 0.34s;
+}
+
+.reveal-delay-4 {
+  transition-delay: 0.46s;
+}
+
+
+/* =================================
+   高級服務卡片 Hover
+================================= */
+
+.service-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.18);
+}
+
+/* 橘色光線掃過 */
+.service-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 70%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(247, 147, 30, 0.10),
+    transparent
+  );
+
+  transform: skewX(-18deg);
+  transition: left 0.7s ease;
+  pointer-events: none;
+}
+
+.service-card:hover::after {
+  left: 140%;
+}
+
+/* Icon 微放大 */
+.service-card .icon {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover .icon {
+  transform: scale(1.12);
+}
+
+
+/* =================================
+   營業車借款 Banner
+================================= */
+
+.business-loan-banner {
+  position: relative;
+  overflow: hidden;
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.business-loan-banner:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.16);
+}
+
+.business-loan-button {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.business-loan-button:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 8px 24px rgba(247, 147, 30, 0.28);
+}
+
+
+/* =================================
+   行動裝置
+================================= */
+
+@media (max-width: 768px) {
+
+  .service-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .business-loan-banner:hover {
+    transform: translateY(-3px);
+  }
+
+}
+
+
+/* =================================
+   減少動畫
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .scroll-reveal,
+  .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .service-card,
+  .business-loan-banner,
+  .business-loan-button {
+    transition: none;
+  }
+
+}
+
+/* =================================
+   三川｜服務流程動態時間軸
+================================= */
+
+.process-section {
+  position: relative;
+  padding: 110px 0;
+  overflow: hidden;
+}
+
+
+/* =================================
+   時間軸
+================================= */
+
+.process-timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 70px auto 0;
+}
+
+
+/* 中央主線 */
+
+.process-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+
+  background: rgba(199, 161, 90, 0.18);
+
+  transform: translateX(-50%);
+  overflow: hidden;
+}
+
+
+/* 橘金色進度線 */
+
+.process-line-progress {
+  width: 100%;
+  height: 0;
+
+  background: linear-gradient(
+    to bottom,
+    #F7931E 0%,
+    #F7931E 45%,
+    #C7A15A 100%
+  );
+
+  box-shadow:
+    0 0 10px rgba(247, 147, 30, 0.28);
+
+  transition:
+    height 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* =================================
+   每個流程
+================================= */
+
+.process-item {
+  position: relative;
+  display: flex;
+  width: 50%;
+  margin-bottom: 70px;
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* 左右交錯 */
+
+.process-item:nth-child(odd) {
+  margin-left: 0;
+  padding-right: 70px;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.process-item:nth-child(even) {
+  margin-left: 50%;
+  padding-left: 70px;
+  text-align: left;
+}
+
+
+/* =================================
+   編號圓圈
+================================= */
+
+.process-number {
+  position: absolute;
+  top: 0;
+
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid rgba(199, 161, 90, 0.5);
+  border-radius: 50%;
+
+  background: #171717;
+
+  color: #C7A15A;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+
+  z-index: 2;
+
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.5s ease,
+    border-color 0.5s ease,
+    color 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+
+/* 左側圓圈 */
+
+.process-item:nth-child(odd) .process-number {
+  right: -26px;
+}
+
+
+/* 右側圓圈 */
+
+.process-item:nth-child(even) .process-number {
+  left: -26px;
+}
+
+
+/* =================================
+   流程 01 → 02 → 03 → 04 依序進場
+================================= */
+
+.process-item.reveal-delay-1 {
+  transition-delay: 0.10s;
+}
+
+.process-item.reveal-delay-2 {
+  transition-delay: 0.55s;
+}
+
+.process-item.reveal-delay-3 {
+  transition-delay: 1.00s;
+}
+
+.process-item.reveal-delay-4 {
+  transition-delay: 1.45s;
+}
+
+
+/* 內容同步延遲 */
+
+.process-item.reveal-delay-1 .process-content {
+  transition-delay: 0.20s;
+}
+
+.process-item.reveal-delay-2 .process-content {
+  transition-delay: 0.65s;
+}
+
+.process-item.reveal-delay-3 .process-content {
+  transition-delay: 1.10s;
+}
+
+.process-item.reveal-delay-4 .process-content {
+  transition-delay: 1.55s;
+}
+
+
+/* 節點依序亮起 */
+
+.process-item.reveal-delay-1 .process-number {
+  transition-delay: 0.10s;
+}
+
+.process-item.reveal-delay-2 .process-number {
+  transition-delay: 0.55s;
+}
+
+.process-item.reveal-delay-3 .process-number {
+  transition-delay: 1.00s;
+}
+
+.process-item.reveal-delay-4 .process-number {
+  transition-delay: 1.45s;
+}
+
+
+/* =================================
+   圓圈亮起
+================================= */
+
+.process-item.is-visible .process-number {
+  background: #F7931E;
+  border-color: #F7931E;
+  color: #111;
+
+  box-shadow:
+    0 0 0 7px rgba(247, 147, 30, 0.08),
+    0 0 25px rgba(247, 147, 30, 0.20);
+
+  transform: scale(1.05);
+}
+
+
+/* =================================
+   流程內容
+================================= */
+
+.process-content {
+  max-width: 320px;
+
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.process-item.is-visible .process-content {
+  transform: translateX(0);
+}
+
+
+/* 左側內容初始位置 */
+
+.process-item:nth-child(odd) .process-content {
+  transform: translateX(-18px);
+}
+
+
+/* 右側內容初始位置 */
+
+.process-item:nth-child(even) .process-content {
+  transform: translateX(18px);
+}
+
+
+/* Icon */
+
+.process-icon {
+  font-size: 30px;
+  margin-bottom: 12px;
+
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.process-item:hover .process-icon {
+  transform: scale(1.12);
+}
+
+
+/* =================================
+   標題
+================================= */
+
+.process-content h3 {
+  margin-bottom: 10px;
+  color: #FFFFFF;
+  font-size: 21px;
+}
+
+
+/* =================================
+   文字
+================================= */
+
+.process-content p {
+  margin: 0;
+  color: #D8D3CD;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+
+/* =================================
+   底部提醒
+================================= */
+
+.process-note {
+  max-width: 650px;
+  margin: 20px auto 0;
+}
+
+
+/* =================================
+   流程區啟動後的時間軸
+================================= */
+
+.process-section.process-active .process-line-progress {
+  height: 100%;
+}
+
+
+/* =================================
+   營業車借款 Banner｜分層進場
+================================= */
+
+.business-loan-banner h3,
+.business-loan-banner p,
+.business-loan-banner .business-loan-button {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* Banner 進入畫面後 */
+
+.business-loan-banner.is-visible h3 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.15s;
+}
+
+.business-loan-banner.is-visible p {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.35s;
+}
+
+.business-loan-banner.is-visible .business-loan-button {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.55s;
+}
+
+
+/* 🚕 小幅度品牌動態 */
+
+.business-loan-banner.is-visible h3 {
+  animation: businessCarTitle 1.8s ease-out 0.15s both;
+}
+
+@keyframes businessCarTitle {
+
+  0% {
+    transform: translateY(16px);
+  }
+
+  70% {
+    transform: translateY(-2px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+
+}
+
+
+/* Hover 時 Banner 更有層次 */
+
+.business-loan-banner:hover {
+  border-color: rgba(199, 161, 90, 0.55) !important;
+}
+
+
+/* 按鈕 Hover */
+
+.business-loan-button:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+
+
+/* =================================
+   減少動畫
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .business-loan-banner h3,
+  .business-loan-banner p,
+  .business-loan-banner .business-loan-button {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+
+}
+
+/* =================================
+   手機版
+================================= */
+
+@media (max-width: 768px) {
+
+  .process-section {
+    padding: 80px 0;
+  }
+
+  .process-timeline {
+    margin-top: 55px;
+    padding-left: 34px;
+  }
+
+  .process-line {
+    left: 10px;
+    transform: none;
+  }
+
+  .process-item,
+  .process-item:nth-child(odd),
+  .process-item:nth-child(even) {
+    width: 100%;
+    margin-left: 0;
+    padding-left: 48px;
+    padding-right: 0;
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .process-item:nth-child(odd) .process-number,
+  .process-item:nth-child(even) .process-number {
+    left: -16px;
+    right: auto;
+  }
+
+  .process-item:nth-child(odd) .process-content,
+  .process-item:nth-child(even) .process-content {
+    transform: translateX(15px);
+  }
+
+  .process-item.is-visible .process-content {
+    transform: translateX(0);
+  }
+
+}
+
+
+/* =================================
+   減少動畫
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .process-line-progress {
+    height: 100% !important;
+    transition: none;
+  }
+
+  .process-item,
+  .process-content,
+  .process-number,
+  .process-icon {
+    transition: none;
+    transform: none !important;
+  }
+
+}
+/* =================================
+   手機版
+================================= */
+
+@media (max-width: 768px) {
+
+  .process-section {
+    padding: 80px 0;
+  }
+
+  .process-timeline {
+    margin-top: 50px;
+    padding-left: 25px;
+  }
+
+  .process-line {
+    left: 25px;
+    transform: none;
+  }
+
+  .process-item,
+  .process-item:nth-child(odd),
+  .process-item:nth-child(even) {
+    width: 100%;
+    margin-left: 0;
+    padding-left: 65px;
+    padding-right: 0;
+    justify-content: flex-start;
+    text-align: left;
+    margin-bottom: 55px;
+  }
+
+  .process-number,
+  .process-item:nth-child(odd) .process-number,
+  .process-item:nth-child(even) .process-number {
+    left: 0;
+    right: auto;
+    width: 50px;
+    height: 50px;
+  }
+
+  .process-content {
+    max-width: none;
+  }
+
+  .process-content h3 {
+    font-size: 19px;
+  }
+
+  .process-content p {
+    font-size: 13px;
+  }
+
+  .process-note {
+    margin-top: 5px;
+    font-size: 13px;
+  }
+
+}
+
+
+/* 減少動畫 */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .process-line-progress,
+  .process-number,
+  .process-icon {
+    transition: none;
+  }
+
+}
+
+
+/* =================================
+   Header BGM 按鈕
+================================= */
+
+.language-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.language-switch .bgm-toggle {
+  position: static;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 4px 9px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.language-switch .bgm-toggle .bgm-icon {
+  font-size: 14px;
+}
+
+.language-switch .bgm-toggle .bgm-text {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .language-switch {
+    gap: 7px;
+  }
+
+  .language-switch .bgm-toggle {
+    padding: 4px 7px;
+  }
+
+  .language-switch .bgm-toggle .bgm-text {
+    font-size: 10px;
+  }
+}
+
+/* =================================
+   三川｜高級質感 BGM 按鈕
+================================= */
+
+.language-switch .bgm-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  height: 30px;
+  padding: 0 11px;
+
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  border-radius: 999px;
+
+  background: rgba(20, 16, 14, 0.88);
+  color: #d8b76a;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+
+  cursor: pointer;
+  white-space: nowrap;
+
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  transition:
+    all 0.3s ease;
+
+  overflow: hidden;
+}
+
+/* 微微的金色光 */
+.language-switch .bgm-toggle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    120deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.12) 50%,
+    transparent 75%
+  );
+
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+}
+
+/* 滑鼠移入 */
+.language-switch .bgm-toggle:hover {
+  border-color: #d8b76a;
+  color: #f1d98a;
+
+  background: rgba(35, 27, 22, 0.95);
+
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.25),
+    0 0 10px rgba(212, 175, 55, 0.15);
+}
+
+.language-switch .bgm-toggle:hover::before {
+  transform: translateX(120%);
+}
+
+/* 音符 */
+.language-switch .bgm-icon {
+  position: relative;
+  z-index: 1;
+
+  font-size: 13px;
+  line-height: 1;
+
+  filter: grayscale(20%);
+}
+
+/* 文字 */
+.language-switch .bgm-text {
+  position: relative;
+  z-index: 1;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.8px;
+}
+
+/* =================================
+   BGM ON 狀態
+================================= */
+
+.language-switch .bgm-toggle.is-playing {
+  border-color: rgba(212, 175, 55, 0.9);
+
+  color: #f0d27b;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(55, 40, 25, 0.95),
+      rgba(25, 20, 17, 0.95)
+    );
+
+  box-shadow:
+    0 3px 12px rgba(0, 0, 0, 0.25),
+    0 0 12px rgba(212, 175, 55, 0.22),
+    inset 0 0 8px rgba(212, 175, 55, 0.06);
+}
+
+/* ON 時音符微微跳動 */
+.language-switch .bgm-toggle.is-playing .bgm-icon {
+  animation: bgmNotePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes bgmNotePulse {
+
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: translateY(-2px);
+    opacity: 1;
+  }
+}
+
+/* =================================
+   手機版
+================================= */
+
+@media (max-width: 768px) {
+
+  .language-switch .bgm-toggle {
+    height: 28px;
+    padding: 0 8px;
+
+    gap: 4px;
+  }
+
+  .language-switch .bgm-toggle .bgm-icon {
+    font-size: 12px;
+  }
+
+  .language-switch .bgm-toggle .bgm-text {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+}
+
+
+/* =================================
+   三川｜異業合作 Google 地圖連結
+================================= */
+
+.partner-address {
+  line-height: 1.9;
+}
+
+.partner-address > a:first-of-type {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.partner-address > a:first-of-type:hover {
+  color: #F7931E;
+}
+
+.partner-map-link {
+  display: inline-block;
+  margin-left: 10px;
+  color: #F7931E !important;
+  text-decoration: none !important;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.partner-map-link:hover {
+  color: #C7A15A !important;
+  transform: translateX(3px);
+}
+
+@media (max-width: 600px) {
+  .partner-map-link {
+    display: block;
+    margin-left: 0;
+    margin-top: 4px;
+  }
+}
+
+/* =================================
+   三川｜異業合作 Google Maps 小地圖
+================================= */
+
+.partner-map {
+  width: 100%;
+  height: 200px;
+  margin-top: 18px;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid rgba(199,161,90,0.28);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.14);
+  background: #222;
+}
+
+.partner-map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .partner-map {
+    height: 180px;
+    margin-top: 15px;
+    border-radius: 7px;
+  }
+}
+
+/* =================================
+   減少動畫模式
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  body::before,
+  body::after {
+    animation: none;
+  }
+
+}
+
+
+/* =================================
+   三川｜全站固定背景光暈
+   從首頁一路延伸到最底部
+================================= */
+
+body {
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 全站背景光暈層 */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(18px);
+  z-index: 0;
+}
+
+/* 右側橘金光暈 */
+body::before {
+  width: 680px;
+  height: 680px;
+
+  right: -300px;
+  top: 5vh;
+
+  background: radial-gradient(
+    circle,
+    rgba(247, 147, 30, 0.16) 0%,
+    rgba(247, 147, 30, 0.08) 32%,
+    rgba(199, 161, 90, 0.035) 52%,
+    transparent 72%
+  );
+
+  animation: pageGlowRight 18s ease-in-out infinite alternate;
+}
+
+/* 左側酒紅金色光暈 */
+body::after {
+  width: 600px;
+  height: 600px;
+
+  left: -300px;
+  top: 45vh;
+
+  background: radial-gradient(
+    circle,
+    rgba(122, 33, 25, 0.11) 0%,
+    rgba(199, 161, 90, 0.06) 35%,
+    transparent 72%
+  );
+
+  animation: pageGlowLeft 22s ease-in-out infinite alternate;
+}
+
+
+/* =================================
+   右側光暈動態
+================================= */
+
+@keyframes pageGlowRight {
+
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.88);
+    opacity: 0.65;
+  }
+
+  50% {
+    transform: translate3d(-70px, 80px, 0) scale(1.08);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate3d(-130px, 170px, 0) scale(1.24);
+    opacity: 0.72;
+  }
+}
+
+
+/* =================================
+   左側光暈動態
+================================= */
+
+@keyframes pageGlowLeft {
+
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.88);
+    opacity: 0.55;
+  }
+
+  50% {
+    transform: translate3d(80px, -70px, 0) scale(1.10);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: translate3d(150px, -150px, 0) scale(1.22);
+    opacity: 0.65;
+  }
+}
+
+
+/* =================================
+   讓網站內容位於背景光暈上方
+================================= */
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* =================================
+   手機版
+================================= */
+
+@media (max-width: 768px) {
+
+  body::before {
+    width: 400px;
+    height: 400px;
+    right: -190px;
+  }
+
+  body::after {
+    width: 360px;
+    height: 360px;
+    left: -180px;
+  }
+
+}
+
+
+/* =================================
+   減少動畫
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  body::before,
+  body::after {
+    animation: none;
+  }
+
+}
+
+
+/* =================================
+   三川｜真正全站背景泡泡
+================================= */
+
+.site-background-glow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 所有網站內容在泡泡上面 */
+body > *:not(.site-background-glow) {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* =================================
+   泡泡
+================================= */
+
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(14px);
+  will-change: transform;
+}
+
+
+/* 🟠 右上橘金 */
+.glow-orb-1 {
+  width: 620px;
+  height: 620px;
+
+  right: -260px;
+  top: 5%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(247,147,30,0.18) 0%,
+      rgba(247,147,30,0.09) 32%,
+      rgba(199,161,90,0.04) 52%,
+      transparent 72%
+    );
+
+  animation: orbFloat1 18s ease-in-out infinite alternate;
+}
+
+
+/* 🍷 左中酒紅 */
+.glow-orb-2 {
+  width: 560px;
+  height: 560px;
+
+  left: -250px;
+  top: 42%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(122,33,25,0.13) 0%,
+      rgba(199,161,90,0.06) 38%,
+      transparent 72%
+    );
+
+  animation: orbFloat2 21s ease-in-out infinite alternate;
+}
+
+
+/* 🟡 下方金色 */
+.glow-orb-3 {
+  width: 520px;
+  height: 520px;
+
+  right: 8%;
+  top: 78%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(199,161,90,0.11) 0%,
+      rgba(247,147,30,0.045) 38%,
+      transparent 72%
+    );
+
+  animation: orbFloat3 24s ease-in-out infinite alternate;
+}
+
+
+/* =================================
+   泡泡動畫
+================================= */
+
+@keyframes orbFloat1 {
+
+  0% {
+    transform: translate3d(0,0,0) scale(0.88);
+    opacity: 0.65;
+  }
+
+  50% {
+    transform: translate3d(-70px,70px,0) scale(1.08);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate3d(-120px,150px,0) scale(1.22);
+    opacity: 0.72;
+  }
+
+}
+
+
+@keyframes orbFloat2 {
+
+  0% {
+    transform: translate3d(0,0,0) scale(0.9);
+    opacity: 0.55;
+  }
+
+  50% {
+    transform: translate3d(90px,-60px,0) scale(1.08);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: translate3d(140px,-130px,0) scale(1.2);
+    opacity: 0.65;
+  }
+
+}
+
+
+@keyframes orbFloat3 {
+
+  0% {
+    transform: translate3d(0,0,0) scale(0.9);
+    opacity: 0.45;
+  }
+
+  50% {
+    transform: translate3d(-80px,-50px,0) scale(1.08);
+    opacity: 0.75;
+  }
+
+  100% {
+    transform: translate3d(70px,-110px,0) scale(1.18);
+    opacity: 0.55;
+  }
+
+}
+
+
+/* =================================
+   手機版
+================================= */
+
+@media (max-width: 768px) {
+
+  .glow-orb-1 {
+    width: 380px;
+    height: 380px;
+    right: -180px;
+  }
+
+  .glow-orb-2 {
+    width: 340px;
+    height: 340px;
+    left: -170px;
+  }
+
+  .glow-orb-3 {
+    width: 320px;
+    height: 320px;
+    right: -100px;
+  }
+
+}
+
+
+/* =================================
+   減少動畫
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .glow-orb-1,
+  .glow-orb-2,
+  .glow-orb-3 {
+    animation: none;
+  }
+
+}
+
+
+/* =========================================
+   三川｜全站 Hero 同款泡泡動畫
+   放大／縮小／漂移
+========================================= */
+
+/* 背景泡泡層 */
+.site-background-glow {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+
+/* 網站內容壓在泡泡上方 */
+body > *:not(.site-background-glow) {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* =========================================
+   泡泡基本樣式
+========================================= */
+
+.site-background-glow .glow-orb {
+  position: absolute;
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle,
+    rgba(247,147,30,0.20) 0%,
+    rgba(247,147,30,0.11) 28%,
+    rgba(199,161,90,0.055) 48%,
+    rgba(247,147,30,0.025) 60%,
+    transparent 74%
+  );
+
+  filter: blur(2px);
+
+  will-change: transform, opacity;
+
+  box-shadow:
+    0 0 45px rgba(247,147,30,0.08),
+    0 0 90px rgba(199,161,90,0.045);
+}
+
+
+/* =========================================
+   泡泡 1
+   右上
+========================================= */
+
+.glow-orb-1 {
+  width: 620px;
+  height: 620px;
+
+  right: -230px;
+  top: 8%;
+
+  animation:
+    fullPageBubble1
+    11s
+    ease-in-out
+    infinite
+    alternate;
+}
+
+
+/* =========================================
+   泡泡 2
+   左中
+========================================= */
+
+.glow-orb-2 {
+  width: 520px;
+  height: 520px;
+
+  left: -250px;
+  top: 28%;
+
+  background: radial-gradient(
+    circle,
+    rgba(122,33,25,0.13) 0%,
+    rgba(199,161,90,0.07) 32%,
+    rgba(247,147,30,0.035) 50%,
+    transparent 73%
+  ) !important;
+
+  animation:
+    fullPageBubble2
+    14s
+    ease-in-out
+    infinite
+    alternate;
+}
+
+
+/* =========================================
+   泡泡 3
+   右側
+========================================= */
+
+.glow-orb-3 {
+  width: 580px;
+  height: 580px;
+
+  right: -180px;
+  top: 52%;
+
+  animation:
+    fullPageBubble3
+    13s
+    ease-in-out
+    infinite
+    alternate;
+}
+
+
+/* =========================================
+   泡泡 4
+   左下
+========================================= */
+
+.site-background-glow::before {
+  content: "";
+
+  position: absolute;
+
+  width: 470px;
+  height: 470px;
+
+  left: -220px;
+  top: 72%;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(247,147,30,0.15) 0%,
+    rgba(199,161,90,0.07) 35%,
+    transparent 72%
+  );
+
+  filter: blur(3px);
+
+  animation:
+    fullPageBubble4
+    16s
+    ease-in-out
+    infinite
+    alternate;
+}
+
+
+/* =========================================
+   泡泡 5
+   右下
+========================================= */
+
+.site-background-glow::after {
+  content: "";
+
+  position: absolute;
+
+  width: 500px;
+  height: 500px;
+
+  right: 5%;
+  top: 82%;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(199,161,90,0.13) 0%,
+    rgba(247,147,30,0.055) 38%,
+    transparent 72%
+  );
+
+  filter: blur(3px);
+
+  animation:
+    fullPageBubble5
+    18s
+    ease-in-out
+    infinite
+    alternate;
+}
+
+
+/* =========================================
+   Hero 同款「放大 → 縮小 → 漂移」
+========================================= */
+
+@keyframes fullPageBubble1 {
+
+  0% {
+    transform:
+      translate3d(0, 0, 0)
+      scale(0.82);
+
+    opacity: 0.58;
+  }
+
+  50% {
+    transform:
+      translate3d(-35px, 25px, 0)
+      scale(1.08);
+
+    opacity: 0.95;
+  }
+
+  100% {
+    transform:
+      translate3d(-75px, 55px, 0)
+      scale(1.25);
+
+    opacity: 0.68;
+  }
+
+}
+
+
+@keyframes fullPageBubble2 {
+
+  0% {
+    transform:
+      translate3d(0, 0, 0)
+      scale(0.86);
+
+    opacity: 0.50;
+  }
+
+  50% {
+    transform:
+      translate3d(45px, -35px, 0)
+      scale(1.10);
+
+    opacity: 0.82;
+  }
+
+  100% {
+    transform:
+      translate3d(85px, -65px, 0)
+      scale(1.22);
+
+    opacity: 0.58;
+  }
+
+}
+
+
+@keyframes fullPageBubble3 {
+
+  0% {
+    transform:
+      translate3d(0, 0, 0)
+      scale(0.84);
+
+    opacity: 0.55;
+  }
+
+  50% {
+    transform:
+      translate3d(-45px, 35px, 0)
+      scale(1.12);
+
+    opacity: 0.92;
+  }
+
+  100% {
+    transform:
+      translate3d(-85px, 70px, 0)
+      scale(1.27);
+
+    opacity: 0.62;
+  }
+
+}
+
+
+@keyframes fullPageBubble4 {
+
+  0% {
+    transform:
+      translate3d(0, 0, 0)
+      scale(0.85);
+
+    opacity: 0.48;
+  }
+
+  50% {
+    transform:
+      translate3d(50px, -30px, 0)
+      scale(1.12);
+
+    opacity: 0.78;
+  }
+
+  100% {
+    transform:
+      translate3d(95px, -65px, 0)
+      scale(1.25);
+
+    opacity: 0.55;
+  }
+
+}
+
+
+@keyframes fullPageBubble5 {
+
+  0% {
+    transform:
+      translate3d(0, 0, 0)
+      scale(0.84);
+
+    opacity: 0.42;
+  }
+
+  50% {
+    transform:
+      translate3d(-45px, -35px, 0)
+      scale(1.10);
+
+    opacity: 0.72;
+  }
+
+  100% {
+    transform:
+      translate3d(-80px, -70px, 0)
+      scale(1.22);
+
+    opacity: 0.50;
+  }
+
+}
+
+
+/* =========================================
+   手機版
+========================================= */
+
+@media (max-width:768px) {
+
+  .glow-orb-1 {
+    width: 390px;
+    height: 390px;
+    right: -180px;
+  }
+
+  .glow-orb-2 {
+    width: 340px;
+    height: 340px;
+    left: -170px;
+  }
+
+  .glow-orb-3 {
+    width: 360px;
+    height: 360px;
+    right: -170px;
+  }
+
+  .site-background-glow::before {
+    width: 320px;
+    height: 320px;
+    left: -150px;
+  }
+
+  .site-background-glow::after {
+    width: 340px;
+    height: 340px;
+    right: -120px;
+  }
+
+}
+
+
+/* =========================================
+   使用者選擇減少動畫時停止
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .site-background-glow *,
+  .site-background-glow::before,
+  .site-background-glow::after {
+    animation: none !important;
+  }
+
+}
+
+
+/* =========================================
+   三川｜全站泡泡「線條光圈」效果
+========================================= */
+
+.site-background-glow .glow-orb {
+  background: transparent !important;
+  filter: none !important;
+  border-radius: 50%;
+
+  /* 外圈線條 */
+  border: 1px solid rgba(247,147,30,0.20);
+
+  /* 內外發光 */
+  box-shadow:
+    0 0 20px rgba(247,147,30,0.10),
+    0 0 50px rgba(247,147,30,0.08),
+    inset 0 0 45px rgba(247,147,30,0.035);
+
+  animation-timing-function: ease-in-out;
+}
+
+
+/* =========================================
+   第一顆
+========================================= */
+
+.glow-orb-1 {
+  animation: bubbleRing1 10s ease-in-out infinite alternate !important;
+}
+
+
+/* =========================================
+   第二顆
+========================================= */
+
+.glow-orb-2 {
+  border-color: rgba(122,33,25,0.18);
+
+  box-shadow:
+    0 0 20px rgba(122,33,25,0.08),
+    0 0 55px rgba(199,161,90,0.07),
+    inset 0 0 45px rgba(122,33,25,0.025);
+
+  animation: bubbleRing2 13s ease-in-out infinite alternate !important;
+}
+
+
+/* =========================================
+   第三顆
+========================================= */
+
+.glow-orb-3 {
+  animation: bubbleRing3 12s ease-in-out infinite alternate !important;
+}
+
+
+/* =========================================
+   第四、第五顆
+========================================= */
+
+.site-background-glow::before {
+  background: transparent !important;
+
+  border: 1px solid rgba(247,147,30,0.16);
+
+  box-shadow:
+    0 0 20px rgba(247,147,30,0.08),
+    0 0 45px rgba(199,161,90,0.06),
+    inset 0 0 40px rgba(247,147,30,0.025);
+
+  animation: bubbleRing4 15s ease-in-out infinite alternate !important;
+}
+
+
+.site-background-glow::after {
+  background: transparent !important;
+
+  border: 1px solid rgba(199,161,90,0.17);
+
+  box-shadow:
+    0 0 20px rgba(199,161,90,0.08),
+    0 0 50px rgba(247,147,30,0.055),
+    inset 0 0 45px rgba(199,161,90,0.025);
+
+  animation: bubbleRing5 17s ease-in-out infinite alternate !important;
+}
+
+
+/* =========================================
+   放大縮小＋漂移
+========================================= */
+
+@keyframes bubbleRing1 {
+
+  0% {
+    transform:
+      translate3d(0,0,0)
+      scale(0.82);
+
+    opacity:0.35;
+  }
+
+  50% {
+    transform:
+      translate3d(-35px,25px,0)
+      scale(1.08);
+
+    opacity:0.75;
+  }
+
+  100% {
+    transform:
+      translate3d(-75px,55px,0)
+      scale(1.24);
+
+    opacity:0.42;
+  }
+
+}
+
+
+@keyframes bubbleRing2 {
+
+  0% {
+    transform:
+      translate3d(0,0,0)
+      scale(0.80);
+
+    opacity:0.30;
+  }
+
+  50% {
+    transform:
+      translate3d(50px,-35px,0)
+      scale(1.10);
+
+    opacity:0.65;
+  }
+
+  100% {
+    transform:
+      translate3d(90px,-65px,0)
+      scale(1.25);
+
+    opacity:0.38;
+  }
+
+}
+
+
+@keyframes bubbleRing3 {
+
+  0% {
+    transform:
+      translate3d(0,0,0)
+      scale(0.84);
+
+    opacity:0.32;
+  }
+
+  50% {
+    transform:
+      translate3d(-45px,35px,0)
+      scale(1.12);
+
+    opacity:0.72;
+  }
+
+  100% {
+    transform:
+      translate3d(-90px,70px,0)
+      scale(1.28);
+
+    opacity:0.40;
+  }
+
+}
+
+
+@keyframes bubbleRing4 {
+
+  0% {
+    transform:
+      translate3d(0,0,0)
+      scale(0.82);
+
+    opacity:0.28;
+  }
+
+  50% {
+    transform:
+      translate3d(55px,-35px,0)
+      scale(1.10);
+
+    opacity:0.62;
+  }
+
+  100% {
+    transform:
+      translate3d(100px,-70px,0)
+      scale(1.25);
+
+    opacity:0.35;
+  }
+
+}
+
+
+@keyframes bubbleRing5 {
+
+  0% {
+    transform:
+      translate3d(0,0,0)
+      scale(0.84);
+
+    opacity:0.25;
+  }
+
+  50% {
+    transform:
+      translate3d(-45px,-35px,0)
+      scale(1.10);
+
+    opacity:0.58;
+  }
+
+  100% {
+    transform:
+      translate3d(-80px,-70px,0)
+      scale(1.22);
+
+    opacity:0.32;
+  }
+
+}
+
+
+/* =================================
+   修正右側懸浮聯絡按鈕
+================================= */
+
+.floating-contact {
+  position: fixed !important;
+  right: 20px !important;
+  bottom: 20px !important;
+  z-index: 9999 !important;
+}
+
+@media (max-width: 768px) {
+  .floating-contact {
+    right: 12px !important;
+    bottom: 12px !important;
+  }
+}
+
+
+/* =================================
+   本週人氣｜火焰持續燃燒
+================================= */
+
+.weekly-popularity-icon {
+  display: inline-block !important;
+  transform-origin: 50% 90%;
+  animation: weeklyFire 1.15s ease-in-out infinite !important;
+}
+
+@keyframes weeklyFire {
+  0%, 100% {
+    transform: scale(1) rotate(-2deg);
+  }
+
+  25% {
+    transform: scale(1.08) rotate(2deg);
+  }
+
+  50% {
+    transform: scale(0.96) rotate(-1deg);
+  }
+
+  75% {
+    transform: scale(1.06) rotate(1.5deg);
+  }
+}
+
+
+/* =====================================================
+   三川｜右側懸浮按鈕 Responsive
+===================================================== */
+
+.floating-contact {
+  right: clamp(10px, 1.25vw, 24px) !important;
+  bottom: clamp(10px, 1.25vw, 24px) !important;
+
+  gap: clamp(8px, 0.7vw, 14px) !important;
+}
+
+/* 按鈕大小依視窗寬度自動調整 */
+.floating-contact a {
+  width: clamp(44px, 3.1vw, 58px) !important;
+  height: clamp(44px, 3.1vw, 58px) !important;
+
+  flex: 0 0 auto;
+}
+
+/* 圖示也跟著縮放 */
+.floating-contact a img,
+.floating-contact a svg,
+.floating-contact .phone-icon {
+  width: clamp(22px, 1.55vw, 30px) !important;
+  height: clamp(22px, 1.55vw, 30px) !important;
+
+  font-size: clamp(19px, 1.45vw, 27px) !important;
+}
+
+/* 懸浮文字提示也跟著按鈕位置調整 */
+.floating-contact .floating-label {
+  right: calc(clamp(44px, 3.1vw, 58px) + 12px) !important;
+  font-size: clamp(11px, 0.75vw, 14px) !important;
+  padding: clamp(5px, 0.4vw, 7px) clamp(9px, 0.6vw, 13px) !important;
+}
+
+/* =====================================================
+   手機
+===================================================== */
+
+@media (max-width: 600px) {
+
+  .floating-contact {
+    right: clamp(8px, 3vw, 16px) !important;
+    bottom: clamp(8px, 3vw, 16px) !important;
+
+    gap: clamp(7px, 2vw, 10px) !important;
+  }
+
+  .floating-contact a {
+    width: clamp(42px, 12vw, 50px) !important;
+    height: clamp(42px, 12vw, 50px) !important;
+  }
+
+  .floating-contact a img,
+  .floating-contact a svg {
+    width: clamp(21px, 6vw, 26px) !important;
+    height: clamp(21px, 6vw, 26px) !important;
+  }
+
+  .floating-contact .phone-icon {
+    font-size: clamp(18px, 5vw, 23px) !important;
+  }
+
+  .floating-contact .floating-label {
+    right: calc(clamp(42px, 12vw, 50px) + 9px) !important;
+    font-size: 11px !important;
+  }
+
+}
+
+
+/* =====================================================
+   三川｜懸浮按鈕加大版
+   兼顧年長使用者辨識度
+===================================================== */
+
+.floating-contact {
+  right: clamp(10px, 1.3vw, 26px) !important;
+  bottom: clamp(10px, 1.3vw, 26px) !important;
+  gap: clamp(9px, 0.8vw, 15px) !important;
+}
+
+.floating-contact a {
+  width: clamp(48px, 3.6vw, 68px) !important;
+  height: clamp(48px, 3.6vw, 68px) !important;
+}
+
+.floating-contact a img,
+.floating-contact a svg {
+  width: clamp(24px, 1.8vw, 34px) !important;
+  height: clamp(24px, 1.8vw, 34px) !important;
+}
+
+.floating-contact .phone-icon {
+  font-size: clamp(21px, 1.7vw, 31px) !important;
+}
+
+/* 滑鼠移上去時不要放大太誇張 */
+.floating-contact a:hover {
+  transform: translateY(-3px) scale(1.04) !important;
+}
+
+/* =====================================================
+   手機版
+===================================================== */
+
+@media (max-width: 600px) {
+
+  .floating-contact {
+    right: clamp(8px, 2.5vw, 16px) !important;
+    bottom: clamp(8px, 2.5vw, 16px) !important;
+    gap: clamp(8px, 2vw, 11px) !important;
+  }
+
+  .floating-contact a {
+    width: clamp(48px, 14vw, 58px) !important;
+    height: clamp(48px, 14vw, 58px) !important;
+  }
+
+  .floating-contact a img,
+  .floating-contact a svg {
+    width: clamp(24px, 6.5vw, 30px) !important;
+    height: clamp(24px, 6.5vw, 30px) !important;
+  }
+
+  .floating-contact .phone-icon {
+    font-size: clamp(21px, 5.8vw, 27px) !important;
+  }
+
+  .floating-contact .floating-label {
+    font-size: 12px !important;
+  }
+
+}
+
+
+/* =====================================================
+   三川｜右側懸浮按鈕
+   固定最右側＋整組垂直置中
+===================================================== */
+
+.floating-contact {
+  position: fixed !important;
+
+  top: 50% !important;
+  bottom: auto !important;
+
+  right: clamp(10px, 1.3vw, 26px) !important;
+
+  transform: translateY(-50%) !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+
+  align-items: center !important;
+  justify-content: center !important;
+
+  gap: clamp(9px, 0.8vw, 15px) !important;
+
+  z-index: 9999 !important;
+}
+
+
+/* 按鈕本身維持響應式大小 */
+.floating-contact a {
+  flex: 0 0 auto !important;
+}
+
+
+/* =====================================================
+   手機
+===================================================== */
+
+@media (max-width: 600px) {
+
+  .floating-contact {
+    top: 50% !important;
+    bottom: auto !important;
+
+    right: clamp(8px, 2.5vw, 16px) !important;
+
+    transform: translateY(-50%) !important;
+
+    gap: clamp(8px, 2vw, 11px) !important;
+  }
+
+}
+
+
+/* =========================================
+   三川｜懸浮按鈕再放大一級
+   位置維持右側垂直置中
+========================================= */
+
+.floating-contact a {
+  width: clamp(52px, 4vw, 74px) !important;
+  height: clamp(52px, 4vw, 74px) !important;
+}
+
+.floating-contact a img,
+.floating-contact a svg {
+  width: clamp(27px, 2vw, 37px) !important;
+  height: clamp(27px, 2vw, 37px) !important;
+}
+
+.floating-contact .phone-icon {
+  font-size: clamp(23px, 1.9vw, 34px) !important;
+}
+
+
+/* 手機 */
+@media (max-width: 600px) {
+
+  .floating-contact a {
+    width: clamp(52px, 15vw, 62px) !important;
+    height: clamp(52px, 15vw, 62px) !important;
+  }
+
+  .floating-contact a img,
+  .floating-contact a svg {
+    width: clamp(27px, 7vw, 32px) !important;
+    height: clamp(27px, 7vw, 32px) !important;
+  }
+
+  .floating-contact .phone-icon {
+    font-size: clamp(23px, 6.2vw, 29px) !important;
+  }
+
+}
+
+
+/* =========================================
+   懸浮按鈕說明欄｜與按鈕拉開距離
+========================================= */
+
+.floating-contact .floating-label {
+  right: calc(clamp(52px, 4vw, 74px) + 18px) !important;
+}
+
+/* 手機版稍微保留更明顯的間距 */
+@media (max-width: 600px) {
+  .floating-contact .floating-label {
+    right: calc(clamp(52px, 15vw, 62px) + 14px) !important;
+  }
+}
+
+
+/* =========================================
+   電話懸浮鈕｜Icon 完整置中
+========================================= */
+
+.floating-contact .floating-phone {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.floating-contact .floating-phone .phone-icon {
+  display: flex !important;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  align-items: center !important;
+  justify-content: center !important;
+
+  line-height: 1 !important;
+  text-align: center !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  transform: none !important;
+}
+
+
+/* =========================================
+   大旺車業／宇碩國際車業｜雙地址
+========================================= */
+
+.partner-addresses {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 28px;
+
+  width: 100%;
+  margin: 0 0 16px;
+
+  text-align: center;
+}
+
+.partner-addresses .partner-address {
+  margin: 0 !important;
+  white-space: nowrap;
+}
+
+
+/* 手機 */
+@media (max-width: 768px) {
+
+  .partner-addresses {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .partner-addresses .partner-address {
+    white-space: normal;
+    line-height: 1.7;
+  }
+
+}
+
+
+/* =========================================
+   YAMAHA 大旺車業／宇碩國際車業
+   雙地址＋雙地圖
+========================================= */
+
+.partner-addresses {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+
+  width: 100% !important;
+
+  gap: 28px !important;
+  margin: 0 auto 18px !important;
+
+  text-align: center !important;
+}
+
+.partner-addresses .partner-address {
+  flex: 1 1 0 !important;
+
+  margin: 0 !important;
+
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+
+
+/* 兩張地圖並排 */
+.partner-maps {
+  display: grid !important;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+
+  gap: 16px !important;
+
+  width: 100% !important;
+
+  margin: 0 auto !important;
+}
+
+.partner-maps .partner-map {
+  width: 100% !important;
+  height: 200px !important;
+
+  margin: 0 !important;
+}
+
+.partner-maps .partner-map iframe {
+  width: 100% !important;
+  height: 100% !important;
+
+  display: block !important;
+  border: 0 !important;
+}
+
+
+/* 手機：兩張地圖上下排列 */
+@media (max-width: 768px) {
+
+  .partner-addresses {
+    flex-direction: column !important;
+    gap: 5px !important;
+  }
+
+  .partner-addresses .partner-address {
+    width: 100% !important;
+    white-space: normal !important;
+  }
+
+  .partner-maps {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .partner-maps .partner-map {
+    height: 190px !important;
+  }
+
+}
+
+
