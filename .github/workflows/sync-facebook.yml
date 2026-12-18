@@ -1,10 +1,11 @@
 name: Sync Facebook Posts
 
 on:
+  # Refresh scheduled workflow registration
   schedule:
-    - cron: "17,47 * * * *"
+    - cron: "17,47 * * * *"  
   workflow_dispatch:
-
+  
 permissions:
   contents: write
 
