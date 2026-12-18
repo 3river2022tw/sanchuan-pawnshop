@@ -1,0 +1,59 @@
+name: Sync Facebook Posts
+
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-facebook-posts
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout automation files
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: automation
+
+      - name: Checkout website branch
+        uses: actions/checkout@v4
+        with:
+          ref: pages-preview
+          path: site
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch latest Facebook posts
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          GRAPH_API_VERSION: "v26.0"
+          SITE_DATA_DIR: ${{ github.workspace }}/site/data
+        run: node automation/scripts/sync-facebook.js
+
+      - name: Commit and push updated posts
+        working-directory: site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data/facebook-posts.json
+
+          if git diff --cached --quiet; then
+            echo "Facebook posts unchanged."
+          else
+            git commit -m "Update Facebook posts"
+            git push origin HEAD:pages-preview
+          fi
