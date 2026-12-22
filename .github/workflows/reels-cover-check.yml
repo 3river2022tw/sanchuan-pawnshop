@@ -1,4 +1,4 @@
-name: Sync Facebook Reels cover images
+name: Download Facebook Reels cover images
 
 on:
   push:
@@ -6,8 +6,6 @@ on:
       - main
     paths:
       - .github/workflows/reels-cover-check.yml
-  schedule:
-    - cron: "15 3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -28,7 +26,7 @@ jobs:
           path: site
           fetch-depth: 0
 
-      - name: Download real Facebook Reels cover images
+      - name: Download the three original Facebook cover images
         working-directory: site
         run: |
           node <<'NODE'
@@ -36,110 +34,60 @@ jobs:
           const path = require("node:path");
           const crypto = require("node:crypto");
 
-          const reels = [
-            { number: "01", url: "https://www.facebook.com/share/v/1CHhk6NnVR/" },
-            { number: "02", url: "https://www.facebook.com/share/r/1CWr2QWosy/" },
-            { number: "03", url: "https://www.facebook.com/share/r/1NcB43sU2V/" }
+          const images = [
+            {
+              number: "01",
+              filename: "reel-01.jpg",
+              url: "https://scontent-sea5-2.xx.fbcdn.net/v/t15.5256-10/978246324_1817185202730295_3656358285252889662_n.jpg?stp=dst-jpg_s1000x1200_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c26028&_nc_ohc=vi2lPAx9j5oQ7kNvwGhfWpZ&_nc_oc=AdoHDrDZJ53ZpD9a5FXKihdhIgUv0G8GRDLdK_Kkn2e5mdjfJfzRtJgjNpAeyX7saFM&_nc_zt=23&_nc_ht=scontent-sea5-2.xx&_nc_gid=QUuByewGthofXEMfSwMu0A&_nc_ss=7c389&oh=00_AQXh0ojVi13wOmgcr8LFtIxXhwtpzJHPQkYZHzWn489LJw&oe=6B30346B"
+            },
+            {
+              number: "02",
+              filename: "reel-02.jpg",
+              url: "https://scontent-sea5-1.xx.fbcdn.net/v/t15.5256-10/638306325_1654797219211814_7650036979646179676_n.jpg?stp=dst-jpg_s1000x1200_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c26028&_nc_ohc=c3QXbIWo1FwQ7kNvwFGwBlO&_nc_oc=AdqjzhiTHDuFVDHQKmlm4hW8L8op61N5b3TD9v2Ix6fH3BSkj6A5xrmn8K7V4F5EUiM&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&_nc_gid=Z5-8-NaOibJw8wfv2ZQlfQ&_nc_ss=7c389&oh=00_AQXwZNkQlyWHA6iY9U1Di_ISVPr-IXZTKwOz8v48PiBWCg&oe=6B302C99"
+            },
+            {
+              number: "03",
+              filename: "reel-03.avif",
+              url: "https://scontent-sea5-1.xx.fbcdn.net/v/t15.5256-10/892385922_1834590254329948_7650576515963119579_n.avif?stp=dst-avif_s1000x1200&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c26028&_nc_ohc=NzgMJHo1YHMQ7kNvwHL9EWo&_nc_oc=Adr9aFsYiRMkZwecZ5bVGk6TL2omDV3w4JP1R0xKLDr1aoLrnE5K8Gfsr3yWfPgX0DE&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&_nc_gid=ugzdABzmDyMIyMWe3diueQ&_nc_ss=7c389&oh=00_AQXk5K2Syncy1PHgyDJQ5CalXVmwyQ2i7iYWnLaN9-DnAw&oe=6B30194F"
+            }
           ];
-
-          function decode(value) {
-            return value
-              .replace(/&amp;/g, "&")
-              .replace(/&quot;/g, '"')
-              .replace(/&#39;/g, "'")
-              .replace(/&lt;/g, "<")
-              .replace(/&gt;/g, ">");
-          }
-
-          function readMeta(html, key) {
-            const tags = html.match(/<meta\\b[^>]*>/gi) || [];
-            for (const tag of tags) {
-              const property = tag.match(/(?:property|name)=["']([^"']+)["']/i)?.[1];
-              if (property !== key) continue;
-              const value = tag.match(/content=["']([^"']+)["']/i)?.[1];
-              if (value) return decode(value);
-            }
-            return null;
-          }
-
-          async function getPage(url) {
-            const agents = [
-              "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
-              "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
-            ];
-            for (const agent of agents) {
-              const response = await fetch(url, {
-                redirect: "follow",
-                headers: {
-                  "user-agent": agent,
-                  "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-                  "accept-language": "zh-TW,zh;q=0.9,en;q=0.8"
-                },
-                signal: AbortSignal.timeout(30000)
-              });
-              const html = await response.text();
-              const image = readMeta(html, "og:image") ||
-                readMeta(html, "og:image:secure_url") ||
-                readMeta(html, "twitter:image");
-              if (response.ok && image) {
-                return { html, finalUrl: response.url, image };
-              }
-              if (agent === agents[agents.length - 1]) {
-                throw new Error("無法從公開 Reels 頁面讀取封面：" + url + " (HTTP " + response.status + ")");
-              }
-            }
-          }
-
-          function extensionFor(type, url) {
-            if (type.includes("avif")) return "avif";
-            if (type.includes("webp")) return "webp";
-            if (type.includes("png")) return "png";
-            if (type.includes("jpeg") || type.includes("jpg")) return "jpg";
-            const pathname = new URL(url).pathname.toLowerCase();
-            const ext = pathname.match(/\\.(avif|webp|png|jpe?g)$/)?.[1];
-            return ext === "jpeg" ? "jpg" : (ext || "jpg");
-          }
 
           (async () => {
             const folder = path.join("assets", "reels");
             await fs.mkdir(folder, { recursive: true });
 
-            for (const reel of reels) {
-              const page = await getPage(reel.url);
-              const imageResponse = await fetch(page.image, {
+            for (const image of images) {
+              const response = await fetch(image.url, {
                 headers: {
-                  "user-agent": "Mozilla/5.0 (compatible; SanchuanReelsCover/1.0)",
+                  "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+                  "accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
                   "referer": "https://www.facebook.com/"
                 },
                 signal: AbortSignal.timeout(30000)
               });
-              if (!imageResponse.ok) {
-                throw new Error("封面下載失敗，Reels " + reel.number + "，HTTP " + imageResponse.status);
+
+              if (!response.ok) {
+                throw new Error("Reels " + image.number + " 封面下載失敗：HTTP " + response.status);
               }
 
-              const type = (imageResponse.headers.get("content-type") || "").toLowerCase();
+              const type = (response.headers.get("content-type") || "").toLowerCase();
               if (!type.startsWith("image/")) {
-                throw new Error("Reels " + reel.number + " 的封面回傳非圖片格式：" + type);
+                throw new Error("Reels " + image.number + " 回傳非圖片格式：" + type);
               }
 
-              const bytes = Buffer.from(await imageResponse.arrayBuffer());
+              const bytes = Buffer.from(await response.arrayBuffer());
               if (bytes.length < 1000 || bytes.length > 10 * 1024 * 1024) {
-                throw new Error("Reels " + reel.number + " 的圖片大小不合理：" + bytes.length);
+                throw new Error("Reels " + image.number + " 圖片大小不合理：" + bytes.length);
               }
 
-              const ext = extensionFor(type, page.image);
-              const filename = "reel-" + reel.number + "." + ext;
-              await fs.writeFile(path.join(folder, filename), bytes);
-
+              await fs.writeFile(path.join(folder, image.filename), bytes);
               const hash = crypto.createHash("sha256").update(bytes).digest("hex").slice(0, 16);
               console.log("REELS_COVER_SAVED " + JSON.stringify({
-                number: reel.number,
-                filename: filename,
+                number: image.number,
+                filename: image.filename,
                 bytes: bytes.length,
                 contentType: type,
-                sha256: hash,
-                finalReelUrl: page.finalUrl,
-                title: readMeta(page.html, "og:title")
+                sha256: hash
               }));
             }
           })().catch(error => {
@@ -158,6 +106,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Reels covers unchanged."
           else
-            git commit -m "Sync Facebook Reels cover images"
+            git commit -m "Add original Facebook Reels cover images"
             git push origin HEAD:pages-preview
           fi
