@@ -537,10 +537,210 @@
 </style>
 
   <link rel="stylesheet" href="intro.css?v=20261208-06">
+
+  <style id="sanchuan-reels-styles">
+    .sanchuan-reels {
+      padding: 58px 22px;
+      color: #F6F1E9;
+      background:
+        radial-gradient(circle at 78% 18%, rgba(199,161,90,.14), transparent 28%),
+        linear-gradient(130deg, #171412 0%, #2A211D 55%, #4A1B16 100%);
+      overflow: hidden;
+    }
+
+    .sanchuan-reels-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+      align-items: center;
+      gap: clamp(28px, 6vw, 82px);
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .sanchuan-reels-copy {
+      max-width: 560px;
+    }
+
+    .sanchuan-reels-kicker {
+      display: block;
+      margin-bottom: 14px;
+      color: #D4B77E;
+      font: 700 10px/1.5 Georgia, serif;
+      letter-spacing: 3px;
+    }
+
+    .sanchuan-reels-copy h2 {
+      margin: 0 0 15px;
+      color: #F8F2E9;
+      font-size: clamp(27px, 3.2vw, 38px);
+      line-height: 1.35;
+      letter-spacing: 1px;
+    }
+
+    .sanchuan-reels-copy p {
+      max-width: 430px;
+      margin: 0 0 24px;
+      color: rgba(246,241,233,.76);
+      font-size: 14px;
+      line-height: 1.9;
+      letter-spacing: .3px;
+    }
+
+    .sanchuan-reels-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 18px;
+      color: #211A14 !important;
+      background: linear-gradient(135deg, #E4CEA5, #C7A15A);
+      border: 1px solid rgba(228,206,165,.7);
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      text-decoration: none !important;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .sanchuan-reels-more:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,.22);
+    }
+
+    .sanchuan-reels-more span {
+      font-size: 16px;
+    }
+
+    .sanchuan-reels-note {
+      display: block;
+      margin-top: 13px;
+      color: rgba(246,241,233,.48);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .sanchuan-reels-feature {
+      width: 100%;
+      max-width: 340px;
+      justify-self: center;
+      padding: 13px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(228,206,165,.28);
+      border-radius: 10px;
+      box-shadow: 0 18px 44px rgba(0,0,0,.24);
+    }
+
+    .sanchuan-reels-feature-label {
+      display: flex;
+      justify-content: space-between;
+      margin: 0 2px 10px;
+      color: #D4B77E;
+      font: 700 9px/1.4 Georgia, serif;
+      letter-spacing: 2px;
+    }
+
+    .sanchuan-reels-feature-label span {
+      color: rgba(228,206,165,.55);
+    }
+
+    .sanchuan-reels-player {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 420px;
+      overflow: hidden;
+      background: #100E0D;
+      border-radius: 5px;
+    }
+
+    .sanchuan-reels-player .fb-video {
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    .sanchuan-reels-player iframe {
+      max-width: 100%;
+    }
+
+    .sanchuan-reels-player blockquote {
+      margin: 16px;
+      color: #F6F1E9;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .sanchuan-reels-player blockquote a {
+      color: #E4CEA5 !important;
+    }
+
+    .sanchuan-reels-caption {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 11px 3px 0;
+      color: rgba(246,241,233,.72);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .sanchuan-reels-caption-dot {
+      width: 6px;
+      height: 6px;
+      flex: 0 0 6px;
+      border-radius: 50%;
+      background: #C7A15A;
+      box-shadow: 0 0 10px rgba(199,161,90,.6);
+    }
+
+    @media (max-width: 760px) {
+      .sanchuan-reels {
+        padding: 44px 17px 48px;
+      }
+
+      .sanchuan-reels-inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 27px;
+      }
+
+      .sanchuan-reels-copy {
+        max-width: none;
+        text-align: center;
+      }
+
+      .sanchuan-reels-copy p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .sanchuan-reels-feature {
+        width: min(100%, 340px);
+      }
+
+      .sanchuan-reels-player {
+        min-height: 380px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sanchuan-reels-more {
+        transition: none;
+      }
+      .sanchuan-reels-more:hover {
+        transform: none;
+      }
+    }
+  </style>
 </head>
 
 
 <body>
+  <!-- Facebook SDK：用於嵌入三川 Reels -->
+  <div id="fb-root"></div>
+  <script async defer crossorigin="anonymous"
+    src="https://connect.facebook.net/zh_TW/sdk.js#xfbml=1&version=v27.0"></script>
+
 
 <div id="sanchuan-intro" aria-label="三川當舖品牌開場">
   <div class="intro-content">
@@ -1046,7 +1246,50 @@
 
     </section>
 
-    <!-- ===== 服務項目 ===== -->
+    
+
+<!-- ===== 三川 Reels 精選 ===== -->
+<section class="sanchuan-reels" id="sanchuan-reels" aria-labelledby="sanchuan-reels-title">
+  <div class="sanchuan-reels-inner">
+    <div class="sanchuan-reels-copy">
+      <span class="sanchuan-reels-kicker">SHORT VIDEO / FACEBOOK REELS</span>
+      <h2 id="sanchuan-reels-title">看見三川，從影片開始</h2>
+      <p>用短影音分享典當知識、服務資訊與三川日常，讓每一次認識都更簡單。</p>
+      <a class="sanchuan-reels-more"
+         href="https://www.facebook.com/share/v/1CHhk6NnVR/"
+         target="_blank" rel="noopener noreferrer">
+        觀看三川 Reels <span aria-hidden="true">↗</span>
+      </a>
+      <span class="sanchuan-reels-note">三川當舖 Facebook 精選短影音</span>
+    </div>
+
+    <div class="sanchuan-reels-feature">
+      <div class="sanchuan-reels-feature-label">FEATURED REEL <span>01</span></div>
+      <div class="sanchuan-reels-player">
+        <div class="fb-video"
+             data-href="https://www.facebook.com/share/v/1CHhk6NnVR/"
+             data-width="320"
+             data-show-text="false"
+             data-allowfullscreen="true">
+          <div class="fb-xfbml-parse-ignore">
+            <blockquote cite="https://www.facebook.com/share/v/1CHhk6NnVR/">
+              <a href="https://www.facebook.com/share/v/1CHhk6NnVR/"
+                 target="_blank" rel="noopener noreferrer">觀看三川當舖 Facebook Reels</a>
+              <p>點擊前往 Facebook 觀看這支短影音。</p>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+      <div class="sanchuan-reels-caption">
+        <span class="sanchuan-reels-caption-dot"></span>
+        三川當舖・影音精選
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== 三川 Reels 精選結束 ===== -->
+
+<!-- ===== 服務項目 ===== -->
 
     <section>
 
