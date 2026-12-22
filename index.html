@@ -626,27 +626,37 @@
     border: 1px solid rgba(228,206,165,.16);
   }
 
-  .sanchuan-reel-cover::before,
-  .sanchuan-reel-cover::after {
+  .sanchuan-reel-thumbnail {
     position: absolute;
-    content: "";
-    width: 190px;
-    height: 190px;
-    border: 1px solid rgba(228,206,165,.18);
-    border-radius: 50%;
-    pointer-events: none;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .35s ease;
   }
 
   .sanchuan-reel-cover::before {
-    top: -100px;
-    right: -72px;
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    content: "";
+    background: linear-gradient(
+      180deg,
+      rgba(12,10,9,.42) 0%,
+      rgba(12,10,9,.05) 38%,
+      rgba(12,10,9,.58) 100%
+    );
+    pointer-events: none;
   }
 
   .sanchuan-reel-cover::after {
-    bottom: -126px;
-    left: -75px;
-    width: 230px;
-    height: 230px;
+    display: none;
+  }
+
+  .sanchuan-reel-card:hover .sanchuan-reel-thumbnail {
+    transform: scale(1.035);
   }
 
   .sanchuan-reel-cover-02 {
@@ -1342,6 +1352,7 @@
     <div class="sanchuan-reels-grid">
       <a class="sanchuan-reel-card" href="https://www.facebook.com/share/v/1CHhk6NnVR/" target="_blank" rel="noopener noreferrer" aria-label="在 Facebook 開啟三川當舖 Reels 01">
         <div class="sanchuan-reel-cover sanchuan-reel-cover-01">
+          <img class="sanchuan-reel-thumbnail" src="/assets/reels/reel-01.jpg" alt="三川當舖 Facebook Reels 01 影片封面" loading="lazy" decoding="async">
           <span class="sanchuan-reel-index">01 / REELS</span>
           <span class="sanchuan-reel-brand">三川當舖</span>
           <span class="sanchuan-reel-play" aria-hidden="true"></span>
@@ -1356,6 +1367,7 @@
 
       <a class="sanchuan-reel-card" href="https://www.facebook.com/share/r/1CWr2QWosy/" target="_blank" rel="noopener noreferrer" aria-label="在 Facebook 開啟三川當舖 Reels 02">
         <div class="sanchuan-reel-cover sanchuan-reel-cover-02">
+          <img class="sanchuan-reel-thumbnail" src="/assets/reels/reel-02.jpg" alt="三川當舖 Facebook Reels 02 影片封面" loading="lazy" decoding="async">
           <span class="sanchuan-reel-index">02 / REELS</span>
           <span class="sanchuan-reel-brand">三川當舖</span>
           <span class="sanchuan-reel-play" aria-hidden="true"></span>
@@ -1370,6 +1382,7 @@
 
       <a class="sanchuan-reel-card" href="https://www.facebook.com/share/r/1NcB43sU2V/" target="_blank" rel="noopener noreferrer" aria-label="在 Facebook 開啟三川當舖 Reels 03">
         <div class="sanchuan-reel-cover sanchuan-reel-cover-03">
+          <img class="sanchuan-reel-thumbnail" src="/assets/reels/reel-03.avif" alt="三川當舖 Facebook Reels 03 影片封面" loading="lazy" decoding="async">
           <span class="sanchuan-reel-index">03 / REELS</span>
           <span class="sanchuan-reel-brand">三川當舖</span>
           <span class="sanchuan-reel-play" aria-hidden="true"></span>
