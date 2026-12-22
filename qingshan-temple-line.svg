@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 620" role="img" aria-labelledby="title desc">
+<title id="title">艋舺青山宮正面建築橘金線稿</title>
+<desc id="desc">正面三開間、重簷歇山屋頂、翹脊剪黏、斗拱、龍柱與燈籠的傳統廟宇線條插畫。</desc>
+<defs>
+ <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5B15C"/><stop offset=".52" stop-color="#E8893D"/><stop offset="1" stop-color="#B95C24"/></linearGradient>
+ <filter id="lineGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g fill="none" stroke="url(#goldLine)" stroke-linecap="round" stroke-linejoin="round" filter="url(#lineGlow)">
+ <!-- Upper double-eave roof and sweeping upturned corners -->
+ <path stroke-width="4" d="M278 272 Q345 250 407 186 Q800 42 1193 186 Q1255 250 1322 272"/>
+ <path stroke-width="2.5" d="M300 274 Q385 233 430 198 Q800 70 1170 198 Q1215 233 1300 274"/>
+ <path stroke-width="3" d="M390 205 Q800 104 1210 205 M420 220 Q800 130 1180 220"/>
+ <path stroke-width="3" d="M278 272 Q260 255 242 231 Q275 238 298 215 Q304 193 285 176 Q326 187 344 220"/>
+ <path stroke-width="3" d="M1322 272 Q1340 255 1358 231 Q1325 238 1302 215 Q1296 193 1315 176 Q1274 187 1256 220"/>
+ <!-- Roof ridge ornaments / dragon scrolls -->
+ <path stroke-width="3" d="M800 102 C770 74 729 75 713 101 C700 123 721 145 746 136 C764 129 762 111 749 108 M800 102 C830 74 871 75 887 101 C900 123 879 145 854 136 C836 129 838 111 851 108"/>
+ <path stroke-width="2.4" d="M800 112 C778 132 778 155 800 170 C822 155 822 132 800 112 Z M786 120 Q800 94 814 120 M790 143 Q800 132 810 143"/>
+ <path stroke-width="2" d="M710 113 Q675 93 656 111 Q679 117 683 138 Q699 149 718 132 M890 113 Q925 93 944 111 Q921 117 917 138 Q901 149 882 132"/>
+ <path stroke-width="2" d="M671 111 l-23 -13 8 24 -24 8 31 8 M929 111 l23 -13 -8 24 24 8 -31 8 M735 89 Q719 65 700 71 M865 89 Q881 65 900 71"/>
+ <!-- Upper roof tile rhythm -->
+ <path stroke-width="1.25" opacity=".82" d="M360 228 Q800 92 1240 228 M385 239 Q800 111 1215 239 M420 248 Q800 132 1180 248 M454 257 Q800 151 1146 257 M492 264 Q800 170 1108 264"/>
+ <path stroke-width="1.1" opacity=".7" d="M520 218 l10 26 M566 205 l9 27 M612 190 l8 27 M658 177 l7 26 M704 164 l6 25 M750 153 l5 23 M800 145 v24 M850 153 l-5 23 M896 164 l-6 25 M942 177 l-7 26 M988 190 l-8 27 M1034 205 l-9 27 M1080 218 l-10 26"/>
+ <!-- Main lower roof -->
+ <path stroke-width="4.2" d="M156 356 Q230 337 292 275 Q800 152 1308 275 Q1370 337 1444 356"/>
+ <path stroke-width="2.8" d="M178 360 Q258 338 310 291 Q800 177 1290 291 Q1342 338 1422 360"/>
+ <path stroke-width="3" d="M208 370 Q800 220 1392 370 M238 380 Q800 244 1362 380"/>
+ <path stroke-width="2.4" d="M156 356 Q132 342 112 310 Q148 320 171 291 Q181 269 163 250 Q208 260 228 299 M1444 356 Q1468 342 1488 310 Q1452 320 1429 291 Q1419 269 1437 250 Q1392 260 1372 299"/>
+ <!-- Lower roof tiles -->
+ <path stroke-width="1.2" opacity=".7" d="M244 347 Q800 204 1356 347 M275 354 Q800 224 1325 354 M310 362 Q800 245 1290 362 M345 369 Q800 264 1255 369 M375 376 Q800 282 1225 376"/>
+ <path stroke-width="1.1" opacity=".72" d="M350 303 l12 32 M405 290 l11 32 M460 278 l10 32 M515 267 l9 31 M570 256 l8 31 M625 246 l7 30 M680 236 l6 29 M735 228 l5 28 M800 222 v28 M865 228 l-5 28 M920 236 l-6 29 M975 246 l-7 30 M1030 256 l-8 31 M1085 267 l-9 31 M1140 278 l-10 32 M1195 290 l-11 32 M1250 303 l-12 32"/>
+ <!-- Decorative fascia and dougong brackets -->
+ <path stroke-width="3" d="M222 382 Q800 255 1378 382 M250 390 H1350"/>
+ <path stroke-width="2" d="M300 392 v25 l32 -10 v-15 M1300 392 v15 l-32 -10 v-15 M345 392 v29 l22 -9 v-20 M1255 392 v29 l-22 -9 v-20"/>
+ <path stroke-width="1.8" d="M405 390 v34 l24 -10 v-24 M1195 390 v34 l-24 -10 v-24 M465 386 v40 l25 -12 v-28 M1135 386 v40 l-25 -12 v-28"/>
+ <path stroke-width="2" d="M535 378 v47 l25 -13 v-34 M1065 378 v47 l-25 -13 v-34 M610 369 v55 l26 -15 v-40 M990 369 v55 l-26 -15 v-40"/>
+ <path stroke-width="2.3" d="M690 356 v66 l30 -17 v-49 M910 356 v66 l-30 -17 v-49 M770 344 v73 l30 -19 v-54 M830 344 v73 l-30 -19 v-54"/>
+ <!-- Three-bay facade / central plaque -->
+ <path stroke-width="3.2" d="M300 420 H1300 M320 430 H1280"/>
+ <path stroke-width="2.4" d="M690 400 Q800 386 910 400 V441 H690 Z M705 408 Q800 397 895 408 V432 H705 Z"/>
+ <text x="800" y="426" text-anchor="middle" fill="#E8893D" stroke="none" font-family="serif" font-size="20" letter-spacing="5">艋舺青山宮</text>
+ <!-- Four pillars define the three bays -->
+ <path stroke-width="4" d="M360 430 V548 M620 430 V548 M980 430 V548 M1240 430 V548"/>
+ <path stroke-width="2" d="M342 430 H378 M602 430 H638 M962 430 H998 M1222 430 H1258 M345 548 H375 M605 548 H635 M965 548 H995 M1225 548 H1255"/>
+ <path stroke-width="1.4" d="M350 446 Q370 454 350 466 Q370 478 350 490 Q370 502 350 514 Q370 526 350 538 M630 446 Q610 454 630 466 Q610 478 630 490 Q610 502 630 514 Q610 526 630 538 M990 446 Q970 454 990 466 Q970 478 990 490 Q970 502 990 514 Q970 526 990 538 M1250 446 Q1230 454 1250 466 Q1230 478 1250 490 Q1230 502 1250 514 Q1230 526 1250 538"/>
+ <!-- Dragon-carved column accents -->
+ <path stroke-width="1.7" d="M360 455 C382 459 382 477 360 482 C340 487 342 504 360 509 C378 514 378 530 360 536 M620 455 C598 459 598 477 620 482 C640 487 638 504 620 509 C602 514 602 530 620 536 M980 455 C1002 459 1002 477 980 482 C960 487 962 504 980 509 C998 514 998 530 980 536 M1240 455 C1218 459 1218 477 1240 482 C1260 487 1258 504 1240 509 C1222 514 1222 530 1240 536"/>
+ <!-- Open central entrance and side bays -->
+ <path stroke-width="2.5" d="M660 548 V454 Q800 430 940 454 V548 M680 548 V465 Q800 443 920 465 V548 M700 548 V480 Q800 459 900 480 V548 M720 548 V490 H880 V548"/>
+ <path stroke-width="2" d="M400 548 V455 H580 V548 M420 548 V470 H560 V548 M1020 548 V455 H1200 V548 M1040 548 V470 H1180 V548"/>
+ <path stroke-width="1.5" d="M440 470 V540 M540 470 V540 M1060 470 V540 M1160 470 V540 M460 482 Q500 455 520 482 M1080 482 Q1100 455 1140 482"/>
+ <!-- Hanging lanterns -->
+ <path stroke-width="1.5" d="M710 430 V446 M755 430 V446 M800 430 V446 M845 430 V446 M890 430 V446"/>
+ <g stroke-width="2"><path d="M700 447 Q710 438 720 447 V475 Q710 485 700 475 Z M745 447 Q755 438 765 447 V475 Q755 485 745 475 Z M790 447 Q800 438 810 447 V475 Q800 485 790 475 Z M835 447 Q845 438 855 447 V475 Q845 485 835 475 Z M880 447 Q890 438 900 447 V475 Q890 485 880 475 Z"/></g>
+ <path stroke-width="1.2" d="M705 454 H715 M750 454 H760 M795 454 H805 M840 454 H850 M885 454 H895 M710 485 v10 M755 485 v10 M800 485 v10 M845 485 v10 M890 485 v10"/>
+ <!-- Guardian lion silhouettes and plinths -->
+ <path stroke-width="2" d="M255 526 h72 v24 h-72 z M1273 526 h72 v24 h-72 z M267 526 q-5 -19 8 -28 q12 -8 22 2 q13 13 6 26 M1309 526 q5 -19 -8 -28 q-12 -8 -22 2 q-13 13 -6 26"/>
+ <path stroke-width="1.4" d="M278 505 q8 -7 16 0 M1306 505 q-8 -7 -16 0 M278 513 q8 8 16 0 M1306 513 q-8 8 -16 0"/>
+ <!-- Forecourt steps and fine corner motifs -->
+ <path stroke-width="2.6" d="M235 562 H1365 M260 574 H1340 M300 586 H1300"/>
+ <path stroke-width="1.3" opacity=".7" d="M220 592 H1380 M370 562 v12 M1230 562 v12 M480 574 v12 M1120 574 v12"/>
+ <path stroke-width="1.6" d="M180 424 q20 -18 40 0 q-20 18 -40 0 M1420 424 q-20 -18 -40 0 q20 18 40 0 M190 446 q18 -12 32 0 q-14 12 -32 0 M1410 446 q-18 -12 -32 0 q14 12 32 0"/>
+</g>
+</svg>
