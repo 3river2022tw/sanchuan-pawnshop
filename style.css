@@ -4203,3 +4203,61 @@ body > *:not(.site-background-glow) {
       linear-gradient(#D8BA7B, #D8BA7B) right 16px bottom 16px / 1px 28px no-repeat;
   }
 }
+
+
+/* =========================================
+   首頁 Hero｜艋舺青山宮橘金線稿
+   正面三開間、重簷屋頂、剪黏翹脊與龍柱
+========================================= */
+.hero {
+  isolation: isolate;
+}
+.hero .hero-temple-art {
+  position: absolute;
+  z-index: 1;
+  top: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1500px, 112vw);
+  height: 535px;
+  pointer-events: none;
+  opacity: 0.34;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 78%, transparent 100%);
+}
+.hero .hero-temple-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+}
+.hero .hero-inner {
+  position: relative;
+  z-index: 2;
+}
+@media (max-width: 768px) {
+  .hero .hero-temple-art {
+    top: 36px;
+    width: 138vw;
+    height: 380px;
+    opacity: 0.25;
+  }
+}
+@media (max-width: 480px) {
+  .hero .hero-temple-art {
+    top: 48px;
+    width: 152vw;
+    height: 330px;
+    opacity: 0.21;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .hero-temple-art {
+    transition: none;
+    animation: none;
+  }
+}
