@@ -4126,3 +4126,80 @@ body > *:not(.site-background-glow) {
 }
 
 
+
+
+/* =========================================
+   三川品牌卡片｜香檳金細節框線
+   僅套用於「三川，專注做好每一次服務」
+========================================= */
+.hero-card.hero-service-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(199, 161, 90, 0.72);
+  background: linear-gradient(145deg, #26201D 0%, #151515 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(199, 161, 90, 0.12),
+    0 30px 70px rgba(30, 20, 15, 0.20),
+    0 0 30px rgba(199, 161, 90, 0.06);
+}
+
+/* 內層細金框 */
+.hero-card.hero-service-panel::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  border: 1px solid rgba(199, 161, 90, 0.25);
+  background: transparent;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 四角金線：細、短、俐落，不搶主標 */
+.hero-card.hero-service-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.78;
+  background:
+    linear-gradient(#D8BA7B, #D8BA7B) left 22px top 22px / 42px 1px no-repeat,
+    linear-gradient(#D8BA7B, #D8BA7B) left 22px top 22px / 1px 42px no-repeat,
+    linear-gradient(#D8BA7B, #D8BA7B) right 22px top 22px / 42px 1px no-repeat,
+    linear-gradient(#D8BA7B, #D8BA7B) right 22px top 22px / 1px 42px no-repeat,
+    linear-gradient(#D8BA7B, #D8BA7B) left 22px bottom 22px / 42px 1px no-repeat,
+    linear-gradient(#D8BA7B, #D8BA7B) left 22px bottom 22px / 1px 42px no-repeat,
+    linear-gradient(#D8BA7B, #D8BA7B) right 22px bottom 22px / 42px 1px no-repeat,
+    linear-gradient(#D8BA7B, #D8BA7B) right 22px bottom 22px / 1px 42px no-repeat;
+}
+
+.hero-card.hero-service-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 600px) {
+  .hero-card.hero-service-panel {
+    padding: 38px 24px;
+  }
+
+  .hero-card.hero-service-panel::before {
+    inset: 9px;
+  }
+
+  .hero-card.hero-service-panel::after {
+    background:
+      linear-gradient(#D8BA7B, #D8BA7B) left 16px top 16px / 28px 1px no-repeat,
+      linear-gradient(#D8BA7B, #D8BA7B) left 16px top 16px / 1px 28px no-repeat,
+      linear-gradient(#D8BA7B, #D8BA7B) right 16px top 16px / 28px 1px no-repeat,
+      linear-gradient(#D8BA7B, #D8BA7B) right 16px top 16px / 1px 28px no-repeat,
+      linear-gradient(#D8BA7B, #D8BA7B) left 16px bottom 16px / 28px 1px no-repeat,
+      linear-gradient(#D8BA7B, #D8BA7B) left 16px bottom 16px / 1px 28px no-repeat,
+      linear-gradient(#D8BA7B, #D8BA7B) right 16px bottom 16px / 28px 1px no-repeat,
+      linear-gradient(#D8BA7B, #D8BA7B) right 16px bottom 16px / 1px 28px no-repeat;
+  }
+}
