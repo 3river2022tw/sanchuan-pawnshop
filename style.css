@@ -1469,3 +1469,235 @@ footer p {
     }
 }
 
+
+
+/* ===== 三川最新動態：三欄精緻資訊卡 ===== */
+.news-section {
+  padding: 92px 20px 100px;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(199,161,90,0.08), transparent 28%),
+    linear-gradient(180deg, #F6F1E9 0%, #F1E9DD 100%);
+}
+
+.news-section .section-title {
+  margin-bottom: 42px;
+}
+
+.news-eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.news-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--text);
+  text-decoration: none;
+  background: rgba(255,255,255,0.84);
+  border: 1px solid rgba(199,161,90,0.28);
+  border-radius: 9px;
+  box-shadow: 0 12px 32px rgba(40,30,20,0.07);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.news-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(199,161,90,0.75);
+  box-shadow: 0 20px 42px rgba(40,30,20,0.13);
+}
+
+.news-card-visual {
+  position: relative;
+  display: flex;
+  min-height: 112px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--gold-light);
+}
+
+.news-card-visual::before,
+.news-card-visual::after {
+  position: absolute;
+  content: "";
+  border: 1px solid rgba(228,206,165,0.22);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.news-card-visual::before {
+  width: 170px;
+  height: 170px;
+  right: -34px;
+  top: -88px;
+}
+
+.news-card-visual::after {
+  width: 112px;
+  height: 112px;
+  left: -35px;
+  bottom: -65px;
+}
+
+.news-visual-announcement {
+  background: linear-gradient(125deg, #7A2119 0%, #541610 100%);
+}
+
+.news-visual-knowledge {
+  background: linear-gradient(125deg, #292521 0%, #151515 100%);
+}
+
+.news-visual-legal {
+  background: linear-gradient(125deg, #6A2921 0%, #321713 100%);
+}
+
+.news-visual-index {
+  position: absolute;
+  top: 15px;
+  left: 18px;
+  color: rgba(228,206,165,0.72);
+  font-family: Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.news-visual-symbol {
+  position: relative;
+  z-index: 1;
+  color: var(--gold-light);
+  font-family: Georgia, serif;
+  font-size: 43px;
+  line-height: 1;
+  text-shadow: 0 3px 16px rgba(0,0,0,0.25);
+}
+
+.news-visual-caption {
+  position: absolute;
+  right: 17px;
+  bottom: 14px;
+  color: rgba(228,206,165,0.8);
+  font-family: Georgia, serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.news-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px 23px 21px;
+}
+
+.news-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+  color: var(--wine);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.news-card-meta span:last-child {
+  color: #A69A87;
+  font-family: Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.news-card h3 {
+  margin: 0 0 10px;
+  color: var(--black);
+  font-size: 19px;
+  line-height: 1.55;
+  letter-spacing: 0.5px;
+}
+
+.news-card p {
+  margin: 0 0 21px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.news-card-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 14px;
+  color: var(--wine);
+  border-top: 1px solid rgba(199,161,90,0.28);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.news-card-link span {
+  color: var(--gold);
+  font-size: 17px;
+  transition: transform 0.25s ease;
+}
+
+.news-card:hover .news-card-link span {
+  transform: translate(3px, -2px);
+}
+
+@media (max-width: 900px) {
+  .news-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .news-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .news-section {
+    padding: 68px 18px 74px;
+  }
+
+  .news-section .section-title {
+    margin-bottom: 30px;
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .news-card:last-child {
+    grid-column: auto;
+  }
+
+  .news-card-visual {
+    min-height: 96px;
+  }
+
+  .news-card-body {
+    padding: 19px 20px 18px;
+  }
+
+  .news-card h3 {
+    font-size: 18px;
+  }
+}
