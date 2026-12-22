@@ -1,0 +1,92 @@
+name: Inspect public Facebook Reels covers
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/reels-cover-check.yml
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-public-reels:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resolve public Reel preview images
+        run: |
+          node <<'NODE'
+          const urls = [
+            "https://www.facebook.com/share/v/1CHhk6NnVR/",
+            "https://www.facebook.com/share/r/1CWr2QWosy/",
+            "https://www.facebook.com/share/r/1NcB43sU2V/"
+          ];
+
+          function decode(value) {
+            return value
+              .replace(/&amp;/g, "&")
+              .replace(/&quot;/g, '"')
+              .replace(/&#39;/g, "'")
+              .replace(/&lt;/g, "<")
+              .replace(/&gt;/g, ">");
+          }
+
+          function readMeta(html, key) {
+            const tags = html.match(/<meta\b[^>]*>/gi) || [];
+            for (const tag of tags) {
+              const property = tag.match(/(?:property|name)=["']([^"']+)["']/i)?.[1];
+              if (property !== key) continue;
+              const content = tag.match(/content=["']([^"']+)["']/i)?.[1];
+              if (content) return decode(content);
+            }
+            return null;
+          }
+
+          async function inspect(url) {
+            const agents = [
+              "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+              "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
+            ];
+            for (const agent of agents) {
+              try {
+                const response = await fetch(url, {
+                  redirect: "follow",
+                  headers: {
+                    "user-agent": agent,
+                    "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                    "accept-language": "zh-TW,zh;q=0.9,en;q=0.8"
+                  },
+                  signal: AbortSignal.timeout(25000)
+                });
+                const html = await response.text();
+                const image = readMeta(html, "og:image") || readMeta(html, "og:image:secure_url") || readMeta(html, "twitter:image");
+                const result = {
+                  source: url,
+                  status: response.status,
+                  finalUrl: response.url,
+                  title: readMeta(html, "og:title"),
+                  description: readMeta(html, "og:description"),
+                  image,
+                  htmlLength: html.length,
+                  loginRequired: /login|登入 Facebook|log in to Facebook/i.test(html.slice(0, 120000)) && !image
+                };
+                if (image || agent === agents[agents.length - 1]) return result;
+              } catch (error) {
+                if (agent === agents[agents.length - 1]) {
+                  return {source:url, error:String(error)};
+                }
+              }
+            }
+          }
+
+          (async () => {
+            for (const url of urls) {
+              const result = await inspect(url);
+              console.log("REEL_PREVIEW_RESULT " + JSON.stringify(result));
+            }
+          })().catch(error => {
+            console.error(error);
+            process.exitCode = 1;
+          });
+          NODE
