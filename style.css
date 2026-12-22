@@ -4261,3 +4261,51 @@ body > *:not(.site-background-glow) {
     animation: none;
   }
 }
+
+
+/* =========================================
+   青山宮線稿第二版｜正面建築辨識度
+   依照青山宮真實正面：雙層重簷、屋脊剪黏、
+   五盞宮名燈籠、靈安尊王燈籠、三開間石門面與蟠龍柱
+========================================= */
+.hero .hero-temple-art {
+  top: 18px;
+  width: min(1640px, 124vw);
+  height: 740px;
+  opacity: 0.43;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0,0,0,.72) 0%,
+    #000 9%,
+    #000 89%,
+    rgba(0,0,0,.12) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0,0,0,.72) 0%,
+    #000 9%,
+    #000 89%,
+    rgba(0,0,0,.12) 100%
+  );
+}
+.hero .hero-temple-art img {
+  object-fit: contain;
+  object-position: center top;
+}
+@media (max-width: 768px) {
+  .hero .hero-temple-art {
+    top: 40px;
+    width: 178vw;
+    height: 555px;
+    opacity: 0.30;
+  }
+}
+@media (max-width: 480px) {
+  .hero .hero-temple-art {
+    top: 56px;
+    width: 192vw;
+    height: 485px;
+    opacity: 0.25;
+  }
+}
