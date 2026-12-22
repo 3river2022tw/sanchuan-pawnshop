@@ -1,4 +1,4 @@
-name: Inspect public Facebook Reels covers
+name: Sync Facebook Reels cover images
 
 on:
   push:
@@ -6,21 +6,40 @@ on:
       - main
     paths:
       - .github/workflows/reels-cover-check.yml
+  schedule:
+    - cron: "15 3 * * *"
+  workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: sync-facebook-reels-covers
+  cancel-in-progress: false
 
 jobs:
-  inspect-public-reels:
+  sync-reels-covers:
     runs-on: ubuntu-latest
     steps:
-      - name: Resolve public Reel preview images
+      - name: Checkout published website branch
+        uses: actions/checkout@v4
+        with:
+          ref: pages-preview
+          path: site
+          fetch-depth: 0
+
+      - name: Download real Facebook Reels cover images
+        working-directory: site
         run: |
           node <<'NODE'
-          const urls = [
-            "https://www.facebook.com/share/v/1CHhk6NnVR/",
-            "https://www.facebook.com/share/r/1CWr2QWosy/",
-            "https://www.facebook.com/share/r/1NcB43sU2V/"
+          const fs = require("node:fs/promises");
+          const path = require("node:path");
+          const crypto = require("node:crypto");
+
+          const reels = [
+            { number: "01", url: "https://www.facebook.com/share/v/1CHhk6NnVR/" },
+            { number: "02", url: "https://www.facebook.com/share/r/1CWr2QWosy/" },
+            { number: "03", url: "https://www.facebook.com/share/r/1NcB43sU2V/" }
           ];
 
           function decode(value) {
@@ -33,60 +52,112 @@ jobs:
           }
 
           function readMeta(html, key) {
-            const tags = html.match(/<meta\b[^>]*>/gi) || [];
+            const tags = html.match(/<meta\\b[^>]*>/gi) || [];
             for (const tag of tags) {
               const property = tag.match(/(?:property|name)=["']([^"']+)["']/i)?.[1];
               if (property !== key) continue;
-              const content = tag.match(/content=["']([^"']+)["']/i)?.[1];
-              if (content) return decode(content);
+              const value = tag.match(/content=["']([^"']+)["']/i)?.[1];
+              if (value) return decode(value);
             }
             return null;
           }
 
-          async function inspect(url) {
+          async function getPage(url) {
             const agents = [
               "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
               "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
             ];
             for (const agent of agents) {
-              try {
-                const response = await fetch(url, {
-                  redirect: "follow",
-                  headers: {
-                    "user-agent": agent,
-                    "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-                    "accept-language": "zh-TW,zh;q=0.9,en;q=0.8"
-                  },
-                  signal: AbortSignal.timeout(25000)
-                });
-                const html = await response.text();
-                const image = readMeta(html, "og:image") || readMeta(html, "og:image:secure_url") || readMeta(html, "twitter:image");
-                const result = {
-                  source: url,
-                  status: response.status,
-                  finalUrl: response.url,
-                  title: readMeta(html, "og:title"),
-                  description: readMeta(html, "og:description"),
-                  image,
-                  htmlLength: html.length,
-                  loginRequired: /login|登入 Facebook|log in to Facebook/i.test(html.slice(0, 120000)) && !image
-                };
-                if (image || agent === agents[agents.length - 1]) return result;
-              } catch (error) {
-                if (agent === agents[agents.length - 1]) {
-                  return {source:url, error:String(error)};
-                }
+              const response = await fetch(url, {
+                redirect: "follow",
+                headers: {
+                  "user-agent": agent,
+                  "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                  "accept-language": "zh-TW,zh;q=0.9,en;q=0.8"
+                },
+                signal: AbortSignal.timeout(30000)
+              });
+              const html = await response.text();
+              const image = readMeta(html, "og:image") ||
+                readMeta(html, "og:image:secure_url") ||
+                readMeta(html, "twitter:image");
+              if (response.ok && image) {
+                return { html, finalUrl: response.url, image };
+              }
+              if (agent === agents[agents.length - 1]) {
+                throw new Error("無法從公開 Reels 頁面讀取封面：" + url + " (HTTP " + response.status + ")");
               }
             }
           }
 
+          function extensionFor(type, url) {
+            if (type.includes("avif")) return "avif";
+            if (type.includes("webp")) return "webp";
+            if (type.includes("png")) return "png";
+            if (type.includes("jpeg") || type.includes("jpg")) return "jpg";
+            const pathname = new URL(url).pathname.toLowerCase();
+            const ext = pathname.match(/\\.(avif|webp|png|jpe?g)$/)?.[1];
+            return ext === "jpeg" ? "jpg" : (ext || "jpg");
+          }
+
           (async () => {
-            for (const url of urls) {
-              const result = await inspect(url);
-              console.log("REEL_PREVIEW_RESULT " + JSON.stringify(result));
+            const folder = path.join("assets", "reels");
+            await fs.mkdir(folder, { recursive: true });
+
+            for (const reel of reels) {
+              const page = await getPage(reel.url);
+              const imageResponse = await fetch(page.image, {
+                headers: {
+                  "user-agent": "Mozilla/5.0 (compatible; SanchuanReelsCover/1.0)",
+                  "referer": "https://www.facebook.com/"
+                },
+                signal: AbortSignal.timeout(30000)
+              });
+              if (!imageResponse.ok) {
+                throw new Error("封面下載失敗，Reels " + reel.number + "，HTTP " + imageResponse.status);
+              }
+
+              const type = (imageResponse.headers.get("content-type") || "").toLowerCase();
+              if (!type.startsWith("image/")) {
+                throw new Error("Reels " + reel.number + " 的封面回傳非圖片格式：" + type);
+              }
+
+              const bytes = Buffer.from(await imageResponse.arrayBuffer());
+              if (bytes.length < 1000 || bytes.length > 10 * 1024 * 1024) {
+                throw new Error("Reels " + reel.number + " 的圖片大小不合理：" + bytes.length);
+              }
+
+              const ext = extensionFor(type, page.image);
+              const filename = "reel-" + reel.number + "." + ext;
+              await fs.writeFile(path.join(folder, filename), bytes);
+
+              const hash = crypto.createHash("sha256").update(bytes).digest("hex").slice(0, 16);
+              console.log("REELS_COVER_SAVED " + JSON.stringify({
+                number: reel.number,
+                filename: filename,
+                bytes: bytes.length,
+                contentType: type,
+                sha256: hash,
+                finalReelUrl: page.finalUrl,
+                title: readMeta(page.html, "og:title")
+              }));
             }
           })().catch(error => {
-            console.error(error);
+            console.error("Reels 封面同步失敗：" + error.message);
             process.exitCode = 1;
           });
           NODE
+
+      - name: Commit and push cover images
+        working-directory: site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/reels
+
+          if git diff --cached --quiet; then
+            echo "Reels covers unchanged."
+          else
+            git commit -m "Sync Facebook Reels cover images"
+            git push origin HEAD:pages-preview
+          fi
