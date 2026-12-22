@@ -316,206 +316,213 @@
 
 
   <style id="facebook-feed-styles">
-    .facebook-feed {
-      padding: 28px 0 36px;
-      background: #fffaf5;
-    }
+  .facebook-feed {
+    padding: 46px 20px 50px;
+    background: linear-gradient(180deg, #F7F2EA 0%, #F1E8DC 100%);
+  }
 
-    .facebook-posts {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-      margin-top: 22px;
-    }
+  .facebook-feed-container {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+  }
 
-    .facebook-post-card {
-      display: flex;
-      flex-direction: column;
-      aspect-ratio: auto;
-      min-width: 0;
-      min-height: 0;
-      overflow: hidden;
-      background: #fff;
-      border: 1px solid #f1e4d8;
-      border-radius: 16px;
-      box-shadow: 0 6px 22px rgba(80, 48, 20, .07);
-    }
+  .facebook-feed-title {
+    margin-bottom: 22px;
+    text-align: center;
+  }
 
-    .facebook-post-image {
-      display: block;
-      flex: 0 0 auto;
-      width: 100%;
-      height: 240px;
-      min-width: 0;
-      object-fit: contain;
-      object-position: center;
-      background: #f7eee6;
-    }
+  .facebook-feed-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: #B28A4C;
+    font: 700 10px/1.4 Georgia, serif;
+    letter-spacing: 3px;
+  }
 
-    .facebook-post-content {
-      display: flex;
-      flex: 1;
-      flex-direction: column;
-      gap: 4px;
-      min-height: 0;
-      overflow: hidden;
-      padding: 10px 12px;
-    }
+  .facebook-feed-title h2 {
+    margin: 0 0 7px;
+    color: #26211D;
+    font-size: clamp(25px, 2.5vw, 30px);
+    line-height: 1.35;
+    letter-spacing: 1px;
+  }
 
-    .facebook-post-date {
-      flex: 0 0 auto;
-      color: #9a7356;
-      font-size: 12px;
-    }
+  .facebook-feed-title p {
+    margin: 0;
+    color: #77716A;
+    font-size: 13px;
+    line-height: 1.6;
+  }
 
-    .facebook-post-message {
-      color: #38302a;
-      font-size: 14px;
-      line-height: 1.65;
-      overflow-wrap: anywhere;
-      white-space: pre-line;
-      display: block;
-      overflow: visible;
-    }
+  .facebook-posts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 16px;
+    margin-top: 0;
+  }
 
-    .facebook-post-link {
-      display: inline-block;
-      align-self: flex-start;
-      flex: 0 0 auto;
-      margin-top: 0;
-      padding-top: 3px;
-      color: #d96b19;
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .facebook-post-link:hover,
-    .facebook-feed-more a:hover {
-      text-decoration: underline;
-    }
-
-    .facebook-feed-status {
-      grid-column: 1 / -1;
-      color: #75665a;
-      padding: 20px 0;
-      text-align: center;
-    }
-
-    .facebook-feed-more {
-      margin-top: 22px;
-      text-align: center;
-    }
-
-    .facebook-feed-more a {
-      display: inline-block;
-      padding: 10px 22px;
-      border: 1px solid #e77924;
-      border-radius: 999px;
-      color: #d96b19;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    /* 平板：三張卡片並排，自動縮小文字與間距 */
-    @media (min-width: 601px) and (max-width: 900px) {
-      .facebook-posts {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
-      }
-
-      .facebook-post-content {
-        padding: 10px;
-        gap: 5px;
-      }
-
-      .facebook-post-date {
-        font-size: 11px;
-      }
-
-      .facebook-post-message {
-        font-size: 12px;
-        line-height: 1.5;
-      }
-
-      .facebook-post-link {
-        font-size: 12px;
-      }
-    }
-
-    /* 手機：單欄顯示，卡片自動配合螢幕 */
-    @media (max-width: 600px) {
-      .facebook-feed {
-        padding: 22px 0 30px;
-      }
-
-      .facebook-posts {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
-      }
-
-      .facebook-post-card {
-        width: min(100%, 360px);
-        justify-self: center;
-      }
-
-      .facebook-post-content {
-        padding: 12px;
-      }
-
-      .facebook-post-message {
-        font-size: 14px;
-        line-height: 1.6;
-      }
-    }
-  
-/* 三川 Facebook 卡片互動特效 */
-.facebook-post-card {
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
-}
-
-.facebook-post-image {
-  transition: transform 0.35s ease;
-}
-
-.facebook-post-card:hover {
-  transform: translateY(-6px);
-  border-color: #e77924;
-  box-shadow: 0 12px 28px rgba(80, 48, 20, 0.14);
-}
-
-.facebook-post-card:hover .facebook-post-image {
-  transform: none;
-}
-
-.facebook-post-link {
-  transition: transform 0.25s ease, color 0.25s ease;
-}
-
-.facebook-post-card:hover .facebook-post-link {
-  color: #c45b0d;
-  transform: translateX(4px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .facebook-post-card,
-  .facebook-post-image,
-  .facebook-post-link {
-    transition: none;
+  .facebook-post-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(180, 145, 91, .24);
+    border-radius: 11px;
+    box-shadow: 0 7px 22px rgba(42, 31, 20, .06);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
   }
 
   .facebook-post-card:hover {
-    transform: none;
+    transform: translateY(-3px);
+    border-color: rgba(180, 145, 91, .6);
+    box-shadow: 0 12px 28px rgba(42, 31, 20, .10);
   }
 
-  .facebook-post-card:hover .facebook-post-image,
-  .facebook-post-card:hover .facebook-post-link {
-    transform: none;
+  .facebook-post-image {
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    height: 132px;
+    min-width: 0;
+    object-fit: cover;
+    object-position: center;
+    background: #eee5d9;
   }
-}
+
+  .facebook-post-content {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    flex-direction: column;
+    gap: 6px;
+    padding: 13px 16px 14px;
+  }
+
+  .facebook-post-date {
+    color: #9A805F;
+    font-size: 10px;
+    letter-spacing: .3px;
+  }
+
+  .facebook-post-message {
+    display: -webkit-box;
+    overflow: hidden;
+    color: #38302A;
+    font-size: 12px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .facebook-post-link {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: 8px;
+    color: #7A2119;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .facebook-post-link:hover,
+  .facebook-feed-more a:hover {
+    color: #A84A3D;
+    text-decoration: none;
+  }
+
+  .facebook-feed-status {
+    grid-column: 1 / -1;
+    padding: 14px 0;
+    color: #75665A;
+    text-align: center;
+  }
+
+  .facebook-feed-more {
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  .facebook-feed-more a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 0;
+    color: #7A2119;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  @media (min-width: 601px) and (max-width: 900px) {
+    .facebook-feed {
+      padding: 40px 18px 44px;
+    }
+
+    .facebook-posts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .facebook-post-card:last-child {
+      grid-column: 1 / -1;
+    }
+
+    .facebook-post-image {
+      height: 124px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .facebook-feed {
+      padding: 36px 16px 40px;
+    }
+
+    .facebook-feed-title {
+      margin-bottom: 18px;
+    }
+
+    .facebook-posts {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .facebook-post-card:last-child {
+      grid-column: auto;
+    }
+
+    .facebook-post-card {
+      width: 100%;
+    }
+
+    .facebook-post-image {
+      height: 150px;
+    }
+
+    .facebook-post-content {
+      padding: 12px 14px;
+    }
+
+    .facebook-post-message {
+      -webkit-line-clamp: 3;
+      font-size: 13px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .facebook-post-card {
+      transition: none;
+    }
+
+    .facebook-post-card:hover {
+      transform: none;
+    }
+  }
 </style>
 
   <link rel="stylesheet" href="intro.css?v=20261208-06">
@@ -562,7 +569,7 @@
 <div class="floating-contact">
 
   <!-- 官方 LINE -->
-  <a href="https://lin.ee/TWlwBk6"
+  <a href="https://line.me/ti/p/YTISJF3E4U"
      class="floating-line"
      target="_blank"
      rel="noopener noreferrer"
@@ -779,7 +786,7 @@
           >
 
   <h3 style="text-align:center !important;">
-    除了官方 LINE 客服，也有三川專員「鄭鑫詮」線上親自協助
+    除了官方 LINE 客服，也有鄭鑫詮線上親自協助
   </h3>
 
   <p style="
@@ -787,9 +794,9 @@
     margin-left:auto !important;
     margin-right:auto !important;
   ">
-    不方便直接打電話？歡迎加三川專員 LINE，
+    不方便直接打電話？歡迎加入三川 LINE，
     有問題可以先線上詢問。
-    鄭鑫詮專員會協助你了解申辦流程、所需資料及相關問題。
+    鄭鑫詮會協助你了解申辦流程、所需資料及相關問題。
   </p>
 
           </div>
@@ -797,12 +804,13 @@
         </div>
 
         
-        <!-- ===== 三川 Facebook 最新動態 ===== -->
-    <section class="facebook-feed" id="facebook-feed">
-      <div class="container">
-        <div class="section-title">
-          <h2>三川最新動態</h2>
-          <p>掌握三川當舖最新消息、生活分享與服務資訊</p>
+        <!-- ===== 三川最新動態：精簡三卡 ===== -->
+    <section class="facebook-feed" id="facebook-feed" aria-labelledby="facebook-feed-title">
+      <div class="container facebook-feed-container">
+        <div class="section-title facebook-feed-title">
+          <span class="facebook-feed-eyebrow">LATEST NEWS</span>
+          <h2 id="facebook-feed-title">三川最新動態</h2>
+          <p>公告消息、典當知識與法律防詐，快速掌握三川資訊。</p>
         </div>
 
         <div class="facebook-posts" id="facebook-posts">
@@ -810,19 +818,19 @@
         </div>
 
         <div class="facebook-feed-more">
-          <a href="https://www.facebook.com/907045902486911/"
+          <a href="https://www.facebook.com/profile.php?id=61583611634814&locale=zh_TW"
              target="_blank" rel="noopener noreferrer">
-            前往三川 Facebook 粉絲專頁 →
+            查看 Facebook 更多動態 <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
     </section>
-    <!-- ===== 三川 Facebook 最新動態結束 ===== -->
+    <!-- ===== 三川最新動態區塊結束 ===== -->
 
         <div style="grid-column: 1 / -1; text-align: center; margin: 25px 0;">
 
 <a
-            href="https://line.me/ti/p/~xinquan.tw"
+            href="https://line.me/ti/p/YTISJF3E4U"
             target="_blank"
             rel="noopener noreferrer"
             style="
@@ -835,7 +843,7 @@
               font-weight: bold;
             "
           >
-            💬 馬上聯絡鄭鑫詮專員
+            💬 馬上聯絡鄭鑫詮
           </a>
         </div>
 
@@ -1203,7 +1211,7 @@
           <h3 style="color:#000000 !important; font-weight:800 !important;">諮詢需求</h3>
 
           <p style="color:#000000 !important; font-weight:800 !important;">歡迎透過電話、官方 LINE
-            或三川專員先行諮詢。</p>
+            或先與三川聯繫諮詢。</p>
 
         </div>
 
@@ -1670,7 +1678,7 @@
         <h3>辦理前需要準備什麼？</h3>
         <p>
           所需資料會依典當物品及案件情況而有所不同，
-          建議先聯繫三川專員確認。
+          建議先聯繫三川確認。
         </p>
       </div>
 
@@ -2192,7 +2200,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      posts.slice(0, 5).forEach(function (post) {
+      posts.slice(0, 3).forEach(function (post) {
         const card = document.createElement("article");
         card.className = "facebook-post-card";
 
