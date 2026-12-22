@@ -540,7 +540,7 @@
 
   <style id="sanchuan-reels-styles">
   .sanchuan-reels {
-    padding: 54px 22px 56px;
+    padding: 50px 22px 52px;
     color: #F6F1E9;
     background:
       radial-gradient(circle at 78% 10%, rgba(199,161,90,.13), transparent 28%),
@@ -555,7 +555,7 @@
   }
 
   .sanchuan-reels-heading {
-    margin: 0 auto 25px;
+    margin: 0 auto 23px;
     text-align: center;
   }
 
@@ -568,7 +568,7 @@
   }
 
   .sanchuan-reels-heading h2 {
-    margin: 0 0 8px;
+    margin: 0 0 7px;
     color: #F8F2E9;
     font-size: clamp(26px, 2.8vw, 34px);
     line-height: 1.35;
@@ -590,85 +590,160 @@
   }
 
   .sanchuan-reel-card {
+    display: flex;
     min-width: 0;
-    padding: 12px;
+    flex-direction: column;
     overflow: hidden;
+    padding: 10px;
+    color: #F6F1E9 !important;
     background: rgba(255,255,255,.055);
     border: 1px solid rgba(228,206,165,.27);
     border-radius: 9px;
     box-shadow: 0 15px 35px rgba(0,0,0,.20);
+    text-decoration: none !important;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
   }
 
-  .sanchuan-reel-card-top {
+  .sanchuan-reel-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(228,206,165,.72);
+    box-shadow: 0 18px 38px rgba(0,0,0,.28);
+  }
+
+  .sanchuan-reel-cover {
+    position: relative;
     display: flex;
-    justify-content: space-between;
-    margin: 0 2px 10px;
-    color: #D4B77E;
-    font: 700 9px/1.5 Georgia, serif;
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+    max-height: 270px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(199,161,90,.24), transparent 30%),
+      linear-gradient(145deg, #79241D 0%, #3D1713 58%, #171412 100%);
+    border: 1px solid rgba(228,206,165,.16);
+  }
+
+  .sanchuan-reel-cover::before,
+  .sanchuan-reel-cover::after {
+    position: absolute;
+    content: "";
+    width: 190px;
+    height: 190px;
+    border: 1px solid rgba(228,206,165,.18);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .sanchuan-reel-cover::before {
+    top: -100px;
+    right: -72px;
+  }
+
+  .sanchuan-reel-cover::after {
+    bottom: -126px;
+    left: -75px;
+    width: 230px;
+    height: 230px;
+  }
+
+  .sanchuan-reel-cover-02 {
+    background:
+      radial-gradient(circle at 50% 42%, rgba(199,161,90,.2), transparent 30%),
+      linear-gradient(145deg, #38312A 0%, #1E1A17 62%, #11100F 100%);
+  }
+
+  .sanchuan-reel-cover-03 {
+    background:
+      radial-gradient(circle at 50% 42%, rgba(199,161,90,.22), transparent 30%),
+      linear-gradient(145deg, #5A211B 0%, #2D1714 62%, #151312 100%);
+  }
+
+  .sanchuan-reel-index,
+  .sanchuan-reel-platform {
+    position: absolute;
+    z-index: 1;
+    color: rgba(228,206,165,.76);
+    font: 700 9px/1.4 Georgia, serif;
     letter-spacing: 2px;
   }
 
-  .sanchuan-reel-card-top span:last-child {
-    color: rgba(228,206,165,.55);
+  .sanchuan-reel-index {
+    top: 13px;
+    left: 13px;
   }
 
-  .sanchuan-reel-player {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    min-height: 300px;
-    overflow: hidden;
-    background: #100E0D;
-    border-radius: 4px;
+  .sanchuan-reel-platform {
+    right: 13px;
+    bottom: 12px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
   }
 
-  .sanchuan-reel-player .fb-video {
-    width: 100%;
-    max-width: 320px;
-    margin: 0 auto;
+  .sanchuan-reel-brand {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 16px;
+    color: #E4CEA5;
+    font-family: "Noto Serif TC", serif;
+    font-size: clamp(19px, 2vw, 25px);
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-shadow: 0 3px 15px rgba(0,0,0,.35);
   }
 
-  .sanchuan-reel-player iframe {
-    max-width: 100%;
+  .sanchuan-reel-play {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    background: rgba(228,206,165,.12);
+    border: 1px solid rgba(228,206,165,.76);
+    border-radius: 50%;
+    box-shadow: 0 0 28px rgba(199,161,90,.16);
   }
 
-  .sanchuan-reel-player blockquote {
-    margin: 14px;
-    color: #F6F1E9;
-    font-size: 12px;
-    line-height: 1.7;
+  .sanchuan-reel-play::before {
+    content: "";
+    width: 0;
+    height: 0;
+    margin-left: 4px;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-left: 10px solid #E4CEA5;
   }
 
-  .sanchuan-reel-player blockquote a {
-    color: #E4CEA5 !important;
+  .sanchuan-reel-hint {
+    position: relative;
+    z-index: 1;
+    margin-top: 13px;
+    color: rgba(246,241,233,.74);
+    font-size: 11px;
+    letter-spacing: 1px;
   }
 
-  .sanchuan-reel-link {
+  .sanchuan-reel-card-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-top: 10px;
-    padding: 2px 2px 0;
-    color: #E4CEA5 !important;
+    padding: 12px 4px 2px;
+    color: #E4CEA5;
     font-size: 11px;
     font-weight: 700;
-    text-decoration: none !important;
   }
 
-  .sanchuan-reel-link span,
-  .sanchuan-reels-footer span {
+  .sanchuan-reel-card-footer span:last-child {
     color: #C7A15A;
-    font-size: 15px;
-  }
-
-  .sanchuan-reel-link:hover,
-  .sanchuan-reels-footer a:hover {
-    color: #FFFFFF !important;
+    font-size: 16px;
   }
 
   .sanchuan-reels-footer {
-    margin-top: 20px;
+    margin-top: 18px;
     text-align: center;
   }
 
@@ -681,9 +756,14 @@
     text-decoration: none !important;
   }
 
+  .sanchuan-reels-footer span {
+    color: #C7A15A;
+    font-size: 15px;
+  }
+
   @media (min-width: 601px) and (max-width: 900px) {
     .sanchuan-reels {
-      padding: 44px 18px 48px;
+      padding: 44px 18px 46px;
     }
 
     .sanchuan-reels-grid {
@@ -691,39 +771,50 @@
     }
 
     .sanchuan-reel-card {
-      padding: 9px;
+      padding: 8px;
+    }
+
+    .sanchuan-reel-cover {
+      max-height: 235px;
+    }
+
+    .sanchuan-reel-brand {
+      letter-spacing: 3px;
     }
   }
 
   @media (max-width: 600px) {
     .sanchuan-reels {
-      padding: 38px 16px 42px;
+      padding: 36px 16px 40px;
     }
 
     .sanchuan-reels-heading {
-      margin-bottom: 19px;
+      margin-bottom: 18px;
     }
 
     .sanchuan-reels-grid {
       grid-template-columns: minmax(0, 1fr);
-      gap: 14px;
+      gap: 13px;
     }
 
     .sanchuan-reel-card {
-      width: min(100%, 360px);
+      width: min(100%, 330px);
       justify-self: center;
-      padding: 11px;
+      padding: 9px;
     }
 
-    .sanchuan-reel-player {
-      min-height: 360px;
+    .sanchuan-reel-cover {
+      max-height: 300px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .sanchuan-reel-link,
-    .sanchuan-reels-footer a {
+    .sanchuan-reel-card {
       transition: none;
+    }
+
+    .sanchuan-reel-card:hover {
+      transform: none;
     }
   }
 </style>
@@ -731,10 +822,6 @@
 
 
 <body>
-  <!-- Facebook SDK：用於嵌入三川 Reels -->
-  <div id="fb-root"></div>
-  <script async defer crossorigin="anonymous"
-    src="https://connect.facebook.net/zh_TW/sdk.js#xfbml=1&version=v27.0"></script>
 
 
 <div id="sanchuan-intro" aria-label="三川當舖品牌開場">
@@ -1253,68 +1340,47 @@
     </div>
 
     <div class="sanchuan-reels-grid">
-      <article class="sanchuan-reel-card">
-        <div class="sanchuan-reel-card-top">
-          <span>FEATURED REEL</span><span>01</span>
+      <a class="sanchuan-reel-card" href="https://www.facebook.com/share/v/1CHhk6NnVR/" target="_blank" rel="noopener noreferrer" aria-label="在 Facebook 開啟三川當舖 Reels 01">
+        <div class="sanchuan-reel-cover sanchuan-reel-cover-01">
+          <span class="sanchuan-reel-index">01 / REELS</span>
+          <span class="sanchuan-reel-brand">三川當舖</span>
+          <span class="sanchuan-reel-play" aria-hidden="true"></span>
+          <span class="sanchuan-reel-hint">點擊觀看短影音</span>
+          <span class="sanchuan-reel-platform">FACEBOOK VIDEO</span>
         </div>
-        <div class="sanchuan-reel-player">
-          <div class="fb-video"
-               data-href="https://www.facebook.com/share/v/1CHhk6NnVR/"
-               data-width="320"
-               data-show-text="false"
-               data-allowfullscreen="true"
-               data-lazy="true">
-            <div class="fb-xfbml-parse-ignore">
-              <blockquote cite="https://www.facebook.com/share/v/1CHhk6NnVR/">
-                <a href="https://www.facebook.com/share/v/1CHhk6NnVR/" target="_blank" rel="noopener noreferrer">觀看三川當舖 Facebook Reels</a>
-              </blockquote>
-            </div>
-          </div>
+        <div class="sanchuan-reel-card-footer">
+          <span>觀看 Facebook Reels</span>
+          <span aria-hidden="true">↗</span>
         </div>
-        <a class="sanchuan-reel-link" href="https://www.facebook.com/share/v/1CHhk6NnVR/" target="_blank" rel="noopener noreferrer">前往 Facebook 觀看 <span aria-hidden="true">↗</span></a>
-      </article>
+      </a>
 
-      <article class="sanchuan-reel-card">
-        <div class="sanchuan-reel-card-top">
-          <span>FEATURED REEL</span><span>02</span>
+      <a class="sanchuan-reel-card" href="https://www.facebook.com/share/r/1CWr2QWosy/" target="_blank" rel="noopener noreferrer" aria-label="在 Facebook 開啟三川當舖 Reels 02">
+        <div class="sanchuan-reel-cover sanchuan-reel-cover-02">
+          <span class="sanchuan-reel-index">02 / REELS</span>
+          <span class="sanchuan-reel-brand">三川當舖</span>
+          <span class="sanchuan-reel-play" aria-hidden="true"></span>
+          <span class="sanchuan-reel-hint">點擊觀看短影音</span>
+          <span class="sanchuan-reel-platform">FACEBOOK VIDEO</span>
         </div>
-        <div class="sanchuan-reel-player">
-          <div class="fb-video"
-               data-href="https://www.facebook.com/share/r/1CWr2QWosy/"
-               data-width="320"
-               data-show-text="false"
-               data-allowfullscreen="true"
-               data-lazy="true">
-            <div class="fb-xfbml-parse-ignore">
-              <blockquote cite="https://www.facebook.com/share/r/1CWr2QWosy/">
-                <a href="https://www.facebook.com/share/r/1CWr2QWosy/" target="_blank" rel="noopener noreferrer">觀看三川當舖 Facebook Reels</a>
-              </blockquote>
-            </div>
-          </div>
+        <div class="sanchuan-reel-card-footer">
+          <span>觀看 Facebook Reels</span>
+          <span aria-hidden="true">↗</span>
         </div>
-        <a class="sanchuan-reel-link" href="https://www.facebook.com/share/r/1CWr2QWosy/" target="_blank" rel="noopener noreferrer">前往 Facebook 觀看 <span aria-hidden="true">↗</span></a>
-      </article>
+      </a>
 
-      <article class="sanchuan-reel-card">
-        <div class="sanchuan-reel-card-top">
-          <span>FEATURED REEL</span><span>03</span>
+      <a class="sanchuan-reel-card" href="https://www.facebook.com/share/r/1NcB43sU2V/" target="_blank" rel="noopener noreferrer" aria-label="在 Facebook 開啟三川當舖 Reels 03">
+        <div class="sanchuan-reel-cover sanchuan-reel-cover-03">
+          <span class="sanchuan-reel-index">03 / REELS</span>
+          <span class="sanchuan-reel-brand">三川當舖</span>
+          <span class="sanchuan-reel-play" aria-hidden="true"></span>
+          <span class="sanchuan-reel-hint">點擊觀看短影音</span>
+          <span class="sanchuan-reel-platform">FACEBOOK VIDEO</span>
         </div>
-        <div class="sanchuan-reel-player">
-          <div class="fb-video"
-               data-href="https://www.facebook.com/share/r/1NcB43sU2V/"
-               data-width="320"
-               data-show-text="false"
-               data-allowfullscreen="true"
-               data-lazy="true">
-            <div class="fb-xfbml-parse-ignore">
-              <blockquote cite="https://www.facebook.com/share/r/1NcB43sU2V/">
-                <a href="https://www.facebook.com/share/r/1NcB43sU2V/" target="_blank" rel="noopener noreferrer">觀看三川當舖 Facebook Reels</a>
-              </blockquote>
-            </div>
-          </div>
+        <div class="sanchuan-reel-card-footer">
+          <span>觀看 Facebook Reels</span>
+          <span aria-hidden="true">↗</span>
         </div>
-        <a class="sanchuan-reel-link" href="https://www.facebook.com/share/r/1NcB43sU2V/" target="_blank" rel="noopener noreferrer">前往 Facebook 觀看 <span aria-hidden="true">↗</span></a>
-      </article>
+      </a>
     </div>
 
     <div class="sanchuan-reels-footer">
