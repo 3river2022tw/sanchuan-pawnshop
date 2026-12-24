@@ -909,6 +909,152 @@
     }
   }
 </style>
+
+<style id="storefront-photo-style">
+  .storefront-feature {
+    display: grid;
+    grid-template-columns: minmax(230px, .78fr) minmax(0, 1.22fr);
+    align-items: center;
+    gap: clamp(22px, 3.5vw, 46px);
+    max-width: 980px;
+    margin: 28px auto 34px;
+    padding: clamp(16px, 2.5vw, 28px);
+    text-align: left;
+    border: 1px solid rgba(199,161,90,.35);
+    border-radius: 6px;
+    background: linear-gradient(120deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+  }
+
+  .storefront-photo {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 330px;
+    margin: 0 auto;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    border: 1px solid rgba(199,161,90,.55);
+    border-radius: 4px;
+    background: #171412;
+    box-shadow: 0 14px 34px rgba(0,0,0,.28);
+  }
+
+  .storefront-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .35s ease;
+  }
+
+  .storefront-photo:hover img {
+    transform: scale(1.025);
+  }
+
+  .storefront-photo-label {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 5px 8px;
+    color: #F6F1E9;
+    background: rgba(18,16,14,.78);
+    border: 1px solid rgba(228,206,165,.35);
+    font: 700 9px/1.4 Georgia, serif;
+    letter-spacing: 1.2px;
+  }
+
+  .storefront-eyebrow {
+    display: block;
+    margin-bottom: 9px;
+    color: #D4B77E;
+    font: 700 10px/1.5 Georgia, serif;
+    letter-spacing: 3px;
+  }
+
+  .storefront-details h3 {
+    margin: 0 0 13px;
+    color: #F8F2E9;
+    font-size: clamp(22px, 2.2vw, 29px);
+    line-height: 1.45;
+    letter-spacing: 1px;
+  }
+
+  .storefront-details p {
+    margin: 0 0 18px;
+    color: rgba(246,241,233,.78);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .storefront-address {
+    margin-bottom: 19px;
+    padding: 12px 14px;
+    color: #E8DCC8;
+    background: rgba(0,0,0,.18);
+    border-left: 2px solid #C7A15A;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .storefront-map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    color: #171412 !important;
+    background: linear-gradient(135deg, #E4CEA5, #C7A15A);
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-decoration: none !important;
+    transition: transform .2s ease, filter .2s ease;
+  }
+
+  .storefront-map-link:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+  }
+
+  @media (max-width: 700px) {
+    .storefront-feature {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 19px;
+      margin: 24px auto 28px;
+      padding: 15px;
+    }
+
+    .storefront-photo {
+      width: min(100%, 270px);
+    }
+
+    .storefront-details {
+      text-align: center;
+    }
+
+    .storefront-details h3 {
+      font-size: 22px;
+    }
+
+    .storefront-address {
+      text-align: left;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .storefront-photo img,
+    .storefront-map-link {
+      transition: none;
+    }
+
+    .storefront-photo:hover img,
+    .storefront-map-link:hover {
+      transform: none;
+    }
+  }
+</style>
+
 </head>
 
 
@@ -1208,7 +1354,31 @@
           </div>
 
 
-          <div class="hero-service-grid" style="text-align:center !important;
+          
+<div class="storefront-feature" aria-label="三川當舖店面實景與店家資訊">
+  <a class="storefront-photo" href="https://www.google.com/maps/place/%E4%B8%89%E5%B7%9D%E7%95%B6%E8%88%96%EF%BD%9C%E8%90%AC%E8%8F%AF%E7%95%B6%E8%88%96%E6%8E%A8%E8%96%A6%EF%BD%9C%E7%87%9F%E6%A5%AD%E8%BB%8A%E5%80%9F%E6%AC%BE%EF%BD%9C%E9%BB%83%E9%87%91%E5%80%9F%E6%AC%BE/@25.0353091,121.4961854,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhD9BuGkJX6o-HzRErWfjUL1!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs%2FALf8eb4q2u4h3XrCJGw3g-T3lCuesBEaDCCcyjeQRLgbWN-o9FEpGma6DFn2ph-eoYCXJOVCjOjqi_n9AVFgzsownqWZ91B7RO6qI5uG4sheqeMlsHaEBN8Wr-bPEz0s4vF1no2A7EOw4BD-VbLu%3Dw203-h270-k-no!7i4284!8i5712!4m20!1m10!3m9!1s0x3442a9432c001723:0x8be4813acff17e60!2z5LiJ5bed55W26IiW772c6JCs6I-v55W26IiW5o6o6Jam772c54ef5qWt6LuK5YCf5qy-772c6buD6YeR5YCf5qy-!8m2!3d25.0352222!4d121.4962025!10e5!14m1!1BCgIgAQ!16s%2Fg%2F11tmv0928x!3m8!1s0x3442a9432c001723:0x8be4813acff17e60!8m2!3d25.0352222!4d121.4962025!10e5!14m1!1BCgIgARICEAE!16s%2Fg%2F11tmv0928x?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="在 Google 地圖查看三川當舖店面照片">
+    <img
+      src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4q2u4h3XrCJGw3g-T3lCuesBEaDCCcyjeQRLgbWN-o9FEpGma6DFn2ph-eoYCXJOVCjOjqi_n9AVFgzsownqWZ91B7RO6qI5uG4sheqeMlsHaEBN8Wr-bPEz0s4vF1no2A7EOw4BD-VbLu=w1200-h1600-k-no"
+      srcset="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4q2u4h3XrCJGw3g-T3lCuesBEaDCCcyjeQRLgbWN-o9FEpGma6DFn2ph-eoYCXJOVCjOjqi_n9AVFgzsownqWZ91B7RO6qI5uG4sheqeMlsHaEBN8Wr-bPEz0s4vF1no2A7EOw4BD-VbLu=w1200-h1600-k-no 1200w, https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4q2u4h3XrCJGw3g-T3lCuesBEaDCCcyjeQRLgbWN-o9FEpGma6DFn2ph-eoYCXJOVCjOjqi_n9AVFgzsownqWZ91B7RO6qI5uG4sheqeMlsHaEBN8Wr-bPEz0s4vF1no2A7EOw4BD-VbLu=w203-h270-k-no 203w"
+      sizes="(max-width: 700px) 270px, 330px"
+      alt="三川當舖 Google 地圖店面照片"
+      loading="lazy"
+      decoding="async"
+    >
+    <span class="storefront-photo-label">GOOGLE MAPS · STORE PHOTO</span>
+  </a>
+  <div class="storefront-details">
+    <span class="storefront-eyebrow">VISIT SAN CHUAN</span>
+    <h3>歡迎親臨三川當舖</h3>
+    <p>想先了解辦理方式，歡迎透過 LINE 或電話聯繫；也可以直接查看地圖，找到三川的實體店面。</p>
+    <div class="storefront-address">台北市萬華區和平西路三段 232 號</div>
+    <a class="storefront-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E5%8C%97%E5%B8%82%E8%90%AC%E8%8F%AF%E5%8D%80%E5%92%8C%E5%B9%B3%E8%A5%BF%E8%B7%AF%E4%B8%89%E6%AE%B5232%E8%99%9F" target="_blank" rel="noopener noreferrer">
+      Google 地圖導航 <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</div>
+
+<div class="hero-service-grid" style="text-align:center !important;
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 16px;
