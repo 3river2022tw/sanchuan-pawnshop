@@ -385,10 +385,11 @@
     display: block;
     flex: 0 0 auto;
     width: 100%;
-    height: 132px;
+    height: auto !important;
+    max-height: none !important;
     min-width: 0;
-    object-fit: cover;
-    object-position: center;
+    object-fit: contain !important;
+    object-position: center top !important;
     background: #eee5d9;
   }
 
@@ -475,7 +476,10 @@
     }
 
     .facebook-post-image {
-      height: 108px;
+      height: auto !important;
+      max-height: none !important;
+      object-fit: contain !important;
+      object-position: center top !important;
     }
 
     .facebook-post-content {
@@ -512,7 +516,10 @@
     }
 
     .facebook-post-image {
-      height: 150px;
+      height: auto !important;
+      max-height: none !important;
+      object-fit: contain !important;
+      object-position: center top !important;
     }
 
     .facebook-post-content {
