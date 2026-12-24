@@ -58,7 +58,8 @@ function isReelPost(post) {
       .split('/')
       .filter(Boolean)
       .map((segment) => segment.toLowerCase());
-    return segments.includes('reel') || segments.includes('reels');
+    return segments.includes('reel') || segments.includes('reels') ||
+      (segments[0] === 'share' && (segments[1] === 'r' || segments[1] === 'v'));
   } catch {
     return false;
   }

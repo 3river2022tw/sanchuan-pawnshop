@@ -1,0 +1,64 @@
+name: Sync Facebook Reels
+
+on:
+  schedule:
+    # 台灣時間每日 00:30（UTC 16:30）
+    - cron: "30 16 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/sync-facebook-reels.js"
+      - ".github/workflows/sync-facebook-reels.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-facebook-reels
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout automation files
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: automation
+
+      - name: Checkout website branch
+        uses: actions/checkout@v4
+        with:
+          ref: pages-preview
+          path: site
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Fetch latest Facebook Reels from RSS
+        env:
+          FACEBOOK_RSS_FEED_URL: "https://rss.app/feeds/VqdjR7ZcAGQML3lq.xml"
+          SITE_DATA_DIR: site/data
+        run: node automation/scripts/sync-facebook-reels.js
+
+      - name: Commit and push updated Reels
+        working-directory: site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data/reels.json
+
+          if git diff --cached --quiet; then
+            echo "Facebook Reels unchanged."
+          else
+            git commit -m "Update Facebook Reels from RSS"
+            git push origin HEAD:pages-preview
+          fi
