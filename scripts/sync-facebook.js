@@ -54,8 +54,11 @@ function validUrl(value) {
 
 function isReelPost(post) {
   try {
-    const pathname = new URL(post.permalink_url).pathname;
-    return /\\/reels?(?:\\/|$)/i.test(pathname);
+    const segments = new URL(post.permalink_url).pathname
+      .split('/')
+      .filter(Boolean)
+      .map((segment) => segment.toLowerCase());
+    return segments.includes('reel') || segments.includes('reels');
   } catch {
     return false;
   }
