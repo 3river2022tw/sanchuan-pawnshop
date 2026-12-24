@@ -2,8 +2,8 @@ name: Sync Facebook Reels
 
 on:
   schedule:
-    # 台灣時間每日 00:30（UTC 16:30）
-    - cron: "30 16 * * *"
+    # 每小時第 23、53 分鐘檢查一次（約每 30 分鐘；UTC 時間）
+    - cron: "23,53 * * * *"
   workflow_dispatch:
   push:
     branches:
