@@ -52,6 +52,15 @@ function validUrl(value) {
   catch { return false; }
 }
 
+function isReelPost(post) {
+  try {
+    const pathname = new URL(post.permalink_url).pathname;
+    return /\\/reels?(?:\\/|$)/i.test(pathname);
+  } catch {
+    return false;
+  }
+}
+
 function imageFrom(block, content) {
   for (const name of ['media:content', 'media:thumbnail', 'enclosure']) {
     const value = attr(block, name, 'url');
@@ -83,7 +92,7 @@ function parseFeed(xml) {
       full_picture: imageFrom(b, content)
     };
   }).filter(p => p.id && p.message && p.created_time &&
-    p.permalink_url && validUrl(p.permalink_url))
+    p.permalink_url && validUrl(p.permalink_url) && !isReelPost(p))
     .sort((a, b) => Date.parse(b.created_time) - Date.parse(a.created_time))
     .slice(0, 5);
 }
