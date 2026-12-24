@@ -1,11 +1,16 @@
 name: Sync Facebook Posts
 
 on:
-  # Refresh scheduled workflow registration
   schedule:
-    - cron: "23,53 * * * *"  
+    - cron: "23,53 * * * *"
   workflow_dispatch:
-  
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/sync-facebook.js"
+      - ".github/workflows/sync-facebook.yml"
+
 permissions:
   contents: write
 
@@ -36,11 +41,9 @@ jobs:
         with:
           node-version: "24"
 
-      - name: Fetch latest Facebook posts
+      - name: Fetch latest public Facebook posts from RSS
         env:
-          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
-          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
-          GRAPH_API_VERSION: "v27.0"
+          FACEBOOK_RSS_FEED_URL: "https://rss.app/feeds/VqdjR7ZcAGQML3lq.xml"
           SITE_DATA_DIR: ${{ github.workspace }}/site/data
         run: node automation/scripts/sync-facebook.js
 
@@ -55,6 +58,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Facebook posts unchanged."
           else
-            git commit -m "Update Facebook posts"
+            git commit -m "Update Facebook posts from RSS"
             git push origin HEAD:pages-preview
           fi
