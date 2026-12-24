@@ -10,6 +10,7 @@
   sessionStorage.setItem('sanchuanIntroPlayed', '1');
 
   const content = intro.querySelector('.intro-content');
+  const skipButton = intro.querySelector('.intro-skip');
   const viewport = window.visualViewport;
 
   /* 以整組動畫的基準尺寸計算唯一縮放比例 */
@@ -59,11 +60,16 @@
     viewport.addEventListener('resize', updateScale, { passive: true });
   }
 
+  let hasFinished = false;
   const finish = () => {
+    if (hasFinished) return;
+    hasFinished = true;
     removeScaleListeners();
     intro.classList.add('intro-exit');
     setTimeout(() => intro.remove(), 850);
   };
+
+  if (skipButton) skipButton.addEventListener('click', finish);
 
   const reducedMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
