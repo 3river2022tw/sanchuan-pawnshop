@@ -502,9 +502,10 @@
       margin-bottom: 18px;
     }
 
+    /* 手機直式：最新動態三張卡片固定並排 */
     .facebook-posts {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
     }
 
     .facebook-post-card:last-child {
@@ -513,9 +514,12 @@
 
     .facebook-post-card {
       width: 100%;
+      min-width: 0;
+      border-radius: 8px;
     }
 
     .facebook-post-image {
+      width: 100%;
       height: auto !important;
       max-height: none !important;
       object-fit: contain !important;
@@ -523,12 +527,26 @@
     }
 
     .facebook-post-content {
-      padding: 12px 14px;
+      gap: 4px;
+      padding: 8px 7px 9px;
+    }
+
+    .facebook-post-date {
+      font-size: 8px;
+      letter-spacing: 0;
+      overflow-wrap: anywhere;
     }
 
     .facebook-post-message {
       -webkit-line-clamp: 3;
-      font-size: 13px;
+      font-size: 10px;
+      line-height: 1.45;
+    }
+
+    .facebook-post-link {
+      padding-top: 5px;
+      font-size: 9px;
+      white-space: nowrap;
     }
   }
 
@@ -800,25 +818,78 @@
 
   @media (max-width: 600px) {
     .sanchuan-reels {
-      padding: 36px 16px 40px;
+      padding: 36px 12px 40px;
     }
 
     .sanchuan-reels-heading {
       margin-bottom: 18px;
     }
 
+    /* 手機直式：三支 Reels 固定同一列 */
     .sanchuan-reels-grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 13px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
     }
 
     .sanchuan-reel-card {
-      width: min(100%, 330px);
-      justify-self: center;
-      padding: 9px;
+      width: 100%;
+      min-width: 0;
+      justify-self: stretch;
+      padding: 5px;
     }
 
     .sanchuan-reel-cover {
+      aspect-ratio: 9 / 16;
+    }
+
+    .sanchuan-reel-index {
+      top: 6px;
+      left: 5px;
+      font-size: 6px;
+      letter-spacing: .5px;
+    }
+
+    .sanchuan-reel-platform {
+      right: 5px;
+      bottom: 5px;
+      font-size: 5px;
+      letter-spacing: .3px;
+    }
+
+    .sanchuan-reel-brand {
+      margin-bottom: 8px;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .sanchuan-reel-play {
+      width: 32px;
+      height: 32px;
+    }
+
+    .sanchuan-reel-play::before {
+      border-top-width: 5px;
+      border-bottom-width: 5px;
+      border-left-width: 7px;
+    }
+
+    .sanchuan-reel-hint {
+      margin-top: 8px;
+      font-size: 8px;
+      letter-spacing: 0;
+    }
+
+    .sanchuan-reel-card-footer {
+      justify-content: center;
+      gap: 2px;
+      padding: 7px 0 0;
+      font-size: 8px;
+      line-height: 1.3;
+      text-align: center;
+    }
+
+    .sanchuan-reel-card-footer span:last-child {
+      display: none;
     }
   }
 
