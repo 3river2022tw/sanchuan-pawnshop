@@ -25,7 +25,7 @@ function tag(xml, name) {
 function attr(xml, name, key) {
   const m = xml.match(new RegExp('<' + name + '\\b([^>]*)>', 'i'));
   if (!m) return '';
-  const a = m[1].match(new RegExp('(?:^|\\s)' + key + '\\s*=\\s*["\\']([^"\\']+)["\\']', 'i'));
+  const a = m[1].match(new RegExp('(?:^|\\s)' + key + '\\s*=\\s*"([^"]+)"', 'i'));
   return a ? decodeXml(a[1]).trim() : '';
 }
 
