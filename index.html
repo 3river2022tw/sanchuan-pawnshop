@@ -2561,13 +2561,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
       container.replaceChildren();
 
-      if (!posts.length) {
+      // Reels have their own dedicated section on the homepage.
+      const newsPosts = posts.filter(function (post) {
+        try {
+          const pathname = new URL(post.permalink_url).pathname;
+          return !/\\/reels?(?:\\/|$)/i.test(pathname);
+        } catch (error) {
+          return true;
+        }
+      });
+
+      if (!newsPosts.length) {
         addText(container, "p", "facebook-feed-status",
           "目前沒有可顯示的最新動態，歡迎前往 Facebook 查看。");
         return;
       }
 
-      posts.slice(0, 3).forEach(function (post) {
+      newsPosts.slice(0, 3).forEach(function (post) {
         const card = document.createElement("article");
         card.className = "facebook-post-card";
 
