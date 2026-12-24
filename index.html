@@ -1585,7 +1585,7 @@
       <p>用短影音分享典當知識、服務資訊與三川日常。</p>
     </div>
 
-    <div class="sanchuan-reels-grid">
+    <div class="sanchuan-reels-grid" id="sanchuan-reels-grid">
       <a class="sanchuan-reel-card" href="https://www.facebook.com/share/v/1CHhk6NnVR/" target="_blank" rel="noopener noreferrer" aria-label="在 Facebook 開啟三川當舖 Reels 01">
         <div class="sanchuan-reel-cover sanchuan-reel-cover-01">
           <img class="sanchuan-reel-thumbnail" src="/assets/reels/reel-01.jpg" alt="三川當舖 Facebook Reels 01 影片封面" loading="lazy" decoding="async">
@@ -2568,7 +2568,8 @@ document.addEventListener("DOMContentLoaded", function () {
             .split('/')
             .filter(Boolean)
             .map(function (segment) { return segment.toLowerCase(); });
-          return !segments.includes("reel") && !segments.includes("reels");
+          return !segments.includes("reel") && !segments.includes("reels") &&
+            !(segments[0] === "share" && (segments[1] === "r" || segments[1] === "v"));
         } catch (error) {
           return true;
         }
@@ -2633,6 +2634,102 @@ document.addEventListener("DOMContentLoaded", function () {
       container.replaceChildren();
       addText(container, "p", "facebook-feed-status",
         "最新動態暫時無法載入，請前往三川 Facebook 粉絲專頁查看。");
+    });
+})();
+</script>
+
+
+<script id="sanchuan-reels-auto-refresh">
+(function () {
+  const grid = document.getElementById("sanchuan-reels-grid");
+  if (!grid) return;
+
+  function isFacebookUrl(value) {
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" &&
+        (url.hostname === "facebook.com" ||
+         url.hostname.endsWith(".facebook.com") ||
+         url.hostname === "fb.watch");
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function isImageUrl(value) {
+    return typeof value === "string" &&
+      (/^https:\/\/.+/i.test(value) || /^\/(?!\/)/.test(value));
+  }
+
+  function makeText(tagName, className, value) {
+    const element = document.createElement(tagName);
+    if (className) element.className = className;
+    element.textContent = value;
+    return element;
+  }
+
+  function render(reels) {
+    grid.replaceChildren();
+
+    reels.slice(0, 3).forEach(function (reel, index) {
+      if (!reel || !isFacebookUrl(reel.permalink_url)) return;
+
+      const card = document.createElement("a");
+      card.className = "sanchuan-reel-card";
+      card.href = reel.permalink_url;
+      card.target = "_blank";
+      card.rel = "noopener noreferrer";
+      card.setAttribute("aria-label", "在 Facebook 開啟三川當舖 Reels " + (index + 1));
+
+      const cover = document.createElement("div");
+      cover.className = "sanchuan-reel-cover";
+
+      if (isImageUrl(reel.full_picture)) {
+        const image = document.createElement("img");
+        image.className = "sanchuan-reel-thumbnail";
+        image.src = reel.full_picture;
+        image.alt = "三川當舖 Facebook Reels " + (index + 1) + " 影片封面";
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.referrerPolicy = "no-referrer";
+        cover.appendChild(image);
+      }
+
+      cover.appendChild(makeText("span", "sanchuan-reel-index",
+        String(index + 1).padStart(2, "0") + " / REELS"));
+      cover.appendChild(makeText("span", "sanchuan-reel-brand", "三川當舖"));
+
+      const play = document.createElement("span");
+      play.className = "sanchuan-reel-play";
+      play.setAttribute("aria-hidden", "true");
+      cover.appendChild(play);
+
+      cover.appendChild(makeText("span", "sanchuan-reel-hint", "點擊觀看短影音"));
+      cover.appendChild(makeText("span", "sanchuan-reel-platform", "FACEBOOK REELS"));
+      card.appendChild(cover);
+
+      const footer = document.createElement("div");
+      footer.className = "sanchuan-reel-card-footer";
+      footer.appendChild(makeText("span", "", "觀看 Facebook Reels"));
+      footer.appendChild(makeText("span", "", "↗"));
+      footer.lastChild.setAttribute("aria-hidden", "true");
+      card.appendChild(footer);
+      grid.appendChild(card);
+    });
+  }
+
+  fetch("/data/reels.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function (response) {
+      if (!response.ok) throw new Error("Reels feed unavailable");
+      return response.json();
+    })
+    .then(function (data) {
+      if (data && Array.isArray(data.reels) && data.reels.length) {
+        render(data.reels);
+      }
+    })
+    .catch(function () {
+      // RSS 或資料檔暫時無法讀取時，保留 HTML 內的既有精選卡片。
     });
 })();
 </script>

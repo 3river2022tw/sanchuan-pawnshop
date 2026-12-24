@@ -1,0 +1,31 @@
+{
+  "page": {
+    "id": "907045902486911",
+    "name": "三川當舖"
+  },
+  "updatedAt": null,
+  "source": "既有官網精選影片（自動同步啟用前保留）",
+  "reels": [
+    {
+      "id": "legacy-reel-01",
+      "message": "觀看 Facebook Reels",
+      "created_time": null,
+      "permalink_url": "https://www.facebook.com/share/v/1CHhk6NnVR/",
+      "full_picture": "/assets/reels/reel-01.jpg"
+    },
+    {
+      "id": "legacy-reel-02",
+      "message": "觀看 Facebook Reels",
+      "created_time": null,
+      "permalink_url": "https://www.facebook.com/share/r/1CWr2QWosy/",
+      "full_picture": "/assets/reels/reel-02.jpg"
+    },
+    {
+      "id": "legacy-reel-03",
+      "message": "觀看 Facebook Reels",
+      "created_time": null,
+      "permalink_url": "https://www.facebook.com/share/r/1NcB43sU2V/",
+      "full_picture": "/assets/reels/reel-03.avif"
+    }
+  ]
+}
