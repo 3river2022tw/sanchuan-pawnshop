@@ -2564,8 +2564,11 @@ document.addEventListener("DOMContentLoaded", function () {
       // Reels have their own dedicated section on the homepage.
       const newsPosts = posts.filter(function (post) {
         try {
-          const pathname = new URL(post.permalink_url).pathname;
-          return !/\\/reels?(?:\\/|$)/i.test(pathname);
+          const segments = new URL(post.permalink_url).pathname
+            .split('/')
+            .filter(Boolean)
+            .map(function (segment) { return segment.toLowerCase(); });
+          return !segments.includes("reel") && !segments.includes("reels");
         } catch (error) {
           return true;
         }
