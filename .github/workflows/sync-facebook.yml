@@ -34,13 +34,13 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
 
       - name: Fetch latest Facebook posts
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
-          GRAPH_API_VERSION: "v26.0"
+          GRAPH_API_VERSION: "v27.0"
           SITE_DATA_DIR: ${{ github.workspace }}/site/data
         run: node automation/scripts/sync-facebook.js
 

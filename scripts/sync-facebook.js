@@ -5,7 +5,7 @@ const path = require('node:path');
 
 const PAGE_ID = (process.env.FB_PAGE_ID || '').trim();
 const ACCESS_TOKEN = (process.env.FB_PAGE_ACCESS_TOKEN || '').trim();
-const API_VERSION = (process.env.GRAPH_API_VERSION || 'v26.0').trim();
+const API_VERSION = (process.env.GRAPH_API_VERSION || 'v27.0').trim();
 const OUTPUT_DIR =
   process.env.SITE_DATA_DIR || '/var/www/sanchuan/data';
 
@@ -30,7 +30,7 @@ async function main() {
     'fields',
     'id,message,created_time,permalink_url,full_picture'
   );
-  url.searchParams.set('limit', '5');
+  url.searchParams.set('limit', '10');
 
   const response = await fetch(url, {
     method: 'GET',
@@ -73,7 +73,15 @@ async function main() {
         typeof post.full_picture === 'string'
           ? post.full_picture
           : null
-    }));
+    }))
+    .filter((post) => post.id && post.created_time && post.permalink_url)
+    .sort((a, b) => Date.parse(b.created_time) - Date.parse(a.created_time))
+    .slice(0, 5);
+
+  // Keep the existing site feed intact if Meta returns no usable posts.
+  if (posts.length === 0) {
+    throw new Error('Meta API 沒有回傳可用貼文；為避免清空官網最新動態，本次不更新資料檔');
+  }
 
   const data = {
     page: {
