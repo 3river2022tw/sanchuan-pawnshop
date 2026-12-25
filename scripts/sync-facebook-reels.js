@@ -260,6 +260,12 @@ async function main() {
   }
 
   const freshReels = parseReels(xml);
+  console.log('RSS Reels diagnostics: ' + JSON.stringify(freshReels.map((item) => ({
+    id: item.id,
+    permalink_url: item.permalink_url,
+    hasThumbnail: Boolean(item.full_picture),
+    thumbnailUrl: item.full_picture
+  }))));
   await fs.mkdir(OUTPUT_DIR, { recursive: true });
   const file = path.join(OUTPUT_DIR, 'reels.json');
 
