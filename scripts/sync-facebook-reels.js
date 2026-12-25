@@ -19,6 +19,23 @@ function isIgnoredDuplicate(item) {
   return IGNORED_REEL_PATH_SUFFIXES.some((suffix) => permalink.endsWith(suffix));
 }
 
+const MAX_REELS = 4;
+const CURATED_REEL_PATHS = new Set([
+  '/share/v/1chhk6nnvr',
+  '/share/r/1cwr2qwosy',
+  '/share/r/1ncb43su2v',
+  '/share/r/1expcwvhjk'
+]);
+
+function isCuratedReel(item) {
+  try {
+    const path = new URL(item.permalink_url).pathname.toLowerCase().replace(/\/+$/, '');
+    return CURATED_REEL_PATHS.has(path);
+  } catch {
+    return false;
+  }
+}
+
 function decodeXml(value) {
   return String(value || '')
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
@@ -135,13 +152,19 @@ function mergeReels(existing, incoming) {
   (Array.isArray(existing) ? existing : []).forEach(add);
   (Array.isArray(incoming) ? incoming : []).forEach(add);
 
-  return [...byUrl.values()]
+  const merged = [...byUrl.values()];
+  const curated = merged.filter(isCuratedReel);
+  const automatic = merged
+    .filter((item) => !isCuratedReel(item))
     .sort((a, b) => {
       const aTime = a.created_time ? Date.parse(a.created_time) : Number.NEGATIVE_INFINITY;
       const bTime = b.created_time ? Date.parse(b.created_time) : Number.NEGATIVE_INFINITY;
       return bTime - aTime;
-    })
-    .slice(0, 3);
+    });
+
+  // Keep hand-selected Reels in their existing left-to-right order.
+  // RSS items fill any remaining slots without displacing the curated set.
+  return [...curated, ...automatic].slice(0, MAX_REELS);
 }
 
 async function main() {
