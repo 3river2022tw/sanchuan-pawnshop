@@ -351,12 +351,16 @@ async function persistCuratedReelCovers(reels) {
       // Only the newly supplied fourth Reel needs a local copy.
     }
 
-    if (!validUrl(reel.full_picture)) {
+    let sourceImage = reel.full_picture;
+    if (!validUrl(sourceImage)) {
+      sourceImage = await fetchFacebookOgImage(reel.permalink_url);
+    }
+    if (!validUrl(sourceImage)) {
       console.log('尚無可下載的 Reels 封面：' + reel.permalink_url);
       continue;
     }
 
-    const response = await fetch(reel.full_picture, {
+    const response = await fetch(sourceImage, {
       headers: {
         Accept: 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8',
         'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36'
