@@ -331,7 +331,10 @@ async function fetchFacebookOgImage(permalink) {
 
 async function hydrateMissingReelImages(reels) {
   for (const reel of reels) {
-    if (reel.full_picture || !isCuratedReel(reel)) continue;
+    const hasUsableImage = typeof reel.full_picture === 'string' &&
+      /^https:\/\/.+/i.test(reel.full_picture) &&
+      !reel.full_picture.endsWith('_nc_');
+    if (hasUsableImage || !isCuratedReel(reel)) continue;
     const image = await fetchFacebookOgImage(reel.permalink_url);
     if (image) {
       reel.full_picture = image;
