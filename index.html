@@ -1074,16 +1074,27 @@
 </style>
 
 <style id="facebook-post-cards-fit-final">
-/* Facebook 貼文卡片：依圖片高度分配文字空間，完整呈現貼文 */
+/* Facebook 貼文卡片：固定卡片高度，長文截斷後才顯示閱讀更多 */
 .facebook-posts {
   align-items: stretch;
 }
 
 .facebook-post-card {
   display: flex;
-  height: 100%;
+  height: clamp(700px, 72vw, 840px);
   min-width: 0;
   flex-direction: column;
+  overflow: hidden;
+}
+
+.facebook-post-image {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center top !important;
 }
 
 .facebook-post-content {
@@ -1092,10 +1103,13 @@
   min-height: 0;
   flex-direction: column;
   gap: 8px;
+  overflow: hidden;
   padding: 16px 18px 18px;
 }
 
 .facebook-post-date {
+  flex: 0 0 auto;
+  color: #9A805F;
   font-size: 12px;
   line-height: 1.5;
 }
@@ -1103,25 +1117,44 @@
 .facebook-post-message {
   display: block;
   flex: 0 1 auto;
-  max-height: none;
-  overflow: visible;
+  min-height: 0;
+  max-height: calc(100% - 58px);
+  overflow: hidden;
+  color: #38302A;
   font-size: 15px;
   line-height: 1.75;
   overflow-wrap: anywhere;
   white-space: pre-line;
-  -webkit-box-orient: initial;
-  -webkit-line-clamp: unset;
 }
 
 .facebook-post-link {
-  margin-top: auto;
-  padding-top: 10px;
+  display: block;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  margin-top: 2px;
+  padding-top: 7px;
+  color: #7A2119;
   font-size: 12.5px;
   line-height: 1.5;
+  font-weight: 700;
+  text-decoration: none;
 }
 
-/* 平板：保留三欄，字級依卡片寬度微調 */
+.facebook-post-link[hidden] {
+  display: none !important;
+}
+
+.facebook-post-link:hover {
+  color: #A84A3D;
+  text-decoration: none;
+}
+
+/* 平板：三欄維持並排，卡片高度隨版面等比例縮小 */
 @media (min-width: 601px) and (max-width: 900px) {
+  .facebook-post-card {
+    height: clamp(560px, 72vw, 700px);
+  }
+
   .facebook-post-content {
     gap: 7px;
     padding: 13px 13px 14px;
@@ -1132,6 +1165,7 @@
   }
 
   .facebook-post-message {
+    max-height: calc(100% - 54px);
     font-size: 13.5px;
     line-height: 1.65;
   }
@@ -1141,8 +1175,13 @@
   }
 }
 
-/* 手機：仍維持三張並排，文字比原本更清楚 */
+/* 手機：保留三張並排，卡片固定高度並優先保留圖片 */
 @media (max-width: 600px) {
+  .facebook-post-card {
+    height: clamp(330px, 100vw, 440px);
+    border-radius: 8px;
+  }
+
   .facebook-post-content {
     gap: 5px;
     padding: 9px 7px 10px;
@@ -1154,12 +1193,13 @@
   }
 
   .facebook-post-message {
-    font-size: 11px;
+    max-height: calc(100% - 48px);
+    font-size: 11.5px;
     line-height: 1.55;
   }
 
   .facebook-post-link {
-    padding-top: 7px;
+    padding-top: 5px;
     font-size: 9.5px;
     line-height: 1.4;
     white-space: normal;
@@ -2679,9 +2719,10 @@ document.addEventListener("DOMContentLoaded", function () {
         const card = document.createElement("article");
         card.className = "facebook-post-card";
 
+        let image = null;
         if (typeof post.full_picture === "string" &&
             /^https:\/\/.+/i.test(post.full_picture)) {
-          const image = document.createElement("img");
+          image = document.createElement("img");
           image.className = "facebook-post-image";
           image.src = post.full_picture;
           image.alt = "三川當舖 Facebook 貼文圖片";
@@ -2702,26 +2743,43 @@ document.addEventListener("DOMContentLoaded", function () {
           ? post.message.trim()
           : "";
 
-        addText(
+        const messageElement = addText(
           content,
           "div",
           "facebook-post-message",
           message || "三川當舖最新動態，歡迎點擊查看完整貼文。"
         );
 
+        let readMoreLink = null;
         if (typeof post.permalink_url === "string" &&
             /^https:\/\/(www\.)?facebook\.com\//i.test(post.permalink_url)) {
-          const link = document.createElement("a");
-          link.className = "facebook-post-link";
-          link.href = post.permalink_url;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.textContent = "閱讀完整動態 →";
-          content.appendChild(link);
+          readMoreLink = document.createElement("a");
+          readMoreLink.className = "facebook-post-link";
+          readMoreLink.href = post.permalink_url;
+          readMoreLink.target = "_blank";
+          readMoreLink.rel = "noopener noreferrer";
+          readMoreLink.textContent = "閱讀更多 →";
+          readMoreLink.hidden = true;
+          content.appendChild(readMoreLink);
         }
 
         card.appendChild(content);
         container.appendChild(card);
+
+        // 只在文字真的超出可視區域時，才顯示「閱讀更多」。
+        const checkOverflow = function () {
+          window.requestAnimationFrame(function () {
+            if (!readMoreLink) return;
+            readMoreLink.hidden =
+              messageElement.scrollHeight <= messageElement.clientHeight + 2;
+          });
+        };
+
+        if (image) {
+          image.addEventListener("load", checkOverflow, { once: true });
+          image.addEventListener("error", checkOverflow, { once: true });
+        }
+        checkOverflow();
       });
     })
     .catch(function () {
