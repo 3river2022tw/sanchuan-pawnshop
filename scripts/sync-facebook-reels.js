@@ -145,7 +145,9 @@ function mergeReels(existing, incoming) {
     byUrl.set(key, {
       ...previous,
       ...item,
-      full_picture: item.full_picture || previous.full_picture || null
+      full_picture: isCuratedReel(item)
+        ? (previous.full_picture || item.full_picture || null)
+        : (item.full_picture || previous.full_picture || null)
     });
   }
 
