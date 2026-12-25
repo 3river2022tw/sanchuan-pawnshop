@@ -1073,6 +1073,100 @@
   }
 </style>
 
+<style id="facebook-post-cards-fit-final">
+/* Facebook 貼文卡片：依圖片高度分配文字空間，完整呈現貼文 */
+.facebook-posts {
+  align-items: stretch;
+}
+
+.facebook-post-card {
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.facebook-post-content {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px 18px;
+}
+
+.facebook-post-date {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.facebook-post-message {
+  display: block;
+  flex: 0 1 auto;
+  max-height: none;
+  overflow: visible;
+  font-size: 15px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  -webkit-box-orient: initial;
+  -webkit-line-clamp: unset;
+}
+
+.facebook-post-link {
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* 平板：保留三欄，字級依卡片寬度微調 */
+@media (min-width: 601px) and (max-width: 900px) {
+  .facebook-post-content {
+    gap: 7px;
+    padding: 13px 13px 14px;
+  }
+
+  .facebook-post-date {
+    font-size: 11.5px;
+  }
+
+  .facebook-post-message {
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+
+  .facebook-post-link {
+    font-size: 11.5px;
+  }
+}
+
+/* 手機：仍維持三張並排，文字比原本更清楚 */
+@media (max-width: 600px) {
+  .facebook-post-content {
+    gap: 5px;
+    padding: 9px 7px 10px;
+  }
+
+  .facebook-post-date {
+    font-size: 9.5px;
+    line-height: 1.4;
+  }
+
+  .facebook-post-message {
+    font-size: 11px;
+    line-height: 1.55;
+  }
+
+  .facebook-post-link {
+    padding-top: 7px;
+    font-size: 9.5px;
+    line-height: 1.4;
+    white-space: normal;
+  }
+}
+</style>
+
 </head>
 
 
