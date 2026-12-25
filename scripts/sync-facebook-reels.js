@@ -334,7 +334,7 @@ async function persistCuratedReelCovers(reels) {
   for (const reel of reels) {
     let pathname = '';
     try {
-      pathname = new URL(reel.permalink_url).pathname.toLowerCase().replace(/\\/+$/, '');
+      pathname = new URL(reel.permalink_url).pathname.toLowerCase().replace(/\/+$/, '');
     } catch {
       continue;
     }
@@ -342,7 +342,7 @@ async function persistCuratedReelCovers(reels) {
     const curated = CURATED_REEL_ASSETS.find((entry) => entry.suffix === pathname);
     if (!curated) continue;
 
-    const destination = path.join(siteRoot, curated.asset.replace(/^\\//, ''));
+    const destination = path.join(siteRoot, curated.asset.replace(/^\//, ''));
     try {
       await fs.access(destination);
       reel.full_picture = curated.asset;
