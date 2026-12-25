@@ -7,6 +7,18 @@ const FEED_URL = process.env.FACEBOOK_RSS_FEED_URL ||
   'https://rss.app/feeds/VqdjR7ZcAGQML3lq.xml';
 const OUTPUT_DIR = process.env.SITE_DATA_DIR || path.join(process.cwd(), 'data');
 
+const IGNORED_REEL_PATH_SUFFIXES = [
+  // This RSS URL duplicates a Reel already curated manually on the website.
+  '/reel/1726699715526953'
+];
+
+function isIgnoredDuplicate(item) {
+  const permalink = String(item && item.permalink_url || '')
+    .toLowerCase()
+    .replace(/\/+$/, '');
+  return IGNORED_REEL_PATH_SUFFIXES.some((suffix) => permalink.endsWith(suffix));
+}
+
 function decodeXml(value) {
   return String(value || '')
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
@@ -110,7 +122,7 @@ function mergeReels(existing, incoming) {
   const byUrl = new Map();
 
   function add(item) {
-    if (!item || !validUrl(item.permalink_url)) return;
+    if (!item || !validUrl(item.permalink_url) || isIgnoredDuplicate(item)) return;
     const key = item.permalink_url;
     const previous = byUrl.get(key) || {};
     byUrl.set(key, {
