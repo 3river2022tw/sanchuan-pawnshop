@@ -19,6 +19,20 @@
       "created_time": null,
       "permalink_url": "https://www.facebook.com/share/r/1CWr2QWosy/",
       "full_picture": "/assets/reels/reel-02.jpg"
+    },
+    {
+      "id": "legacy-reel-03",
+      "message": "觀看 Facebook Reels",
+      "created_time": null,
+      "permalink_url": "https://www.facebook.com/share/r/1NcB43sU2V/",
+      "full_picture": "/assets/reels/reel-03.avif"
+    },
+    {
+      "id": "manual-reel-04",
+      "message": "觀看 Facebook Reels",
+      "created_time": null,
+      "permalink_url": "https://www.facebook.com/share/r/1EXpcwVhJK/",
+      "full_picture": null
     }
   ]
 }
