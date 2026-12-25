@@ -285,6 +285,17 @@ async function fetchFacebookOgImage(permalink) {
 
       try {
         const json = JSON.parse(body);
+        if (endpoint.kind === 'microlink') {
+          const data = json.data || {};
+          console.log('Microlink image metadata: ' + JSON.stringify({
+            status: json.status,
+            image: json.image || null,
+            dataImage: data.image || null,
+            openGraphImages: data.openGraph && data.openGraph.images
+              ? data.openGraph.images
+              : null
+          }));
+        }
         const microlinkData = json.data || {};
         const microlinkImage = microlinkData.image;
         const microlinkOpenGraph = microlinkData.openGraph || {};
