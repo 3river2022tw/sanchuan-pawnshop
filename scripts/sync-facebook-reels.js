@@ -169,6 +169,78 @@ function mergeReels(existing, incoming) {
   return [...curated, ...automatic].slice(0, MAX_REELS);
 }
 
+
+function decodeHtmlAttribute(value) {
+  return String(value || '')
+    .replace(/&amp;/gi, '&')
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(parseInt(n, 10)))
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'");
+}
+
+async function fetchFacebookOgImage(permalink) {
+  if (!validUrl(permalink)) return null;
+
+  try {
+    const response = await fetch(permalink, {
+      headers: {
+        Accept: 'text/html,application/xhtml+xml',
+        'User-Agent': 'Mozilla/5.0 (compatible; SanchuanReelsPreview/1.0)'
+      },
+      redirect: 'follow',
+      signal: AbortSignal.timeout(15000),
+      cache: 'no-store'
+    });
+
+    if (!response.ok) return null;
+    const contentType = response.headers.get('content-type') || '';
+    if (!contentType.includes('text/html')) return null;
+
+    const html = await response.text();
+    const tags = html.match(/<meta\\b[^>]*>/gi) || [];
+
+    for (const meta of tags) {
+      const property = meta.match(/\\b(?:property|name)\\s*=\\s*["'](?:og:image|og:image:url|twitter:image)["']/i);
+      if (!property) continue;
+
+      const content = meta.match(/\\bcontent\\s*=\\s*["']([^"']+)["']/i);
+      if (!content) continue;
+
+      const imageUrl = decodeHtmlAttribute(content[1]);
+      if (!validUrl(imageUrl)) continue;
+
+      try {
+        const host = new URL(imageUrl).hostname.toLowerCase();
+        if (host === 'facebook.com' || host.endsWith('.facebook.com') ||
+            host === 'fbcdn.net' || host.endsWith('.fbcdn.net')) {
+          return imageUrl;
+        }
+      } catch {
+        // Ignore malformed metadata URLs.
+      }
+    }
+  } catch (error) {
+    console.log('Facebook 封面讀取未成功：' + permalink + '（' + error.message + '）');
+  }
+
+  return null;
+}
+
+async function hydrateMissingReelImages(reels) {
+  for (const reel of reels) {
+    if (reel.full_picture || !isCuratedReel(reel)) continue;
+    const image = await fetchFacebookOgImage(reel.permalink_url);
+    if (image) {
+      reel.full_picture = image;
+      console.log('已取得 Reels 封面：' + reel.permalink_url);
+    } else {
+      console.log('Facebook 未提供可讀取的公開封面：' + reel.permalink_url);
+    }
+  }
+  return reels;
+}
+
 async function main() {
   if (!validUrl(FEED_URL)) throw new Error('RSS Feed URL 格式錯誤');
 
@@ -199,6 +271,7 @@ async function main() {
   }
 
   const reels = mergeReels(previous.reels, freshReels);
+  await hydrateMissingReelImages(reels);
   if (!reels.length) {
     throw new Error('RSS 尚未提供可辨識的 Reels；保留官網既有資料');
   }
