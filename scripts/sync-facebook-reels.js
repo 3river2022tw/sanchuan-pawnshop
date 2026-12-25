@@ -209,6 +209,7 @@ async function fetchFacebookOgImage(permalink) {
 
   function acceptImage(value) {
     if (!value || !validUrl(value)) return null;
+    if (String(value).endsWith('_nc_')) return null;
     try {
       const host = new URL(value).hostname.toLowerCase();
       if (host === 'fbcdn.net' || host.endsWith('.fbcdn.net') ||
@@ -303,12 +304,12 @@ async function fetchFacebookOgImage(permalink) {
           ? microlinkOpenGraph.images
           : [];
         image = acceptImage(
+          (microlinkImage && (microlinkImage.url || microlinkImage.src || microlinkImage)) ||
+          (microlinkImages[0] && (microlinkImages[0].url || microlinkImages[0].src || microlinkImages[0])) ||
           json.thumbnail_url ||
           json.thumbnailUrl ||
-          (typeof json.image === 'string' ? json.image : null) ||
           json.picture ||
-          (microlinkImage && (microlinkImage.url || microlinkImage)) ||
-          (microlinkImages[0] && (microlinkImages[0].url || microlinkImages[0])) ||
+          (typeof json.image === 'string' ? json.image : null) ||
           null
         );
       } catch {
