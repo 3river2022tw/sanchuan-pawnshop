@@ -286,17 +286,6 @@ async function fetchFacebookOgImage(permalink) {
 
       try {
         const json = JSON.parse(body);
-        if (endpoint.kind === 'microlink') {
-          const data = json.data || {};
-          console.log('Microlink image metadata: ' + JSON.stringify({
-            status: json.status,
-            image: json.image || null,
-            dataImage: data.image || null,
-            openGraphImages: data.openGraph && data.openGraph.images
-              ? data.openGraph.images
-              : null
-          }));
-        }
         const microlinkData = json.data || {};
         const microlinkImage = microlinkData.image;
         const microlinkOpenGraph = microlinkData.openGraph || {};
@@ -330,11 +319,81 @@ async function fetchFacebookOgImage(permalink) {
   return null;
 }
 
+const CURATED_REEL_ASSETS = [
+  { suffix: '/share/v/1chhk6nnvr', asset: '/assets/reels/reel-01.jpg' },
+  { suffix: '/share/r/1cwr2qwosy', asset: '/assets/reels/reel-02.jpg' },
+  { suffix: '/share/r/1ncb43su2v', asset: '/assets/reels/reel-03.avif' },
+  { suffix: '/share/r/1expcwvhjk', asset: '/assets/reels/reel-04.avif' }
+];
+
+async function persistCuratedReelCovers(reels) {
+  const siteRoot = path.resolve(OUTPUT_DIR, '..');
+  const assetDirectory = path.join(siteRoot, 'assets', 'reels');
+  await fs.mkdir(assetDirectory, { recursive: true });
+
+  for (const reel of reels) {
+    let pathname = '';
+    try {
+      pathname = new URL(reel.permalink_url).pathname.toLowerCase().replace(/\\/+$/, '');
+    } catch {
+      continue;
+    }
+
+    const curated = CURATED_REEL_ASSETS.find((entry) => entry.suffix === pathname);
+    if (!curated) continue;
+
+    const destination = path.join(siteRoot, curated.asset.replace(/^\\//, ''));
+    try {
+      await fs.access(destination);
+      reel.full_picture = curated.asset;
+      continue;
+    } catch {
+      // Only the newly supplied fourth Reel needs a local copy.
+    }
+
+    if (!validUrl(reel.full_picture)) {
+      console.log('尚無可下載的 Reels 封面：' + reel.permalink_url);
+      continue;
+    }
+
+    const response = await fetch(reel.full_picture, {
+      headers: {
+        Accept: 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8',
+        'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36'
+      },
+      redirect: 'follow',
+      signal: AbortSignal.timeout(30000),
+      cache: 'no-store'
+    });
+
+    if (!response.ok) {
+      throw new Error('下載 Reels 封面失敗，HTTP ' + response.status);
+    }
+
+    const contentType = (response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+    if (!contentType.startsWith('image/')) {
+      throw new Error('Reels 封面回傳的不是圖片：' + contentType);
+    }
+
+    const buffer = Buffer.from(await response.arrayBuffer());
+    if (buffer.length < 5000 || buffer.length > 20 * 1024 * 1024) {
+      throw new Error('Reels 封面檔案大小異常：' + buffer.length + ' bytes');
+    }
+
+    await fs.writeFile(destination, buffer);
+    reel.full_picture = curated.asset;
+    console.log('已將 Reels 封面保存至官網素材：' + curated.asset);
+  }
+
+  return reels;
+}
+
 async function hydrateMissingReelImages(reels) {
   for (const reel of reels) {
-    const hasUsableImage = typeof reel.full_picture === 'string' &&
-      /^https:\/\/.+/i.test(reel.full_picture) &&
-      !reel.full_picture.endsWith('_nc_');
+    const hasUsableImage = typeof reel.full_picture === 'string' && (
+      (/^https:\/\/.+/i.test(reel.full_picture) && !reel.full_picture.endsWith('_nc_')) ||
+      /^\/assets\/reels\/reel-0[1-4]\.(?:jpg|jpeg|png|webp|avif)$/i.test(reel.full_picture)
+    );
     if (hasUsableImage || !isCuratedReel(reel)) continue;
     const image = await fetchFacebookOgImage(reel.permalink_url);
     if (image) {
@@ -378,6 +437,7 @@ async function main() {
 
   const reels = mergeReels(previous.reels, freshReels);
   await hydrateMissingReelImages(reels);
+  await persistCuratedReelCovers(reels);
   if (!reels.length) {
     throw new Error('RSS 尚未提供可辨識的 Reels；保留官網既有資料');
   }
