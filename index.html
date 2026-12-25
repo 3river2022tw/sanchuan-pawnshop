@@ -1216,6 +1216,139 @@
 }
 </style>
 
+
+<style id="faq-hermes-orange-design">
+/* FAQ 愛馬仕橘質感主視覺：只作用於常見問題區塊 */
+.faq {
+  padding: clamp(54px, 7vw, 88px) 20px !important;
+  background: transparent !important;
+}
+
+.faq > .container {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  max-width: 1160px;
+  padding: clamp(34px, 5vw, 64px) clamp(20px, 5vw, 62px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 232, 197, 0.96);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(255, 246, 226, 0.24), transparent 34%),
+    linear-gradient(135deg, #F28C28 0%, #E87520 52%, #D96518 100%);
+  box-shadow:
+    0 20px 48px rgba(105, 49, 13, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -1px 0 rgba(119, 49, 11, 0.22);
+}
+
+.faq > .container::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  z-index: 0;
+  border: 1px solid rgba(255, 239, 214, 0.72);
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.faq > .container > * {
+  position: relative;
+  z-index: 1;
+}
+
+.faq .section-title {
+  margin-bottom: clamp(28px, 4vw, 42px);
+}
+
+.faq .section-title h2 {
+  color: #FFF9F0 !important;
+  text-shadow: 0 2px 10px rgba(104, 47, 13, 0.18);
+}
+
+.faq .section-title p {
+  color: rgba(255, 250, 242, 0.94) !important;
+}
+
+.faq .faq-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  max-width: 940px;
+  margin: 0 auto;
+}
+
+.faq .faq-item {
+  box-sizing: border-box;
+  padding: 21px 25px;
+  border: 1px solid rgba(255, 247, 233, 0.92);
+  border-left: 3px solid #F5D6A5;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255, 252, 246, 0.98), rgba(250, 240, 225, 0.96));
+  box-shadow:
+    0 7px 18px rgba(104, 48, 14, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.faq .faq-item h3 {
+  margin: 0 0 8px;
+  color: #542A18;
+  font-size: clamp(16px, 1.8vw, 18px);
+  line-height: 1.55;
+  font-weight: 800;
+}
+
+.faq .faq-item p {
+  margin: 0;
+  color: #694B38;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+@media (hover: hover) {
+  .faq .faq-item:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 11px 24px rgba(104, 48, 14, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+}
+
+@media (max-width: 768px) {
+  .faq {
+    padding: 52px 14px !important;
+  }
+
+  .faq > .container {
+    padding: 34px 20px 28px;
+    border-radius: 17px;
+  }
+
+  .faq > .container::before {
+    inset: 7px;
+    border-radius: 11px;
+  }
+
+  .faq .section-title {
+    margin-bottom: 26px;
+  }
+
+  .faq .faq-list {
+    gap: 11px;
+  }
+
+  .faq .faq-item {
+    padding: 17px 17px;
+    border-radius: 10px;
+  }
+
+  .faq .faq-item p {
+    font-size: 14px;
+  }
+}
+</style>
+
 </head>
 
 
