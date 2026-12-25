@@ -193,6 +193,10 @@ async function fetchFacebookOgImage(permalink) {
       url: 'https://www.facebook.com/plugins/post/oembed.json/?url=' + encoded
     },
     {
+      kind: 'microlink',
+      url: 'https://api.microlink.io/?url=' + encoded
+    },
+    {
       kind: 'video-plugin',
       url: 'https://www.facebook.com/plugins/video.php?href=' + encoded + '&show_text=0&width=500'
     },
@@ -281,8 +285,21 @@ async function fetchFacebookOgImage(permalink) {
 
       try {
         const json = JSON.parse(body);
-        image = acceptImage(json.thumbnail_url || json.thumbnailUrl ||
-          json.image || json.picture || null);
+        const microlinkData = json.data || {};
+        const microlinkImage = microlinkData.image;
+        const microlinkOpenGraph = microlinkData.openGraph || {};
+        const microlinkImages = Array.isArray(microlinkOpenGraph.images)
+          ? microlinkOpenGraph.images
+          : [];
+        image = acceptImage(
+          json.thumbnail_url ||
+          json.thumbnailUrl ||
+          (typeof json.image === 'string' ? json.image : null) ||
+          json.picture ||
+          (microlinkImage && (microlinkImage.url || microlinkImage)) ||
+          (microlinkImages[0] && (microlinkImages[0].url || microlinkImages[0])) ||
+          null
+        );
       } catch {
         image = imageFromMeta(body);
       }
