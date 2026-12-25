@@ -3,7 +3,7 @@
     "id": "907045902486911",
     "name": "三川當舖"
   },
-  "updatedAt": "2026-12-25T04:14:54.328Z",
+  "updatedAt": "2026-12-25T04:15:33.489Z",
   "source": "RSS.app",
   "reels": [
     {
@@ -18,14 +18,14 @@
       "message": "觀看 Facebook Reels",
       "created_time": null,
       "permalink_url": "https://www.facebook.com/share/r/1CWr2QWosy/",
-      "full_picture": "/assets/reels/reel-02.jpg"
+      "full_picture": "https://scontent.xx.fbcdn.net/v/t15.5256-10/638306325_1654797219211814_7650036979646179676_n.jpg?_nc_cat=107&ccb=1-7&_nc_"
     },
     {
       "id": "legacy-reel-03",
       "message": "觀看 Facebook Reels",
       "created_time": null,
       "permalink_url": "https://www.facebook.com/share/r/1NcB43sU2V/",
-      "full_picture": "/assets/reels/reel-03.avif"
+      "full_picture": "https://scontent.xx.fbcdn.net/v/t15.5256-10/892385922_1834590254329948_7650576515963119579_n.avif?_nc_cat=102&ccb=1-7&_nc_"
     },
     {
       "id": "manual-reel-04",
