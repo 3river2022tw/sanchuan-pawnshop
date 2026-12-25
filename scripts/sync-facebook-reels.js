@@ -196,10 +196,6 @@ async function fetchFacebookOgImage(permalink) {
       kind: 'video-plugin',
       url: 'https://www.facebook.com/plugins/video.php?href=' + encoded + '&show_text=0&width=500'
     },
-    {
-      kind: 'jina-reader',
-      url: 'https://r.jina.ai/http://www.facebook.com' + new URL(permalink).pathname
-    },
     { kind: 'permalink', url: permalink },
     {
       kind: 'mobile-permalink',
@@ -272,7 +268,6 @@ async function fetchFacebookOgImage(permalink) {
         .map((value) => value.replaceAll('\\\\/', '/').replaceAll('\\\\u0026', '&').replaceAll('\\\\u003d', '='))
         .slice(0, 8);
       if (rawCandidates.length) {
-        console.log('Facebook 圖片候選 (' + endpoint.kind + '): ' + JSON.stringify(rawCandidates));
         for (const candidate of rawCandidates) {
           const normalized = candidate.replaceAll('\\/', '/').replaceAll('\\u0026', '&').replaceAll('\\u003d', '=');
           const candidateImage = acceptImage(normalized);
@@ -339,12 +334,6 @@ async function main() {
   }
 
   const freshReels = parseReels(xml);
-  console.log('RSS Reels diagnostics: ' + JSON.stringify(freshReels.map((item) => ({
-    id: item.id,
-    permalink_url: item.permalink_url,
-    hasThumbnail: Boolean(item.full_picture),
-    thumbnailUrl: item.full_picture
-  }))));
   await fs.mkdir(OUTPUT_DIR, { recursive: true });
   const file = path.join(OUTPUT_DIR, 'reels.json');
 
