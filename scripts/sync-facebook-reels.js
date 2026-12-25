@@ -182,46 +182,107 @@ function decodeHtmlAttribute(value) {
 async function fetchFacebookOgImage(permalink) {
   if (!validUrl(permalink)) return null;
 
-  try {
-    const response = await fetch(permalink, {
-      headers: {
-        Accept: 'text/html,application/xhtml+xml',
-        'User-Agent': 'Mozilla/5.0 (compatible; SanchuanReelsPreview/1.0)'
-      },
-      redirect: 'follow',
-      signal: AbortSignal.timeout(15000),
-      cache: 'no-store'
-    });
+  const encoded = encodeURIComponent(permalink);
+  const endpoints = [
+    {
+      kind: 'oembed-video',
+      url: 'https://www.facebook.com/plugins/video/oembed.json/?url=' + encoded
+    },
+    {
+      kind: 'oembed-post',
+      url: 'https://www.facebook.com/plugins/post/oembed.json/?url=' + encoded
+    },
+    {
+      kind: 'video-plugin',
+      url: 'https://www.facebook.com/plugins/video.php?href=' + encoded + '&show_text=0&width=500'
+    },
+    { kind: 'permalink', url: permalink },
+    {
+      kind: 'mobile-permalink',
+      url: 'https://m.facebook.com' + new URL(permalink).pathname
+    }
+  ];
 
-    if (!response.ok) return null;
-    const contentType = response.headers.get('content-type') || '';
-    if (!contentType.includes('text/html')) return null;
+  function acceptImage(value) {
+    if (!value || !validUrl(value)) return null;
+    try {
+      const host = new URL(value).hostname.toLowerCase();
+      if (host === 'fbcdn.net' || host.endsWith('.fbcdn.net') ||
+          host === 'fbsbx.com' || host.endsWith('.fbsbx.com') ||
+          host === 'facebook.com' || host.endsWith('.facebook.com')) {
+        return value;
+      }
+    } catch {
+      return null;
+    }
+    return null;
+  }
 
-    const html = await response.text();
-    const tags = html.match(/<meta\\b[^>]*>/gi) || [];
-
+  function imageFromMeta(html) {
+    const tags = html.match(/<meta\b[^>]*>/gi) || [];
     for (const meta of tags) {
-      const property = meta.match(/\\b(?:property|name)\\s*=\\s*["'](?:og:image|og:image:url|twitter:image)["']/i);
-      if (!property) continue;
+      if (!/\b(?:property|name)\s*=\s*["'](?:og:image(?::url)?|twitter:image)["']/i.test(meta)) continue;
+      const match = meta.match(/\bcontent\s*=\s*["']([^"']+)["']/i);
+      if (!match) continue;
+      const image = acceptImage(decodeHtmlAttribute(match[1]));
+      if (image) return image;
+    }
 
-      const content = meta.match(/\\bcontent\\s*=\\s*["']([^"']+)["']/i);
-      if (!content) continue;
-
-      const imageUrl = decodeHtmlAttribute(content[1]);
-      if (!validUrl(imageUrl)) continue;
-
-      try {
-        const host = new URL(imageUrl).hostname.toLowerCase();
-        if (host === 'facebook.com' || host.endsWith('.facebook.com') ||
-            host === 'fbcdn.net' || host.endsWith('.fbcdn.net')) {
-          return imageUrl;
-        }
-      } catch {
-        // Ignore malformed metadata URLs.
+    const patterns = [
+      /"(?:thumbnail_url|thumbnailUrl|og:image|image)"\s*:\s*"((?:https?:)?\\?\/\\?\/[^"]+)"/gi,
+      /<img\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi
+    ];
+    for (const pattern of patterns) {
+      let match;
+      while ((match = pattern.exec(html))) {
+        const raw = match[1]
+          .replace(/\\u0026/gi, '&')
+          .replace(/\\u003d/gi, '=')
+          .replace(/\\\//g, '/');
+        const image = acceptImage(decodeHtmlAttribute(raw));
+        if (image) return image;
       }
     }
-  } catch (error) {
-    console.log('Facebook 封面讀取未成功：' + permalink + '（' + error.message + '）');
+    return null;
+  }
+
+  for (const endpoint of endpoints) {
+    try {
+      const response = await fetch(endpoint.url, {
+        headers: {
+          Accept: 'application/json,text/html,application/xhtml+xml',
+          'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36'
+        },
+        redirect: 'follow',
+        signal: AbortSignal.timeout(15000),
+        cache: 'no-store'
+      });
+
+      if (!response.ok) {
+        console.log('Facebook 封面來源 ' + endpoint.kind + ' 回應 HTTP ' + response.status);
+        continue;
+      }
+
+      const body = await response.text();
+      let image = null;
+
+      try {
+        const json = JSON.parse(body);
+        image = acceptImage(json.thumbnail_url || json.thumbnailUrl ||
+          json.image || json.picture || null);
+      } catch {
+        image = imageFromMeta(body);
+      }
+
+      if (image) {
+        console.log('成功從 Facebook ' + endpoint.kind + ' 取得影片封面');
+        return image;
+      }
+
+      console.log('Facebook 封面來源 ' + endpoint.kind + ' 沒有提供可用 thumbnail');
+    } catch (error) {
+      console.log('Facebook 封面來源 ' + endpoint.kind + ' 讀取失敗：' + error.message);
+    }
   }
 
   return null;
