@@ -264,8 +264,8 @@ async function fetchFacebookOgImage(permalink) {
       }
 
       const body = await response.text();
-      const rawCandidates = (body.match(/(?:https?:)?\\?\\/\\?\\/(?:scontent|lookaside|external)\\.[^"'\\s<>]+/gi) || [])
-        .map((value) => value.replace(/\\u0026/gi, '&').replace(/\\\\\\//g, '/'))
+      const rawCandidates = (body.match(/https?[^"'\\s<>]*(?:fbcdn|scontent|lookaside|external)[^"'\\s<>]*/gi) || [])
+        .map((value) => value.replaceAll('\\\\/', '/').replaceAll('\\\\u0026', '&').replaceAll('\\\\u003d', '='))
         .slice(0, 8);
       if (rawCandidates.length) {
         console.log('Facebook 圖片候選 (' + endpoint.kind + '): ' + JSON.stringify(rawCandidates));
