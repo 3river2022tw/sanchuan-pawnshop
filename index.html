@@ -1083,14 +1083,15 @@
 </style>
 
 <style id="facebook-post-cards-fit-final">
-/* Facebook 貼文卡片：固定卡片高度，長文截斷後才顯示閱讀更多 */
+/* Facebook 貼文卡片：完整顯示同步原文，閱讀更多固定在右下角 */
 .facebook-posts {
   align-items: stretch;
 }
 
 .facebook-post-card {
   display: flex;
-  height: clamp(700px, 72vw, 840px);
+  height: auto !important;
+  min-height: 0;
   min-width: 0;
   flex-direction: column;
   overflow: hidden;
@@ -1112,7 +1113,7 @@
   min-height: 0;
   flex-direction: column;
   gap: 8px;
-  overflow: hidden;
+  overflow: visible;
   padding: 16px 18px 18px;
 }
 
@@ -1125,23 +1126,25 @@
 
 .facebook-post-message {
   display: block;
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   min-height: 0;
-  max-height: calc(100% - 58px);
-  overflow: hidden;
+  max-height: none !important;
+  overflow: visible !important;
   color: #38302A;
   font-size: 15px;
   line-height: 1.75;
   overflow-wrap: anywhere;
   white-space: pre-line;
+  -webkit-line-clamp: unset;
+  -webkit-box-orient: initial;
 }
 
 .facebook-post-link {
-  display: block;
+  display: inline-flex;
   flex: 0 0 auto;
-  align-self: flex-start;
-  margin-top: 2px;
-  padding-top: 7px;
+  align-self: flex-end;
+  margin-top: auto;
+  padding-top: 9px;
   color: #7A2119;
   font-size: 12.5px;
   line-height: 1.5;
@@ -1149,21 +1152,13 @@
   text-decoration: none;
 }
 
-.facebook-post-link[hidden] {
-  display: none !important;
-}
-
 .facebook-post-link:hover {
   color: #A84A3D;
   text-decoration: none;
 }
 
-/* 平板：三欄維持並排，卡片高度隨版面等比例縮小 */
+/* 平板：保留三欄，卡片高度由完整貼文內容自然決定 */
 @media (min-width: 601px) and (max-width: 900px) {
-  .facebook-post-card {
-    height: clamp(560px, 72vw, 700px);
-  }
-
   .facebook-post-content {
     gap: 7px;
     padding: 13px 13px 14px;
@@ -1174,7 +1169,6 @@
   }
 
   .facebook-post-message {
-    max-height: calc(100% - 54px);
     font-size: 13.5px;
     line-height: 1.65;
   }
@@ -1184,10 +1178,11 @@
   }
 }
 
-/* 手機：保留三張並排，卡片固定高度並優先保留圖片 */
+/* 手機：保留三張並排，完整文字往下展開，不設定固定高度 */
 @media (max-width: 600px) {
   .facebook-post-card {
-    height: clamp(330px, 100vw, 440px);
+    height: auto !important;
+    min-height: 0;
     border-radius: 8px;
   }
 
@@ -1202,7 +1197,8 @@
   }
 
   .facebook-post-message {
-    max-height: calc(100% - 48px);
+    max-height: none !important;
+    overflow: visible !important;
     font-size: 11.5px;
     line-height: 1.55;
   }
@@ -2906,36 +2902,19 @@ document.addEventListener("DOMContentLoaded", function () {
           message || "三川當舖最新動態，歡迎點擊查看完整貼文。"
         );
 
-        let readMoreLink = null;
         if (typeof post.permalink_url === "string" &&
             /^https:\/\/(www\.)?facebook\.com\//i.test(post.permalink_url)) {
-          readMoreLink = document.createElement("a");
+          const readMoreLink = document.createElement("a");
           readMoreLink.className = "facebook-post-link";
           readMoreLink.href = post.permalink_url;
           readMoreLink.target = "_blank";
           readMoreLink.rel = "noopener noreferrer";
           readMoreLink.textContent = "閱讀更多 →";
-          readMoreLink.hidden = true;
           content.appendChild(readMoreLink);
         }
 
         card.appendChild(content);
         container.appendChild(card);
-
-        // 只在文字真的超出可視區域時，才顯示「閱讀更多」。
-        const checkOverflow = function () {
-          window.requestAnimationFrame(function () {
-            if (!readMoreLink) return;
-            readMoreLink.hidden =
-              messageElement.scrollHeight <= messageElement.clientHeight + 2;
-          });
-        };
-
-        if (image) {
-          image.addEventListener("load", checkOverflow, { once: true });
-          image.addEventListener("error", checkOverflow, { once: true });
-        }
-        checkOverflow();
       });
     })
     .catch(function () {
