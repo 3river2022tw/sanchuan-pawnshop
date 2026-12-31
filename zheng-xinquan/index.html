@@ -262,16 +262,105 @@
       .profile-portrait-wrap:before { width:235px; height:235px; bottom:14px; }
       .profile-hero { padding-left:13px; padding-right:13px; }
     }
+  
+    /* 鄭鑫詮人物頁專屬背景：香檳金柔光與細緻流光，取代圓環泡泡 */
+    body.profile-page {
+      background-color: #F6F2EA;
+      background-image:
+        radial-gradient(ellipse at 12% 8%, rgba(199,161,90,.095), transparent 36%),
+        radial-gradient(ellipse at 88% 46%, rgba(122,33,25,.035), transparent 38%),
+        linear-gradient(135deg, #FBF9F5 0%, #F3EEE6 100%);
+    }
+    body.profile-page::before,
+    body.profile-page::after,
+    .profile-page .site-background-glow {
+      display: none !important;
+      content: none !important;
+    }
+    .profile-hero {
+      background:
+        radial-gradient(ellipse 42% 88% at 76% 54%, rgba(199,161,90,.19), transparent 73%),
+        radial-gradient(ellipse 26% 62% at 84% 68%, rgba(232,117,32,.095), transparent 76%),
+        linear-gradient(112deg, #27201C 0%, #151515 54%, #241713 100%);
+    }
+    .profile-hero:before,
+    .profile-hero:after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .profile-hero:before {
+      inset: 0;
+      width: auto;
+      height: auto;
+      right: 0;
+      top: 0;
+      background:
+        linear-gradient(116deg, transparent 0 55%, rgba(199,161,90,.055) 55.12%, transparent 55.35%),
+        linear-gradient(116deg, transparent 0 66%, rgba(255,255,255,.028) 66.12%, transparent 66.28%);
+      opacity: .9;
+    }
+    .profile-hero:after {
+      top: 13%;
+      right: 8%;
+      bottom: 13%;
+      width: 1px;
+      height: auto;
+      background: linear-gradient(180deg, transparent, rgba(219,190,132,.42), transparent);
+      opacity: .48;
+    }
+    .profile-portrait-wrap:before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      left: 50%;
+      bottom: 3px;
+      width: min(100%, 450px);
+      height: min(92%, 620px);
+      transform: translateX(-50%);
+      border: 0;
+      border-radius: 50%;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(222,178,105,.20) 0%,
+        rgba(222,178,105,.105) 34%,
+        rgba(222,178,105,.045) 56%,
+        transparent 76%
+      );
+      filter: blur(24px);
+      box-shadow: none;
+      animation: profileAuraBreath 10s ease-in-out infinite alternate;
+    }
+    @keyframes profileAuraBreath {
+      from { opacity: .72; transform: translateX(-50%) scale(.97); }
+      to { opacity: 1; transform: translateX(-50%) scale(1.035); }
+    }
+    @media (max-width: 850px) {
+      .profile-hero:after { right: 5%; }
+    }
+    @media (max-width: 600px) {
+      .profile-portrait-wrap:before {
+        width: min(100%, 300px);
+        height: min(92%, 420px);
+        bottom: 2px;
+        filter: blur(19px);
+      }
+      .profile-hero:before {
+        background:
+          linear-gradient(116deg, transparent 0 63%, rgba(199,161,90,.045) 63.12%, transparent 63.35%);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .profile-portrait-wrap:before { animation: none; }
+    }
+
   </style>
 </head>
 
 <body class="profile-page">
-<div class="site-background-glow" aria-hidden="true">
-  <div class="glow-orb glow-orb-1"></div>
-  <div class="glow-orb glow-orb-2"></div>
-  <div class="glow-orb glow-orb-3"></div>
-</div>
-
   <div class="profile-topbar">三川當舖｜專業知識分享・清楚說明每一個典當環節</div>
 
   <header class="profile-header">
