@@ -199,32 +199,79 @@
     }
     .profile-footer { padding:38px 18px; text-align:center; color:#AAA39A; background:#0D0D0D; border-top:1px solid rgba(199,161,90,.3); }
     .profile-footer a { color:#E9D4A9 !important; }
-    @media(max-width:760px) {
-      .profile-header-inner { padding:12px 15px; }
+    /* 大型桌機：維持人物與文字雙欄 */
+    @media (max-width: 1180px) and (min-width: 851px) {
+      .profile-hero-inner { grid-template-columns:minmax(0,1fr) 410px; gap:14px; }
+      .profile-portrait-wrap { width:390px; height:585px; }
+      .profile-portrait-wrap:before { width:330px; height:330px; bottom:18px; }
+      .profile-hero h1 { font-size:clamp(42px,5vw,58px); }
+      .profile-role { font-size:clamp(15px,1.7vw,20px); }
+      .profile-intro { font-size:16px; }
+    }
+
+    /* 平板：人物移到上方，文字置中，避免雙欄過窄 */
+    @media (max-width: 850px) {
+      .profile-hero { padding:50px 20px 54px; }
+      .profile-hero-inner { grid-template-columns:1fr; gap:20px; }
+      .profile-portrait-wrap { width:min(100%,360px); height:540px; grid-row:1; }
+      .profile-portrait-wrap:before { width:310px; height:310px; bottom:18px; }
+      .profile-hero-copy { text-align:center; }
+      .profile-intro { max-width:720px; margin:22px auto 0; text-align:left; }
+      .profile-career-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .profile-topic-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .profile-header-inner { flex-wrap:wrap; }
+    }
+
+    /* 手機：單欄、照片置頂、卡片不擠壓 */
+    @media (max-width: 600px) {
+      .profile-header-inner { padding:12px 15px; gap:10px; }
       .profile-brand img { width:48px;height:48px; }
       .profile-brand strong { font-size:20px; }
       .profile-home-link { font-size:12px; }
-      .profile-hero { padding:62px 19px 58px; }
-      .profile-hero-inner { grid-template-columns:1fr; gap:28px; }
-      .profile-portrait-wrap { width:300px; height:460px; grid-row:1; }
+      .profile-hero { padding:42px 16px 44px; }
+      .profile-hero-inner { gap:16px; }
+      .profile-portrait-wrap { width:min(100%,300px); height:460px; grid-row:1; }
       .profile-portrait-wrap:before { width:265px; height:265px; bottom:16px; }
-      .profile-hero-copy { text-align:center; }
-      .profile-hero h1 { letter-spacing:3px; }
-      .profile-intro { font-size:15px; text-align:left; }
-      .profile-wrap { padding:52px 17px; }
-      .profile-about,.profile-values { padding:25px 22px; }
-      .profile-career-grid { grid-template-columns:1fr; gap:12px; }
+      .profile-hero h1 { font-size:clamp(38px,11vw,52px); letter-spacing:3px; }
+      .profile-role { font-size:clamp(15px,4vw,19px); letter-spacing:1px; }
+      .profile-name-en { font-size:13px; }
+      .profile-intro { font-size:15px; line-height:1.9; }
+      .profile-wrap { padding:44px 15px; }
+      .profile-about,.profile-values { padding:22px 18px; }
+      .profile-about p,.profile-values p { font-size:15px; }
+      .profile-career-grid,.profile-topic-grid,.profile-faq { grid-template-columns:1fr; gap:12px; }
       .profile-career-card { min-height:0; padding:21px; }
-      .profile-topic-grid { grid-template-columns:1fr; gap:12px; }
       .profile-topic { min-height:0; padding:21px; }
-      .profile-faq { grid-template-columns:1fr; }
+      .profile-section-heading { margin-bottom:23px; }
+      .profile-section-heading h2 { font-size:26px; }
+      .profile-section-heading p { font-size:14px; }
+      .profile-values h2 { font-size:23px; }
+      .profile-note { margin:0 15px 40px; }
       .profile-links { flex-direction:column; }
-      .profile-button { width:100%; }
+      .profile-button,.profile-button.secondary { width:100%; }
+    }
+
+    /* 小尺寸手機：照片與頁首再縮一級，避免水平捲動 */
+    @media (max-width: 380px) {
+      .profile-header-inner { padding:10px 12px; }
+      .profile-brand { gap:9px; }
+      .profile-brand strong { font-size:18px; }
+      .profile-brand small { font-size:11px; }
+      .profile-home-link { font-size:11px; }
+      .profile-portrait-wrap { width:min(100%,270px); height:414px; }
+      .profile-portrait-wrap:before { width:235px; height:235px; bottom:14px; }
+      .profile-hero { padding-left:13px; padding-right:13px; }
     }
   </style>
 </head>
 
 <body class="profile-page">
+<div class="site-background-glow" aria-hidden="true">
+  <div class="glow-orb glow-orb-1"></div>
+  <div class="glow-orb glow-orb-2"></div>
+  <div class="glow-orb glow-orb-3"></div>
+</div>
+
   <div class="profile-topbar">三川當舖｜專業知識分享・清楚說明每一個典當環節</div>
 
   <header class="profile-header">
