@@ -357,6 +357,153 @@
       .profile-portrait-wrap:before { animation: none; }
     }
 
+
+    /* 學歷與職涯：精品感垂直時間線 */
+    .profile-timeline {
+      position: relative;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 0 2px;
+    }
+    .profile-timeline::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, transparent, rgba(179,140,75,.38) 7%, rgba(179,140,75,.72) 50%, rgba(179,140,75,.38) 93%, transparent);
+    }
+    .profile-timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0,1fr) 74px minmax(0,1fr);
+      align-items: center;
+      margin: 0 0 27px;
+    }
+    .profile-timeline-item:last-child { margin-bottom: 0; }
+    .profile-timeline-card {
+      grid-column: 1;
+      grid-row: 1;
+      padding: 24px 27px;
+      background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(250,247,241,.86));
+      border: 1px solid rgba(190,168,132,.42);
+      border-left: 3px solid #B38C4B;
+      border-radius: 5px;
+      box-shadow: 0 12px 32px rgba(40,31,22,.055);
+      text-align: right;
+      transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+    }
+    .profile-timeline-item:nth-child(even) .profile-timeline-card {
+      grid-column: 3;
+      border-left: 1px solid rgba(190,168,132,.42);
+      border-right: 3px solid #B38C4B;
+      text-align: left;
+    }
+    .profile-timeline-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      color: #9B7942;
+      font: 700 10px/1.5 Georgia,serif;
+      letter-spacing: 2px;
+    }
+    .profile-timeline-item:nth-child(even) .profile-timeline-kicker { justify-content: flex-start; }
+    .profile-timeline-kicker span:first-child {
+      color: #B38C4B;
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+    .profile-timeline-card h3 {
+      margin: 11px 0 8px;
+      color: #70251D;
+      font-size: 21px;
+      letter-spacing: 1px;
+    }
+    .profile-timeline-card p {
+      margin: 0;
+      color: #71695F;
+      font-size: 14px;
+      line-height: 1.95;
+    }
+    .profile-timeline-node {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: center;
+      position: relative;
+      z-index: 1;
+      width: 15px;
+      height: 15px;
+      border: 3px solid #F6F2EA;
+      border-radius: 50%;
+      background: #B38C4B;
+      box-shadow: 0 0 0 1px rgba(179,140,75,.52), 0 0 0 7px rgba(179,140,75,.09);
+      transition: transform .55s ease, box-shadow .55s ease;
+    }
+    .profile-timeline-item:hover .profile-timeline-card {
+      border-color: rgba(179,140,75,.72);
+      box-shadow: 0 16px 38px rgba(40,31,22,.09);
+      transform: translateY(-2px);
+    }
+    .profile-timeline-item:hover .profile-timeline-node {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 1px rgba(179,140,75,.65), 0 0 0 10px rgba(179,140,75,.12);
+    }
+    .scroll-animations-ready .profile-timeline-item .profile-timeline-card {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s cubic-bezier(.2,.72,.25,1), border-color .3s ease, box-shadow .3s ease;
+    }
+    .scroll-animations-ready .profile-timeline-item.is-visible .profile-timeline-card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .scroll-animations-ready .profile-timeline-item .profile-timeline-node {
+      opacity: .35;
+      transform: scale(.72);
+      transition: opacity .65s ease, transform .65s cubic-bezier(.2,.72,.25,1), box-shadow .3s ease;
+    }
+    .scroll-animations-ready .profile-timeline-item.is-visible .profile-timeline-node {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .scroll-animations-ready .profile-timeline-item:nth-child(2) .profile-timeline-card { transition-delay: .04s; }
+    .scroll-animations-ready .profile-timeline-item:nth-child(3) .profile-timeline-card { transition-delay: .08s; }
+    .scroll-animations-ready .profile-timeline-item:nth-child(4) .profile-timeline-card { transition-delay: .12s; }
+    @media (max-width: 700px) {
+      .profile-timeline { max-width: 560px; padding: 4px 0 0; }
+      .profile-timeline::before { left: 13px; transform: none; }
+      .profile-timeline-item {
+        grid-template-columns: 28px minmax(0,1fr);
+        margin-bottom: 17px;
+      }
+      .profile-timeline-card,
+      .profile-timeline-item:nth-child(even) .profile-timeline-card {
+        grid-column: 2;
+        padding: 20px 18px;
+        border-left: 3px solid #B38C4B;
+        border-right: 1px solid rgba(190,168,132,.42);
+        text-align: left;
+      }
+      .profile-timeline-kicker,
+      .profile-timeline-item:nth-child(even) .profile-timeline-kicker { justify-content: flex-start; }
+      .profile-timeline-card h3 { font-size: 19px; }
+      .profile-timeline-card p { font-size: 14px; }
+      .profile-timeline-node { grid-column: 1; width: 13px; height: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-animations-ready .profile-timeline-item .profile-timeline-card,
+      .scroll-animations-ready .profile-timeline-item .profile-timeline-node {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .profile-timeline-item:hover .profile-timeline-card,
+      .profile-timeline-item:hover .profile-timeline-node { transform: none; }
+    }
+
   </style>
 </head>
 
@@ -424,26 +571,38 @@
         <h2 id="career-heading">學歷與職涯歷程</h2>
         <p>從專業學習、跨產業工作，到投入三川當舖品牌經營。</p>
       </div>
-      <div class="profile-career-grid">
-        <article class="profile-career-card">
-          <div class="num">01 / EDUCATION</div>
-          <h3>景文科技大學</h3>
-          <p>餐飲科畢業，完成餐飲相關專業學習。</p>
+      <div class="profile-timeline" aria-label="鄭鑫詮學歷與職涯時間線">
+        <article class="profile-timeline-item">
+          <div class="profile-timeline-card">
+            <div class="profile-timeline-kicker"><span>01</span><span>EDUCATION</span></div>
+            <h3>景文科技大學</h3>
+            <p>餐飲科畢業，完成餐飲相關專業學習。</p>
+          </div>
+          <span class="profile-timeline-node" aria-hidden="true"></span>
         </article>
-        <article class="profile-career-card">
-          <div class="num">02 / MOBILE ENGINEERING</div>
-          <h3>手機工程師</h3>
-          <p>曾從事手機工程師工作，累積手機相關技術與工程實務經驗。</p>
+        <article class="profile-timeline-item">
+          <div class="profile-timeline-card">
+            <div class="profile-timeline-kicker"><span>02</span><span>MOBILE ENGINEERING</span></div>
+            <h3>手機工程師</h3>
+            <p>曾從事手機工程師工作，累積手機相關技術與工程實務經驗。</p>
+          </div>
+          <span class="profile-timeline-node" aria-hidden="true"></span>
         </article>
-        <article class="profile-career-card">
-          <div class="num">03 / FOOD SERVICE</div>
-          <h3>餐飲服務</h3>
-          <p>曾投入餐飲服務工作，累積第一線服務現場的工作經驗。</p>
+        <article class="profile-timeline-item">
+          <div class="profile-timeline-card">
+            <div class="profile-timeline-kicker"><span>03</span><span>FOOD SERVICE</span></div>
+            <h3>餐飲服務</h3>
+            <p>曾投入餐飲服務工作，累積第一線服務現場的工作經驗。</p>
+          </div>
+          <span class="profile-timeline-node" aria-hidden="true"></span>
         </article>
-        <article class="profile-career-card">
-          <div class="num">04 / SAN CHUAN</div>
-          <h3>三川當舖</h3>
-          <p>投入當舖服務與品牌經營，參與客戶諮詢、日常營運及官方網站與社群的數位發展。</p>
+        <article class="profile-timeline-item">
+          <div class="profile-timeline-card">
+            <div class="profile-timeline-kicker"><span>04</span><span>SAN CHUAN</span></div>
+            <h3>三川當舖</h3>
+            <p>投入當舖服務與品牌經營，參與客戶諮詢、日常營運及官方網站與社群的數位發展。</p>
+          </div>
+          <span class="profile-timeline-node" aria-hidden="true"></span>
         </article>
       </div>
     </section>
@@ -578,5 +737,24 @@
     <p style="margin-top:17px;font-size:12px">© 2026 三川當舖 All Rights Reserved.</p>
     <p style="margin-top:8px;font-size:12px"><a href="../">返回三川當舖首頁</a></p>
   </footer>
+
+  <script>
+    (() => {
+      const items = document.querySelectorAll('.profile-timeline-item');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!items.length || reduceMotion || !('IntersectionObserver' in window)) return;
+
+      document.documentElement.classList.add('scroll-animations-ready');
+      const observer = new IntersectionObserver((entries, activeObserver) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          activeObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.16, rootMargin: '0px 0px -7% 0px' });
+
+      items.forEach((item) => observer.observe(item));
+    })();
+  </script>
 </body>
 </html>
